@@ -7,20 +7,24 @@
    CONTENTS
     1. Tokens
     2. Page background
-    3. Header (title, color picker, 2D/3D toggle, effect checkboxes)
+    3. Header (title, color picker, 2D/3D toggle, effect dropdown)
     4. Sidebar navigation
     5. Carousel (frame, slide width, scrolling, slide entrance)
     6. Cards, sub-cards and result boxes
     7. Tables
-    8. Buttons (primary, clear, press behavior, sheen, ripple)
+    8. Buttons (primary, clear, click reliability, sheen, ripple)
     9. Inputs
    10. Clear All dialog
    11. Toast
-   12. Click effects (ring, bubbles, firecracker)
-   13. Underwater effect  (data-water="on")
-   14. Fire / volcano effect (data-fire="on")
-   15. Responsive
-   16. Reduced motion
+   12. Shared effect rules (layering, see-through cards, dark text)
+   13. Click effects (ring, bubbles, firecracker, lightning, sparkles)
+   14. Underwater effect    (data-water="on")
+   15. Fire / volcano       (data-fire="on")
+   16. Thunderstorm         (data-storm="on")
+   17. Fairy land           (data-fairy="on")
+   18. Christmas            (data-christmas="on")
+   19. Responsive
+   20. Reduced motion
 ========================================================== */
 
 /* ==========================================================
@@ -50,32 +54,13 @@
 
 :root[data-appearance="3d"] body {
   background:
-    radial-gradient(
-      ellipse at 15% 10%,
-      var(--theme-shadow),
-      transparent 45%
-    ),
-    radial-gradient(
-      ellipse at 85% 85%,
-      var(--theme-shadow-soft),
-      transparent 45%
-    ),
-    linear-gradient(
-      145deg,
-      var(--page-bg-start),
-      var(--page-bg-end)
-    );
+    radial-gradient(ellipse at 15% 10%, var(--theme-shadow), transparent 45%),
+    radial-gradient(ellipse at 85% 85%, var(--theme-shadow-soft), transparent 45%),
+    linear-gradient(145deg, var(--page-bg-start), var(--page-bg-end));
 }
-
-/* Cursor-following light (--fx-x / --fx-y are set by fx3d.js) */
 
 :root[data-appearance="3d"] .app-container {
   background:
-    radial-gradient(
-      circle 520px at var(--fx-x, 50%) var(--fx-y, 30%),
-      var(--theme-shadow),
-      transparent 65%
-    ),
     radial-gradient(ellipse at 10% 10%, var(--theme-shadow-soft), transparent 45%),
     radial-gradient(ellipse at 90% 90%, var(--theme-shadow-soft), transparent 45%),
     linear-gradient(145deg, var(--page-bg-start), var(--page-bg-end));
@@ -181,44 +166,40 @@
     0 5px 9px rgba(0, 0, 0, 0.18);
 }
 
-/* ---------- Effect checkboxes (Underwater / Fire) ---------- */
+/* ---------- Effect dropdown ---------- */
 
-.water-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 12px;
+.effect-select {
+  appearance: none;
+  -webkit-appearance: none;
+  min-height: 34px;
+  padding: 7px 32px 7px 12px;
   border: 1px solid rgba(255, 255, 255, 0.45);
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.16);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 11px center;
   color: #ffffff;
+  font-family: inherit;
   font-size: 13px;
   font-weight: 800;
   line-height: 1;
-  white-space: nowrap;
-  cursor: pointer;
-  user-select: none;
-}
-
-.water-toggle input {
-  width: 16px;
-  height: 16px;
-  margin: 0;
-  accent-color: #ffffff;
   cursor: pointer;
 }
 
-.water-toggle span {
-  color: #ffffff !important;
+.effect-select:hover {
+  background-color: rgba(255, 255, 255, 0.26);
 }
 
-.water-toggle:hover {
-  background: rgba(255, 255, 255, 0.26);
-}
-
-.water-toggle:focus-within {
+.effect-select:focus-visible {
   outline: 3px solid #ffffff;
   outline-offset: 3px;
+}
+
+.effect-select option {
+  background: #ffffff;
+  color: #163456;
+  font-weight: 700;
 }
 
 /* ==========================================================
@@ -296,22 +277,14 @@
    5. CAROUSEL
 ========================================================== */
 
-/* ---------- Frame ---------- */
+/* ---------- Frame (transparent so slides sit directly on page) ---------- */
 
 :root[data-appearance="3d"] .carousel-container {
-  padding: 8px;
-  border: 1px solid var(--theme-border);
+  padding: 0 !important;
+  border: 1px solid transparent !important;
   border-radius: 24px;
-  background: linear-gradient(
-    145deg,
-    var(--theme-soft),
-    var(--theme-soft-2)
-  );
-  box-shadow:
-    inset 3px 3px 7px rgba(15, 23, 42, 0.1),
-    inset -3px -3px 7px var(--depth-highlight),
-    0 3px 0 var(--theme-border),
-    0 12px 24px var(--theme-shadow-soft);
+  background: transparent !important;
+  box-shadow: none !important;
 }
 
 /* ---------- Slide width fix ----------
@@ -528,44 +501,7 @@
 
 /* Cursor spotlight (--mx / --my are set by fx3d.js) */
 
-:root[data-appearance="3d"] .data-card::before,
-:root[data-appearance="3d"] .subcard::before,
-:root[data-appearance="3d"] .sub-card::before,
-:root[data-appearance="3d"] .staff-group-card::before,
-:root[data-appearance="3d"] .pick-subcard::before,
-:root[data-appearance="3d"] .barcode-subcard::before,
-:root[data-appearance="3d"] .shift-subcard::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 300ms ease;
-  background:
-    radial-gradient(
-      circle 280px at var(--mx, 50%) var(--my, 50%),
-      var(--theme-shadow),
-      transparent 70%
-    ),
-    radial-gradient(
-      circle 120px at var(--mx, 50%) var(--my, 50%),
-      rgba(255, 255, 255, 0.45),
-      transparent 100%
-    );
-}
 
-:root[data-appearance="3d"] .data-card:hover::before,
-:root[data-appearance="3d"] .subcard:hover::before,
-:root[data-appearance="3d"] .sub-card:hover::before,
-:root[data-appearance="3d"] .staff-group-card:hover::before,
-:root[data-appearance="3d"] .pick-subcard:hover::before,
-:root[data-appearance="3d"] .barcode-subcard:hover::before,
-:root[data-appearance="3d"] .shift-subcard:hover::before {
-  opacity: 1;
-}
-
-/* Result numbers pop in after Calculate */
 
 :root[data-appearance="3d"] .bagged-result,
 :root[data-appearance="3d"] .avg-uph-box {
@@ -988,8 +924,103 @@
 }
 
 /* ==========================================================
-   12. CLICK EFFECTS (created by fx3d.js at the pointer)
-   Always: ring   |   Underwater: bubbles   |   Fire: firecracker
+   12. SHARED EFFECT RULES
+   - App content sits above all background effect layers (z-index 910).
+   - Cards and sub-cards are see-through so effects show on slides.
+   - Text is darkened so it stays readable over every effect.
+========================================================== */
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) {
+  --fx-card-alpha: 62%;
+  --fx-sub-alpha: 55%;
+  --text-main: #0a1220;
+  --text-heading: #050a14;
+  --text-muted: #1a2433;
+  --text-soft: #243044;
+  --table-head-text: #050a14;
+}
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) .app-main {
+  position: relative;
+  z-index: 910;
+}
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) .data-card {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--card-bg-start) var(--fx-card-alpha), transparent) 0%,
+    color-mix(in srgb, var(--theme-soft) var(--fx-card-alpha), transparent) 45%,
+    color-mix(in srgb, var(--card-bg-end) var(--fx-card-alpha), transparent) 100%
+  );
+  color: var(--text-main) !important;
+  font-weight: 500;
+}
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) :is(
+    .subcard,
+    .sub-card,
+    .staff-group-card,
+    .pick-subcard,
+    .barcode-subcard,
+    .shift-subcard
+  ) {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--subcard-bg) var(--fx-sub-alpha), transparent),
+    color-mix(in srgb, var(--theme-soft) var(--fx-sub-alpha), transparent)
+  );
+}
+
+/* Darken inline grey/blue text used inside TotesUsedCard */
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) .data-card [style*="color: rgb(91, 100, 114)"] {
+  color: #1a2433 !important;
+}
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) .data-card [style*="color: rgb(18, 60, 115)"] {
+  color: #071a35 !important;
+}
+
+/* ==========================================================
+   13. CLICK EFFECTS (created by fx3d.js at the pointer)
+   Ring | Bubbles | Firecracker | Lightning | Sparkles
+   (Christmas pop-up gift is animated directly by fx3d.js)
 ========================================================== */
 
 /* ---------- Ring ---------- */
@@ -1013,6 +1044,18 @@
 @keyframes fxShockwave {
   from { opacity: 0.9; transform: scale(0.3); }
   to   { opacity: 0;   transform: scale(4); }
+}
+
+:root[data-storm="on"] .fx-shockwave {
+  border-color: #9db8ff;
+}
+
+:root[data-fairy="on"] .fx-shockwave {
+  border-color: #ff7ac8;
+}
+
+:root[data-christmas="on"] .fx-shockwave {
+  border-color: #ff4d4d;
 }
 
 /* ---------- Bubbles ---------- */
@@ -1123,8 +1166,92 @@
   }
 }
 
+.fx-flash--storm {
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    rgba(170, 195, 255, 0.95) 25%,
+    rgba(90, 120, 255, 0.4) 55%,
+    transparent 72%
+  );
+}
+
+.fx-flash--fairy {
+  background: radial-gradient(
+    circle,
+    #ffffff 0%,
+    rgba(255, 200, 235, 0.95) 25%,
+    rgba(224, 160, 255, 0.4) 55%,
+    transparent 72%
+  );
+}
+
+/* Lightning strike from the top of the screen to the pointer */
+
+.fx-lightning {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 4500;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px #8fb3ff) drop-shadow(0 0 14px #5f86ff);
+  animation: fxBoltStrike 0.6s ease-out forwards;
+}
+
+@keyframes fxBoltStrike {
+  0%   { opacity: 1; }
+  10%  { opacity: 0.2; }
+  20%  { opacity: 1; }
+  45%  { opacity: 0.6; }
+  100% { opacity: 0; }
+}
+
+.fx-storm-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 4400;
+  pointer-events: none;
+  background: rgba(200, 215, 255, 0.28);
+  animation: fxStormScreen 0.4s ease-out forwards;
+}
+
+@keyframes fxStormScreen {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* Fairy sparkles: four-point stars */
+
+.fx-sparkle {
+  position: fixed;
+  z-index: 4500;
+  pointer-events: none;
+  clip-path: polygon(
+    50% 0, 62% 38%, 100% 50%, 62% 62%,
+    50% 100%, 38% 62%, 0 50%, 38% 38%
+  );
+  animation: fxSparkleBurst 1.1s ease-out forwards;
+}
+
+@keyframes fxSparkleBurst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg) scale(0.4);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(calc(var(--dx, 0px) * 0.5), calc(var(--dy, 0px) * 0.5)) rotate(calc(var(--spin, 0deg) * 0.4)) scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--spin, 0deg)) scale(0.2);
+  }
+}
+
+
 /* ==========================================================
-   13. UNDERWATER EFFECT
+   14. UNDERWATER EFFECT
    data-appearance="3d" + data-water="on"
 
    Layers used:
@@ -1266,7 +1393,7 @@
 }
 
 /* ==========================================================
-   14. FIRE EFFECT — INSIDE A VOLCANO
+   15. FIRE EFFECT — INSIDE A VOLCANO
    data-appearance="3d" + data-fire="on"
 
    Layers used:
@@ -1458,145 +1585,7 @@
 }
 
 /* ==========================================================
-   15. RESPONSIVE
-========================================================== */
-
-@media (max-width: 980px) {
-  :root[data-appearance="3d"] .carousel-links {
-    gap: 12px;
-    padding-top: 4px;
-    padding-bottom: 12px;
-  }
-
-  /* Tablet and mobile: the page grows with content
-     instead of nesting scroll areas. */
-
-  :root[data-appearance="3d"] .carousel-slide,
-  :root[data-appearance="3d"] .slide-scroll-area {
-    height: auto;
-    min-height: 0;
-  }
-
-  :root[data-appearance="3d"] .slide-scroll-area {
-    overflow: visible;
-  }
-}
-
-@media (max-width: 760px) {
-  .water-toggle {
-    padding: 6px 10px;
-  }
-
-  :root[data-appearance="3d"][data-fire="on"] #root::after {
-    background-size: 28px 140px, 28px 140px;
-  }
-
-  :root[data-appearance="3d"][data-fire="on"] #root::before {
-    height: 48px;
-  }
-}
-
-@media (max-width: 520px) {
-  :root[data-appearance="3d"] .carousel-container {
-    border-radius: 18px;
-  }
-
-  :root[data-appearance="3d"] .data-card {
-    border-radius: 16px;
-  }
-
-  :root[data-appearance="3d"] .toast-notification-center {
-    padding: 12px 18px;
-    font-size: 14px;
-  }
-}
-
-/* ==========================================================
-   16. REDUCED MOTION
-   Every 3D animation and transition switches off.
-   Toasts still disappear (fade only, no movement).
-========================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-  :root[data-appearance="3d"] *,
-  :root[data-appearance="3d"] *::before,
-  :root[data-appearance="3d"] *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  :root[data-appearance="3d"] button:hover,
-  :root[data-appearance="3d"] button:active {
-    transform: none;
-  }
-
-  :root[data-appearance="3d"] .toast-notification-center {
-    animation: slideFadeCenter3dReduced 2s linear forwards !important;
-  }
-
-  .fx-bubble,
-  .fx-flash,
-  .fx-streak,
-  .fx-spark,
-  .fx-shockwave {
-    animation: none !important;
-    display: none;
-  }
-
-  @keyframes slideFadeCenter3dReduced {
-    0%   { opacity: 0; }
-    10%  { opacity: 1; }
-    90%  { opacity: 1; }
-    100% { opacity: 0; }
-  }
-}
-
-/* ==========================================================
-   EFFECT DROPDOWN
-========================================================== */
-
-.effect-select {
-  appearance: none;
-  -webkit-appearance: none;
-  min-height: 34px;
-  padding: 7px 32px 7px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.45);
-  border-radius: 12px;
-  background-color: rgba(255, 255, 255, 0.16);
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
-  background-repeat: no-repeat;
-  background-position: right 11px center;
-  color: #ffffff;
-  font-family: inherit;
-  font-size: 13px;
-  font-weight: 800;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.effect-select:hover {
-  background-color: rgba(255, 255, 255, 0.26);
-}
-
-.effect-select:focus-visible {
-  outline: 3px solid #ffffff;
-  outline-offset: 3px;
-}
-
-.effect-select option {
-  background: #ffffff;
-  color: #163456;
-  font-weight: 700;
-}
-
-@media (max-width: 760px) {
-  .effect-select {
-    padding: 6px 28px 6px 10px;
-  }
-}
-
-/* ==========================================================
-   THUNDERSTORM  (theme: black)
+   16. THUNDERSTORM  (theme: black)
    data-appearance="3d" + data-storm="on"
 
    .app-container::before  dark storm tint
@@ -1787,13 +1776,13 @@
 }
 
 /* ==========================================================
-   FAIRY LAND  (theme: pink)
+   17. FAIRY LAND  (theme: pink)
    data-appearance="3d" + data-fairy="on"
 
-   .app-container::before  pink and lilac glow
+   .app-container::before  pink/lilac glow + soft left rainbow
    body::before / ::after  twinkling stars
    .app-container::after   floating light orbs
-   #root::before           rolling pink hills
+   #root::before           hills, castle (bottom-left), mountains
    #root::after            fairy flying across the screen
    .header::before / title shimmer
 ========================================================== */
@@ -1805,6 +1794,24 @@
   z-index: 899;
   pointer-events: none;
   background:
+    radial-gradient(
+      circle 430px at 6% 100%,
+      transparent 0,
+      transparent 330px,
+      rgba(255, 110, 150, 0.12) 330px,
+      rgba(255, 110, 150, 0.12) 345px,
+      rgba(255, 190, 110, 0.12) 345px,
+      rgba(255, 190, 110, 0.12) 360px,
+      rgba(255, 250, 150, 0.1) 360px,
+      rgba(255, 250, 150, 0.1) 375px,
+      rgba(150, 240, 180, 0.1) 375px,
+      rgba(150, 240, 180, 0.1) 390px,
+      rgba(140, 200, 255, 0.1) 390px,
+      rgba(140, 200, 255, 0.1) 405px,
+      rgba(200, 150, 255, 0.1) 405px,
+      rgba(200, 150, 255, 0.1) 420px,
+      transparent 421px
+    ),
     radial-gradient(circle at 18% 12%, rgba(255, 182, 225, 0.3), transparent 45%),
     radial-gradient(circle at 85% 78%, rgba(206, 170, 255, 0.24), transparent 45%),
     radial-gradient(circle at 55% 45%, rgba(255, 225, 242, 0.16), transparent 55%);
@@ -1891,7 +1898,7 @@
   to   { transform: translateY(-700px); }
 }
 
-/* Rolling pink hills */
+/* Fairy-land scene: flowered hills, mushroom hills, bottom-left castle, mountains */
 
 :root[data-appearance="3d"][data-fairy="on"] #root::before {
   content: "";
@@ -1899,21 +1906,57 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 90px;
+  height: 300px;
   z-index: 902;
   pointer-events: none;
-  background-repeat: repeat-x, repeat-x;
-  background-position: 0 100%, 120px 100%;
-  background-size: 700px 90px, 500px 70px;
+  background-repeat: repeat-x, repeat-x, no-repeat, repeat-x;
+  background-position:
+    0 100%,
+    120px 100%,
+    10px calc(100% - 18px),
+    0 100%;
+  background-size:
+    700px 90px,
+    500px 70px,
+    max(0px, min(100px, calc((100vh - 700px) / 1.2))) auto,
+    900px 150px;
   background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='90' viewBox='0 0 700 90'><path d='M0 60 Q 175 8 350 55 T 700 60 V90 H0 Z' fill='rgba(255,140,205,0.38)'/></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='70' viewBox='0 0 500 70'><path d='M0 46 Q 125 6 250 42 T 500 46 V70 H0 Z' fill='rgba(214,110,200,0.42)'/></svg>");
-  animation: fxHills 60s linear infinite;
+    /* 1. front hills with flowers */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='90' viewBox='0 0 700 90'><path d='M0 60 Q 175 8 350 55 T 700 60 V90 H0 Z' fill='rgba(255,140,205,0.45)'/><g fill='white'><circle cx='87' cy='39' r='2.5'/><circle cx='175' cy='31' r='3'/><circle cx='262' cy='36' r='2.5'/></g><g fill='%23ffd24a'><circle cx='87' cy='39' r='1'/><circle cx='175' cy='31' r='1.2'/><circle cx='262' cy='36' r='1'/></g></svg>"),
+    /* 2. mid hills with mushrooms */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='70' viewBox='0 0 500 70'><path d='M0 46 Q 125 6 250 42 T 500 46 V70 H0 Z' fill='rgba(214,110,200,0.5)'/><rect x='123' y='22' width='4' height='6' fill='white'/><path d='M116 23 a9 7 0 0 1 18 0 z' fill='%23ff7ac8'/><circle cx='122' cy='19' r='1.2' fill='white'/><circle cx='128' cy='18' r='1.2' fill='white'/><rect x='61' y='28' width='3' height='5' fill='white'/><path d='M56 29 a7 5 0 0 1 14 0 z' fill='%23ffa6dc'/></svg>"),
+    /* 3. castle */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='240' viewBox='0 0 200 240'><g stroke='%23b98bd9' stroke-width='1.5' stroke-linejoin='round'><rect x='20' y='140' width='36' height='80' fill='%23ffd6f0'/><rect x='144' y='140' width='36' height='80' fill='%23ffd6f0'/><rect x='56' y='170' width='88' height='50' fill='%23f3e3ff'/><rect x='70' y='110' width='60' height='110' fill='%23e9d5ff'/><polygon points='14,140 38,92 62,140' fill='%23d96cb3'/><polygon points='138,140 162,92 186,140' fill='%23d96cb3'/><polygon points='62,110 100,50 138,110' fill='%23ff9ad5'/></g><g stroke='%23b98bd9' stroke-width='1.5'><line x1='100' y1='50' x2='100' y2='26'/><line x1='38' y1='92' x2='38' y2='70'/><line x1='162' y1='92' x2='162' y2='70'/></g><polygon points='100,26 124,33 100,40' fill='%23ffd24a'/><polygon points='38,70 56,76 38,82' fill='%23ff7ac8'/><polygon points='162,70 180,76 162,82' fill='%23ff7ac8'/><g fill='%23fff3a8'><path d='M94 140 v-14 a6 6 0 0 1 12 0 v14 z'/><rect x='33' y='160' width='10' height='18' rx='5'/><rect x='157' y='160' width='10' height='18' rx='5'/><rect x='80' y='184' width='8' height='14' rx='4'/><rect x='112' y='184' width='8' height='14' rx='4'/></g><path d='M88 220 v-26 a12 12 0 0 1 24 0 v26 z' fill='%237d3c98'/><g fill='white'><path transform='translate(138 14) scale(0.6)' d='M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z'/><path transform='translate(58 34) scale(0.45)' d='M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z'/><path transform='translate(176 46) scale(0.4)' d='M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z'/></g></svg>"),
+    /* 4. far misty mountains */
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='150' viewBox='0 0 900 150'><path d='M0 150 L0 100 Q 90 40 180 95 T 360 90 Q 450 30 540 88 T 720 92 Q 810 45 900 100 L900 150 Z' fill='rgba(220,170,240,0.28)'/></svg>");
+  filter: drop-shadow(0 0 12px rgba(255, 170, 230, 0.5)) brightness(0.96);
+  animation:
+    fxHills2 60s linear infinite,
+    fxCastleGlow 6s ease-in-out infinite alternate;
 }
 
-@keyframes fxHills {
-  from { background-position: 0 100%, 120px 100%; }
-  to   { background-position: 700px 100%, -380px 100%; }
+@keyframes fxHills2 {
+  from {
+    background-position:
+      0 100%,
+      120px 100%,
+      10px calc(100% - 18px),
+      0 100%;
+  }
+  to {
+    background-position:
+      700px 100%,
+      -380px 100%,
+      10px calc(100% - 18px),
+      900px 100%;
+  }
+}
+
+/* Castle and hills glow gently */
+
+@keyframes fxCastleGlow {
+  from { filter: drop-shadow(0 0 12px rgba(255, 170, 230, 0.5)) brightness(0.96); }
+  to   { filter: drop-shadow(0 0 22px rgba(255, 200, 240, 0.85)) brightness(1.1); }
 }
 
 /* Fairy flying across the screen */
@@ -1992,341 +2035,17 @@
   }
 }
 
-@media (max-width: 760px) {
-  :root[data-appearance="3d"][data-fairy="on"] #root::before {
-    height: 64px;
-  }
-
-  :root[data-appearance="3d"][data-storm="on"] body::before {
-    height: 36vh;
-  }
-}
-
 /* ==========================================================
-   CLICK EFFECTS: LIGHTNING AND SPARKLES
-========================================================== */
-
-:root[data-storm="on"] .fx-shockwave {
-  border-color: #9db8ff;
-}
-
-:root[data-fairy="on"] .fx-shockwave {
-  border-color: #ff7ac8;
-}
-
-.fx-flash--storm {
-  background: radial-gradient(
-    circle,
-    #ffffff 0%,
-    rgba(170, 195, 255, 0.95) 25%,
-    rgba(90, 120, 255, 0.4) 55%,
-    transparent 72%
-  );
-}
-
-.fx-flash--fairy {
-  background: radial-gradient(
-    circle,
-    #ffffff 0%,
-    rgba(255, 200, 235, 0.95) 25%,
-    rgba(224, 160, 255, 0.4) 55%,
-    transparent 72%
-  );
-}
-
-/* Lightning strike from the top of the screen to the pointer */
-
-.fx-lightning {
-  position: fixed;
-  inset: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 4500;
-  pointer-events: none;
-  filter: drop-shadow(0 0 6px #8fb3ff) drop-shadow(0 0 14px #5f86ff);
-  animation: fxBoltStrike 0.6s ease-out forwards;
-}
-
-@keyframes fxBoltStrike {
-  0%   { opacity: 1; }
-  10%  { opacity: 0.2; }
-  20%  { opacity: 1; }
-  45%  { opacity: 0.6; }
-  100% { opacity: 0; }
-}
-
-.fx-storm-flash {
-  position: fixed;
-  inset: 0;
-  z-index: 4400;
-  pointer-events: none;
-  background: rgba(200, 215, 255, 0.28);
-  animation: fxStormScreen 0.4s ease-out forwards;
-}
-
-@keyframes fxStormScreen {
-  from { opacity: 1; }
-  to   { opacity: 0; }
-}
-
-/* Fairy sparkles: four-point stars */
-
-.fx-sparkle {
-  position: fixed;
-  z-index: 4500;
-  pointer-events: none;
-  clip-path: polygon(
-    50% 0, 62% 38%, 100% 50%, 62% 62%,
-    50% 100%, 38% 62%, 0 50%, 38% 38%
-  );
-  animation: fxSparkleBurst 1.1s ease-out forwards;
-}
-
-@keyframes fxSparkleBurst {
-  0% {
-    opacity: 1;
-    transform: translate(0, 0) rotate(0deg) scale(0.4);
-  }
-  30% {
-    opacity: 1;
-    transform: translate(calc(var(--dx, 0px) * 0.5), calc(var(--dy, 0px) * 0.5)) rotate(calc(var(--spin, 0deg) * 0.4)) scale(1.2);
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--dx, 0px), var(--dy, 0px)) rotate(var(--spin, 0deg)) scale(0.2);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fx-lightning,
-  .fx-storm-flash,
-  .fx-sparkle {
-    animation: none !important;
-    display: none;
-  }
-}
-
-/* ==========================================================
-   FAIRY LAND — CASTLE UPGRADE
-   Overrides the earlier fairy glow and hills rules.
-
-   .app-container::before  pink/lilac glow + rainbow arc
-   #root::before           far mountains, castle, flowered hills,
-                           mushroom hills (one layered scene)
-========================================================== */
-
-/* Dreamy glow with a soft rainbow rising behind the castle */
-
-:root[data-appearance="3d"][data-fairy="on"] .app-container::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 899;
-  pointer-events: none;
-  background:
-    radial-gradient(
-      circle 430px at 88% 100%,
-      transparent 0,
-      transparent 330px,
-      rgba(255, 110, 150, 0.22) 330px,
-      rgba(255, 110, 150, 0.22) 345px,
-      rgba(255, 190, 110, 0.22) 345px,
-      rgba(255, 190, 110, 0.22) 360px,
-      rgba(255, 250, 150, 0.2) 360px,
-      rgba(255, 250, 150, 0.2) 375px,
-      rgba(150, 240, 180, 0.2) 375px,
-      rgba(150, 240, 180, 0.2) 390px,
-      rgba(140, 200, 255, 0.2) 390px,
-      rgba(140, 200, 255, 0.2) 405px,
-      rgba(200, 150, 255, 0.2) 405px,
-      rgba(200, 150, 255, 0.2) 420px,
-      transparent 421px
-    ),
-    radial-gradient(circle at 18% 12%, rgba(255, 182, 225, 0.3), transparent 45%),
-    radial-gradient(circle at 85% 78%, rgba(206, 170, 255, 0.24), transparent 45%),
-    radial-gradient(circle at 55% 45%, rgba(255, 225, 242, 0.16), transparent 55%);
-  animation: fxFairyGlow 9s ease-in-out infinite alternate;
-}
-
-/* The fairy-land scene along the bottom edge.
-   Layer order, front to back:
-   1. flowered front hills   2. mushroom hills
-   3. castle                 4. far misty mountains */
-
-:root[data-appearance="3d"][data-fairy="on"] #root::before {
-  content: "";
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 300px;
-  z-index: 902;
-  pointer-events: none;
-  background-repeat: repeat-x, repeat-x, no-repeat, repeat-x;
-  background-position:
-    0 100%,
-    120px 100%,
-    88% calc(100% - 26px),
-    0 100%;
-  background-size:
-    700px 90px,
-    500px 70px,
-    clamp(150px, 15vw, 230px) auto,
-    900px 150px;
-  background-image:
-    /* 1. front hills with flowers */
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='90' viewBox='0 0 700 90'><path d='M0 60 Q 175 8 350 55 T 700 60 V90 H0 Z' fill='rgba(255,140,205,0.45)'/><g fill='white'><circle cx='87' cy='39' r='2.5'/><circle cx='175' cy='31' r='3'/><circle cx='262' cy='36' r='2.5'/></g><g fill='%23ffd24a'><circle cx='87' cy='39' r='1'/><circle cx='175' cy='31' r='1.2'/><circle cx='262' cy='36' r='1'/></g></svg>"),
-    /* 2. mid hills with mushrooms */
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='70' viewBox='0 0 500 70'><path d='M0 46 Q 125 6 250 42 T 500 46 V70 H0 Z' fill='rgba(214,110,200,0.5)'/><rect x='123' y='22' width='4' height='6' fill='white'/><path d='M116 23 a9 7 0 0 1 18 0 z' fill='%23ff7ac8'/><circle cx='122' cy='19' r='1.2' fill='white'/><circle cx='128' cy='18' r='1.2' fill='white'/><rect x='61' y='28' width='3' height='5' fill='white'/><path d='M56 29 a7 5 0 0 1 14 0 z' fill='%23ffa6dc'/></svg>"),
-    /* 3. castle */
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='240' viewBox='0 0 200 240'><g stroke='%23b98bd9' stroke-width='1.5' stroke-linejoin='round'><rect x='20' y='140' width='36' height='80' fill='%23ffd6f0'/><rect x='144' y='140' width='36' height='80' fill='%23ffd6f0'/><rect x='56' y='170' width='88' height='50' fill='%23f3e3ff'/><rect x='70' y='110' width='60' height='110' fill='%23e9d5ff'/><polygon points='14,140 38,92 62,140' fill='%23d96cb3'/><polygon points='138,140 162,92 186,140' fill='%23d96cb3'/><polygon points='62,110 100,50 138,110' fill='%23ff9ad5'/></g><g stroke='%23b98bd9' stroke-width='1.5'><line x1='100' y1='50' x2='100' y2='26'/><line x1='38' y1='92' x2='38' y2='70'/><line x1='162' y1='92' x2='162' y2='70'/></g><polygon points='100,26 124,33 100,40' fill='%23ffd24a'/><polygon points='38,70 56,76 38,82' fill='%23ff7ac8'/><polygon points='162,70 180,76 162,82' fill='%23ff7ac8'/><g fill='%23fff3a8'><path d='M94 140 v-14 a6 6 0 0 1 12 0 v14 z'/><rect x='33' y='160' width='10' height='18' rx='5'/><rect x='157' y='160' width='10' height='18' rx='5'/><rect x='80' y='184' width='8' height='14' rx='4'/><rect x='112' y='184' width='8' height='14' rx='4'/></g><path d='M88 220 v-26 a12 12 0 0 1 24 0 v26 z' fill='%237d3c98'/><g fill='white'><path transform='translate(138 14) scale(0.6)' d='M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z'/><path transform='translate(58 34) scale(0.45)' d='M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z'/><path transform='translate(176 46) scale(0.4)' d='M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z'/></g></svg>"),
-    /* 4. far misty mountains */
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='150' viewBox='0 0 900 150'><path d='M0 150 L0 100 Q 90 40 180 95 T 360 90 Q 450 30 540 88 T 720 92 Q 810 45 900 100 L900 150 Z' fill='rgba(220,170,240,0.28)'/></svg>");
-  filter: drop-shadow(0 0 12px rgba(255, 170, 230, 0.5)) brightness(0.96);
-  animation:
-    fxHills2 60s linear infinite,
-    fxCastleGlow 6s ease-in-out infinite alternate;
-}
-
-/* Hills and mountains drift; the castle stays put */
-
-@keyframes fxHills2 {
-  from {
-    background-position:
-      0 100%,
-      120px 100%,
-      88% calc(100% - 26px),
-      0 100%;
-  }
-  to {
-    background-position:
-      700px 100%,
-      -380px 100%,
-      88% calc(100% - 26px),
-      900px 100%;
-  }
-}
-
-/* Castle and hills glow gently */
-
-@keyframes fxCastleGlow {
-  from { filter: drop-shadow(0 0 12px rgba(255, 170, 230, 0.5)) brightness(0.96); }
-  to   { filter: drop-shadow(0 0 22px rgba(255, 200, 240, 0.85)) brightness(1.1); }
-}
-
-/* Smaller scene on phones and narrow tablets */
-
-@media (max-width: 760px) {
-  :root[data-appearance="3d"][data-fairy="on"] #root::before {
-    height: 220px;
-    background-size:
-      700px 90px,
-      500px 70px,
-      clamp(110px, 28vw, 150px) auto,
-      900px 150px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  :root[data-appearance="3d"][data-fairy="on"] #root::before {
-    animation: none !important;
-  }
-}
-
-/* ==========================================================
-   FAIRY CASTLE: MOVED TO THE LEFT, UNDER THE SIDEBAR BUTTONS
-   Paste at the very end of App1.css.
-========================================================== */
-
-/* Rainbow now rises on the left, behind the castle, and is lighter
-   so it never washes out text. */
-
-:root[data-appearance="3d"][data-fairy="on"] .app-container::before {
-  background:
-    radial-gradient(
-      circle 430px at 6% 100%,
-      transparent 0,
-      transparent 330px,
-      rgba(255, 110, 150, 0.12) 330px,
-      rgba(255, 110, 150, 0.12) 345px,
-      rgba(255, 190, 110, 0.12) 345px,
-      rgba(255, 190, 110, 0.12) 360px,
-      rgba(255, 250, 150, 0.1) 360px,
-      rgba(255, 250, 150, 0.1) 375px,
-      rgba(150, 240, 180, 0.1) 375px,
-      rgba(150, 240, 180, 0.1) 390px,
-      rgba(140, 200, 255, 0.1) 390px,
-      rgba(140, 200, 255, 0.1) 405px,
-      rgba(200, 150, 255, 0.1) 405px,
-      rgba(200, 150, 255, 0.1) 420px,
-      transparent 421px
-    ),
-    radial-gradient(circle at 18% 12%, rgba(255, 182, 225, 0.3), transparent 45%),
-    radial-gradient(circle at 85% 78%, rgba(206, 170, 255, 0.24), transparent 45%),
-    radial-gradient(circle at 55% 45%, rgba(255, 225, 242, 0.16), transparent 55%);
-}
-
-/* Castle: bottom-left, at most 100px wide so it stays inside the
-   sidebar column. It shrinks on short screens and disappears
-   completely when there is no free space under the buttons. */
-
-:root[data-appearance="3d"][data-fairy="on"] #root::before {
-  background-position:
-    0 100%,
-    120px 100%,
-    10px calc(100% - 18px),
-    0 100%;
-  background-size:
-    700px 90px,
-    500px 70px,
-    max(0px, min(100px, calc((100vh - 700px) / 1.2))) auto,
-    900px 150px;
-}
-
-@keyframes fxHills2 {
-  from {
-    background-position:
-      0 100%,
-      120px 100%,
-      10px calc(100% - 18px),
-      0 100%;
-  }
-  to {
-    background-position:
-      700px 100%,
-      -380px 100%,
-      10px calc(100% - 18px),
-      900px 100%;
-  }
-}
-
-/* Tablet and phone: the sidebar becomes a row at the top, so the
-   castle is hidden to keep the content clear. */
-
-@media (max-width: 980px) {
-  :root[data-appearance="3d"][data-fairy="on"] #root::before {
-    background-size:
-      700px 90px,
-      500px 70px,
-      0 auto,
-      900px 150px;
-  }
-}
-
-/* ==========================================================
-   CHRISTMAS  (theme: red)
+   18. CHRISTMAS  (theme: red)
    data-appearance="3d" + data-christmas="on"
 
-   .app-container::before  warm red/green/gold glow
-   .app-container::after   snow (medium flakes)
-   body::before            snow (large, slow flakes)
-   body::after             snow (fine, fast flakes)
-   #root::before           snowy ground strip, tree with presents
-   .header::before         twinkling string of lights
-   Every layer is screen-sized; only the picture inside moves.
+   .app-container::before  soft festive glow
+   .app-container::after   falling snow (medium flakes)
+   body::before / ::after  falling snow (two SVG layers)
+   #root::before           snowy ground + Christmas tree
+   .header::before         bigger decorative lights string
+   .header-title           warm title glow
 ========================================================== */
-
-/* Warm glow */
 
 :root[data-appearance="3d"][data-christmas="on"] .app-container::before {
   content: "";
@@ -2335,9 +2054,9 @@
   z-index: 899;
   pointer-events: none;
   background:
-    radial-gradient(circle at 8% 10%, rgba(255, 70, 70, 0.16), transparent 40%),
-    radial-gradient(circle at 92% 14%, rgba(60, 190, 110, 0.14), transparent 40%),
-    radial-gradient(circle at 50% 100%, rgba(255, 214, 120, 0.12), transparent 55%);
+    radial-gradient(circle at 10% 100%, rgba(255, 70, 70, 0.1), transparent 45%),
+    radial-gradient(circle at 92% 0%, rgba(60, 200, 120, 0.08), transparent 40%),
+    linear-gradient(180deg, rgba(200, 40, 40, 0.04), transparent 40%);
   animation: fxXmasGlow 6s ease-in-out infinite alternate;
 }
 
@@ -2370,160 +2089,10 @@
 
 /* Snow: large, slow flakes */
 
-:root[data-appearance="3d"][data-christmas="on"] body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 901;
-  pointer-events: none;
-  opacity: 0.7;
-  background-size: 700px 700px;
-  background-image:
-    radial-gradient(circle 5px at 120px 150px, #fff 0, rgba(255,255,255,0.8) 50%, transparent 100%),
-    radial-gradient(circle 4px at 400px 60px,  #fff 0, rgba(255,255,255,0.8) 50%, transparent 100%),
-    radial-gradient(circle 5px at 580px 300px, #fff 0, rgba(255,255,255,0.8) 50%, transparent 100%),
-    radial-gradient(circle 4px at 250px 500px, #fff 0, rgba(255,255,255,0.8) 50%, transparent 100%),
-    radial-gradient(circle 5px at 650px 620px, #fff 0, rgba(255,255,255,0.8) 50%, transparent 100%);
-  animation: fxSnowFallSlow 28s linear infinite;
-}
-
-/* Snow: fine, fast flakes */
-
-:root[data-appearance="3d"][data-christmas="on"] body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 901;
-  pointer-events: none;
-  opacity: 0.55;
-  background-size: 300px 300px;
-  background-image:
-    radial-gradient(circle 2px at 40px 60px,  #fff 0, rgba(255,255,255,0.8) 50%, transparent 100%),
-    radial-gradient(circle 2px at 150px 20px, #fff 0, rgba(255,255,255,0.8) 50%, transparent 100%),
-    radial-gradient(circle 2px at 240px 150px, #fff 0, rgba(255,255,255,0.8) 50%, transparent 100%),
-    radial-gradient(circle 2px at 90px 220px, #fff 0, rgba(255,255,255,0.8) 50%, transparent 100%),
-    radial-gradient(circle 2px at 200px 270px, #fff 0, rgba(255,255,255,0.8) 50%, transparent 100%);
-  animation: fxSnowFallFast 10s linear infinite;
-}
-
 @keyframes fxSnowFall {
   from { background-position: 0 0; }
   to   { background-position: 0 500px; }
 }
-
-@keyframes fxSnowFallSlow {
-  from { background-position: 0 0; }
-  to   { background-position: 0 700px; }
-}
-
-@keyframes fxSnowFallFast {
-  from { background-position: 0 0; }
-  to   { background-position: 0 300px; }
-}
-
-/* Snowy ground strip (sits in the bottom margin) and the tree with
-   presents (bottom-left, under the sidebar buttons).
-   The tree shrinks on short screens and is hidden when there is no
-   free space, so it never covers a button or a field. */
-
-:root[data-appearance="3d"][data-christmas="on"] #root::before {
-  content: "";
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 180px;
-  z-index: 902;
-  pointer-events: none;
-  background-repeat: repeat-x, no-repeat;
-  background-position:
-    0 100%,
-    8px calc(100% - 14px);
-  background-size:
-    600px 16px,
-    max(0px, min(130px, calc((100vh - 690px) / 1.07))) auto;
-  background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='16' viewBox='0 0 600 16'><path d='M0 8 Q 75 0 150 8 T 300 8 T 450 8 T 600 8 V16 H0 Z' fill='rgba(255,255,255,0.9)'/></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='150' viewBox='0 0 140 150'><rect x='44' y='128' width='12' height='16' fill='%238b5a2b'/><polygon points='50,10 20,60 80,60' fill='%23167a3e'/><polygon points='50,34 12,96 88,96' fill='%231a8f4b'/><polygon points='50,58 4,132 96,132' fill='%231f9d55'/><path transform='translate(40 -2) scale(0.5)' d='M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z' fill='%23ffd24a'/><circle cx='40' cy='72' r='3.5' fill='%23ff3b3b'/><circle cx='62' cy='80' r='3.5' fill='%23ffd24a'/><circle cx='30' cy='108' r='3.5' fill='%236fa8ff'/><circle cx='70' cy='112' r='3.5' fill='%23ff3b3b'/><circle cx='46' cy='50' r='3' fill='%23ffd24a'/><circle cx='56' cy='94' r='3' fill='%236fa8ff'/><circle cx='20' cy='124' r='3' fill='%23ffd24a'/><rect x='100' y='122' width='34' height='26' fill='%23d32f2f'/><rect x='114' y='122' width='6' height='26' fill='%23ffd24a'/><rect x='100' y='132' width='34' height='6' fill='%23ffd24a'/><ellipse cx='112' cy='119' rx='6' ry='4' fill='%23ffd24a'/><ellipse cx='122' cy='119' rx='6' ry='4' fill='%23ffd24a'/><rect x='106' y='102' width='22' height='20' fill='%231f9d55'/><rect x='115' y='102' width='4' height='20' fill='white'/><ellipse cx='113' cy='100' rx='4' ry='3' fill='white'/><ellipse cx='121' cy='100' rx='4' ry='3' fill='white'/></svg>");
-  filter: drop-shadow(0 0 8px rgba(255, 214, 120, 0.5));
-  animation: fxXmasTree 2.4s ease-in-out infinite alternate;
-}
-
-@keyframes fxXmasTree {
-  from { filter: drop-shadow(0 0 6px rgba(255, 214, 120, 0.4)) brightness(0.96); }
-  to   { filter: drop-shadow(0 0 14px rgba(255, 214, 120, 0.8)) brightness(1.12); }
-}
-
-@media (max-width: 980px) {
-  :root[data-appearance="3d"][data-christmas="on"] #root::before {
-    background-size:
-      600px 16px,
-      0 auto;
-  }
-}
-
-/* String of lights hanging in the gap under the header */
-
-:root[data-appearance="3d"][data-christmas="on"] .header::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -13px;
-  height: 14px;
-  pointer-events: none;
-  background-repeat: repeat-x;
-  background-size: 120px 14px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'><path d='M0 3 Q15 8 30 3 Q45 8 60 3 Q75 8 90 3 Q105 8 120 3' fill='none' stroke='%23334' stroke-width='1.2'/><circle cx='15' cy='8.5' r='5' fill='rgba(255,60,60,0.3)'/><circle cx='15' cy='8.5' r='3' fill='%23ff3b3b'/><circle cx='45' cy='8.5' r='5' fill='rgba(255,210,74,0.3)'/><circle cx='45' cy='8.5' r='3' fill='%23ffd24a'/><circle cx='75' cy='8.5' r='5' fill='rgba(48,196,108,0.3)'/><circle cx='75' cy='8.5' r='3' fill='%2330c46c'/><circle cx='105' cy='8.5' r='5' fill='rgba(111,168,255,0.3)'/><circle cx='105' cy='8.5' r='3' fill='%236fa8ff'/></svg>");
-  animation: fxXmasLights 3.2s steps(1) infinite;
-}
-
-@keyframes fxXmasLights {
-  0%   { filter: hue-rotate(0deg)   brightness(1.1); }
-  25%  { filter: hue-rotate(90deg)  brightness(0.85); }
-  50%  { filter: hue-rotate(180deg) brightness(1.1); }
-  75%  { filter: hue-rotate(270deg) brightness(0.85); }
-}
-
-:root[data-appearance="3d"][data-christmas="on"] .header-title {
-  animation: fxXmasTitle 3s ease-in-out infinite;
-}
-
-@keyframes fxXmasTitle {
-  0%, 100% {
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 8px rgba(255, 214, 120, 0.4);
-  }
-  50% {
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 18px rgba(255, 235, 170, 0.85);
-  }
-}
-
-/* ==========================================================
-   CHRISTMAS  (theme: red)
-   data-appearance="3d" + data-christmas="on"
-
-   .app-container::before  warm red/green glow
-   body::before / ::after  falling snow (two layers)
-   #root::before           snowy ground + Christmas tree
-   #root::after            string of lights under the header
-   .header::before / title candy-stripe edge + glow
-========================================================== */
-
-/* Soft festive glow (very light, never hides text) */
-
-:root[data-appearance="3d"][data-christmas="on"] .app-container::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 899;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 10% 100%, rgba(255, 70, 70, 0.1), transparent 45%),
-    radial-gradient(circle at 92% 0%, rgba(60, 200, 120, 0.08), transparent 40%),
-    linear-gradient(180deg, rgba(200, 40, 40, 0.04), transparent 40%);
-}
-
-/* Falling snow, layer 1 */
 
 :root[data-appearance="3d"][data-christmas="on"] body::before {
   content: "";
@@ -2535,9 +2104,8 @@
   background-size: 400px 400px;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><g fill='white' fill-opacity='0.85'><circle cx='30' cy='40' r='2.6'/><circle cx='95' cy='120' r='1.8'/><circle cx='160' cy='20' r='2.2'/><circle cx='230' cy='90' r='3'/><circle cx='300' cy='30' r='1.6'/><circle cx='360' cy='150' r='2.4'/><circle cx='60' cy='210' r='2'/><circle cx='140' cy='270' r='2.8'/><circle cx='210' cy='200' r='1.6'/><circle cx='280' cy='290' r='2.4'/><circle cx='350' cy='240' r='1.8'/><circle cx='20' cy='330' r='2.2'/><circle cx='120' cy='370' r='1.6'/><circle cx='320' cy='370' r='2.6'/></g></svg>");
   animation: fxSnowA 12s linear infinite;
+  opacity: 0.7;
 }
-
-/* Falling snow, layer 2 (smaller, slower) */
 
 :root[data-appearance="3d"][data-christmas="on"] body::after {
   content: "";
@@ -2549,6 +2117,7 @@
   background-size: 300px 300px;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><g fill='white' fill-opacity='0.65'><circle cx='20' cy='30' r='1.4'/><circle cx='80' cy='90' r='1.8'/><circle cx='140' cy='20' r='1.2'/><circle cx='200' cy='130' r='2'/><circle cx='260' cy='60' r='1.4'/><circle cx='50' cy='170' r='1.6'/><circle cx='120' cy='230' r='1.2'/><circle cx='190' cy='270' r='1.8'/><circle cx='250' cy='210' r='1.4'/><circle cx='20' cy='280' r='1.6'/></g></svg>");
   animation: fxSnowB 18s linear infinite;
+  opacity: 0.55;
 }
 
 @keyframes fxSnowA {
@@ -2562,11 +2131,6 @@
   50%  { background-position: -20px 150px; }
   100% { background-position: 0 300px; }
 }
-
-/* Snowy ground + Christmas tree.
-   The tree stands bottom-left under the sidebar buttons, at most
-   100px wide, shrinks on short screens and disappears when there is
-   no free space, so it never covers text or fields. */
 
 :root[data-appearance="3d"][data-christmas="on"] #root::before {
   content: "";
@@ -2593,208 +2157,13 @@
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='16' viewBox='0 0 600 16'><path d='M0 10 Q 75 0 150 9 T 300 10 T 450 9 T 600 10 V16 H0 Z' fill='rgba(255,255,255,0.92)'/></svg>"),
     /* back snow bank */
     url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='16' viewBox='0 0 800 16'><path d='M0 9 Q 100 0 200 8 T 400 9 T 600 8 T 800 9 V16 H0 Z' fill='rgba(205,225,250,0.8)'/></svg>");
+  filter: drop-shadow(0 0 8px rgba(255, 214, 120, 0.5));
+  animation: fxXmasTree 2.4s ease-in-out infinite alternate;
 }
 
-/* String of Christmas lights in the gap under the header */
-
-:root[data-appearance="3d"][data-christmas="on"] #root::after {
-  content: "";
-  position: fixed;
-  left: 0;
-  right: 0;
-  top: var(--header-height, 80px);
-  height: 14px;
-  z-index: 903;
-  pointer-events: none;
-  background-repeat: repeat-x;
-  background-size: 120px 14px;
-  background-position: 0 0;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='14' viewBox='0 0 120 14'><path d='M0 2 Q30 14 60 2 Q90 14 120 2' fill='none' stroke='%23294a36' stroke-width='1.2'/><g fill-opacity='0.3'><circle cx='15' cy='7' r='4.5' fill='%23ff4d4d'/><circle cx='30' cy='8.5' r='4.5' fill='%23ffd24a'/><circle cx='45' cy='7' r='4.5' fill='%232ecc71'/><circle cx='75' cy='7' r='4.5' fill='%234da3ff'/><circle cx='90' cy='8.5' r='4.5' fill='%23ff4d4d'/><circle cx='105' cy='7' r='4.5' fill='%23ffd24a'/></g><circle cx='15' cy='7' r='2.4' fill='%23ff4d4d'/><circle cx='30' cy='8.5' r='2.4' fill='%23ffd24a'/><circle cx='45' cy='7' r='2.4' fill='%232ecc71'/><circle cx='75' cy='7' r='2.4' fill='%234da3ff'/><circle cx='90' cy='8.5' r='2.4' fill='%23ff4d4d'/><circle cx='105' cy='7' r='2.4' fill='%23ffd24a'/></svg>");
-  animation: fxXmasLights 1.4s ease-in-out infinite alternate;
-}
-
-@keyframes fxXmasLights {
-  from { opacity: 0.55; }
-  to   { opacity: 1; }
-}
-
-/* Candy-stripe header edge and glowing title */
-
-:root[data-appearance="3d"][data-christmas="on"] .header::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -1px;
-  height: 4px;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    #d32f2f,
-    #ffffff,
-    #2e8b57,
-    #ffffff,
-    #d32f2f
-  );
-  background-size: 300% 100%;
-  animation: fxCandyEdge 8s linear infinite;
-}
-
-@keyframes fxCandyEdge {
-  from { background-position: 0% 0; }
-  to   { background-position: 300% 0; }
-}
-
-:root[data-appearance="3d"][data-christmas="on"] .header-title {
-  animation: fxXmasTitle 3.5s ease-in-out infinite;
-}
-
-@keyframes fxXmasTitle {
-  0%, 100% {
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 8px rgba(255, 215, 120, 0.35);
-  }
-  50% {
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 18px rgba(255, 235, 170, 0.85);
-  }
-}
-
-/* Tablet and phone: the sidebar becomes a row at the top, so the
-   tree is hidden to keep the content clear. */
-
-@media (max-width: 980px) {
-  :root[data-appearance="3d"][data-christmas="on"] #root::before {
-    background-size: 0 auto, 600px 16px, 800px 16px;
-  }
-}
-
-/* ==========================================================
-   CLICK EFFECT: POP-UP GIFT BOX
-========================================================== */
-
-:root[data-christmas="on"] .fx-shockwave {
-  border-color: #ff4d4d;
-}
-
-.fx-gift {
-  position: fixed;
-  z-index: 4500;
-  width: 44px;
-  height: 44px;
-  margin: -22px 0 0 -22px;
-  pointer-events: none;
-  transform-origin: 50% 100%;
-  animation: fxGiftPop 1.5s ease-out forwards;
-}
-
-.fx-gift__box,
-.fx-gift__lid {
-  position: absolute;
-  display: block;
-  border-radius: 3px;
-  background:
-    linear-gradient(
-      90deg,
-      transparent 42%,
-      var(--ribbon, #ffd24a) 42%,
-      var(--ribbon, #ffd24a) 58%,
-      transparent 58%
-    ),
-    var(--gift, #d32f2f);
-}
-
-.fx-gift__box {
-  left: 4px;
-  right: 4px;
-  bottom: 0;
-  height: 28px;
-  box-shadow:
-    inset 0 -5px 0 rgba(0, 0, 0, 0.18),
-    0 4px 8px rgba(0, 0, 0, 0.25);
-}
-
-.fx-gift__lid {
-  left: 0;
-  right: 0;
-  bottom: 26px;
-  height: 12px;
-  transform-origin: 0 100%;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  animation: fxGiftLid 1.5s ease-out forwards;
-}
-
-.fx-gift__lid::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -9px;
-  width: 20px;
-  height: 11px;
-  margin-left: -10px;
-  background:
-    radial-gradient(circle at 25% 65%, var(--ribbon, #ffd24a) 0 5px, transparent 5.5px),
-    radial-gradient(circle at 75% 65%, var(--ribbon, #ffd24a) 0 5px, transparent 5.5px);
-}
-
-@keyframes fxGiftPop {
-  0%   { opacity: 1; transform: translateY(10px) scale(0); }
-  20%  { transform: translateY(-6px) scale(1.25); }
-  32%  { transform: translateY(0) scale(1); }
-  75%  { opacity: 1; transform: translateY(-4px) scale(1); }
-  100% { opacity: 0; transform: translateY(-28px) scale(0.9); }
-}
-
-@keyframes fxGiftLid {
-  0%, 30% { transform: translate(0, 0) rotate(0deg); }
-  48%     { transform: translate(-6px, -22px) rotate(-28deg); }
-  100%    { transform: translate(-12px, -34px) rotate(-42deg); }
-}
-
-.fx-confetti {
-  position: fixed;
-  z-index: 4500;
-  border-radius: 1px;
-  pointer-events: none;
-  animation: fxConfetti 1.1s ease-out 0.35s both;
-}
-
-@keyframes fxConfetti {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(0deg);
-  }
-  10% {
-    opacity: 1;
-  }
-  55% {
-    opacity: 1;
-    transform: translate(var(--dx, 0px), var(--dy, -60px)) rotate(calc(var(--spin, 360deg) * 0.6));
-  }
-  100% {
-    opacity: 0;
-    transform: translate(var(--dx, 0px), calc(var(--dy, -60px) + 60px)) rotate(var(--spin, 360deg));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .fx-gift,
-  .fx-confetti {
-    animation: none !important;
-    display: none;
-  }
-}
-
-/* ==========================================================
-   UPDATE: BIGGER XMAS LIGHTS, READABLE TEXT, NO CURSOR GLOW
-   Paste at the very end of App1.css.
-========================================================== */
-
-/* ----------------------------------------------------------
-   1. CHRISTMAS LIGHTS: ~1.5x bigger, one string under the header
----------------------------------------------------------- */
-
-/* Remove the older garland layer so there is only one string */
-:root[data-appearance="3d"][data-christmas="on"] #root::after {
-  content: none;
+@keyframes fxXmasTree {
+  from { filter: drop-shadow(0 0 6px rgba(255, 214, 120, 0.4)) brightness(0.96); }
+  to   { filter: drop-shadow(0 0 14px rgba(255, 214, 120, 0.8)) brightness(1.12); }
 }
 
 :root[data-appearance="3d"][data-christmas="on"] .header::before {
@@ -2819,174 +2188,125 @@
   to   { opacity: 1; }
 }
 
-/* ----------------------------------------------------------
-   2. READABLE TEXT IN EVERY EFFECT
-   - The app content sits above all effect layers, so clouds,
-     rain, tints, snow and glows can never dim or cover text.
-   - Panels stay almost solid (effects still show around them).
-   - Muted and soft grey text is raised to the main text color.
----------------------------------------------------------- */
-
-:root[data-appearance="3d"]:is(
-    [data-water="on"],
-    [data-fire="on"],
-    [data-storm="on"],
-    [data-fairy="on"],
-    [data-christmas="on"]
-  ) .app-main {
-  position: relative;
-  z-index: 910;
+:root[data-appearance="3d"][data-christmas="on"] .header-title {
+  animation: fxXmasTitle 3.5s ease-in-out infinite;
 }
 
-:root[data-appearance="3d"]:is(
-    [data-water="on"],
-    [data-fire="on"],
-    [data-storm="on"],
-    [data-fairy="on"],
-    [data-christmas="on"]
-  ) {
-  --text-muted: var(--text-main);
-  --text-soft: var(--text-main);
-}
-
-:root[data-appearance="3d"]:is(
-    [data-water="on"],
-    [data-fire="on"],
-    [data-storm="on"],
-    [data-fairy="on"],
-    [data-christmas="on"]
-  ) .carousel-container {
-  background: color-mix(in srgb, var(--theme-soft) 85%, transparent);
-}
-
-:root[data-appearance="3d"]:is(
-    [data-water="on"],
-    [data-fire="on"],
-    [data-storm="on"],
-    [data-fairy="on"],
-    [data-christmas="on"]
-  ) .data-card {
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--card-bg-start) 97%, transparent) 0%,
-    color-mix(in srgb, var(--theme-soft) 97%, transparent) 45%,
-    color-mix(in srgb, var(--card-bg-end) 97%, transparent) 100%
-  );
-}
-
-/* ----------------------------------------------------------
-   3. NO MORE "WHERE THE POINTER IS" HIGHLIGHTS
----------------------------------------------------------- */
-
-/* Spotlight on cards */
-:root[data-appearance="3d"] :is(
-    .data-card,
-    .subcard,
-    .sub-card,
-    .staff-group-card,
-    .pick-subcard,
-    .barcode-subcard,
-    .shift-subcard
-  )::before {
-  content: none !important;
-  display: none !important;
-}
-
-/* Cursor-following light on the page background */
-:root[data-appearance="3d"] .app-container {
-  background:
-    radial-gradient(ellipse at 10% 10%, var(--theme-shadow-soft), transparent 45%),
-    radial-gradient(ellipse at 90% 90%, var(--theme-shadow-soft), transparent 45%),
-    linear-gradient(145deg, var(--page-bg-start), var(--page-bg-end));
+@keyframes fxXmasTitle {
+  0%, 100% {
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 8px rgba(255, 215, 120, 0.35);
+  }
+  50% {
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 18px rgba(255, 235, 170, 0.85);
+  }
 }
 
 /* ==========================================================
-   SLIDE CLEANUP + VISIBLE BACKGROUND EFFECTS
-   - Remove decorative layers behind/around slide content.
-   - Keep the page effects visible in slide gutters and softly
-     through content panels without reducing text contrast.
-   - Keep all existing controls, animations and interactions.
+   19. RESPONSIVE
 ========================================================== */
 
-:root[data-appearance="3d"] .carousel-container {
-  background: transparent !important;
-  border-color: transparent !important;
-  box-shadow: none !important;
+@media (max-width: 980px) {
+  :root[data-appearance="3d"] .carousel-links {
+    gap: 12px;
+    padding-top: 4px;
+    padding-bottom: 12px;
+  }
+
+  :root[data-appearance="3d"] .carousel-slide,
+  :root[data-appearance="3d"] .slide-scroll-area {
+    height: auto;
+    min-height: 0;
+  }
+
+  :root[data-appearance="3d"] .slide-scroll-area {
+    overflow: visible;
+  }
+
+  :root[data-appearance="3d"][data-fairy="on"] #root::before {
+    background-size: 700px 90px, 500px 70px, 0 auto, 900px 150px;
+  }
+
+  :root[data-appearance="3d"][data-christmas="on"] #root::before {
+    background-size: 0 auto, 600px 16px, 800px 16px;
+  }
 }
 
-:root[data-appearance="3d"] .carousel,
-:root[data-appearance="3d"] .carousel .slider-wrapper,
-:root[data-appearance="3d"] .carousel .slider,
-:root[data-appearance="3d"] .carousel .slide,
-:root[data-appearance="3d"] .carousel-slide,
-:root[data-appearance="3d"] .slide-scroll-area {
-  background: transparent !important;
-  background-image: none !important;
+@media (max-width: 760px) {
+  .effect-select {
+    padding: 6px 28px 6px 10px;
+  }
+
+  :root[data-appearance="3d"][data-fire="on"] #root::after {
+    background-size: 28px 140px, 28px 140px;
+  }
+
+  :root[data-appearance="3d"][data-fire="on"] #root::before {
+    height: 48px;
+  }
+
+  :root[data-appearance="3d"][data-storm="on"] body::before {
+    height: 36vh;
+  }
+
+  :root[data-appearance="3d"][data-fairy="on"] #root::before {
+    height: 220px;
+  }
 }
 
-/* Let animated scene layers show through the slide area. */
-:root[data-appearance="3d"] .app-main,
-:root[data-appearance="3d"] .carousel-container,
-:root[data-appearance="3d"] .carousel,
-:root[data-appearance="3d"] .carousel .slider-wrapper,
-:root[data-appearance="3d"] .carousel .slide,
-:root[data-appearance="3d"] .carousel-slide,
-:root[data-appearance="3d"] .slide-scroll-area {
-  position: relative;
-  z-index: 910;
+@media (max-width: 520px) {
+  :root[data-appearance="3d"] .carousel-container {
+    border-radius: 18px;
+  }
+
+  :root[data-appearance="3d"] .data-card {
+    border-radius: 16px;
+  }
+
+  :root[data-appearance="3d"] .toast-notification-center {
+    padding: 12px 18px;
+    font-size: 14px;
+  }
 }
 
-/* Main cards remain high-contrast, with only a slight translucency
-   so water, storm, fairy and seasonal effects remain perceptible. */
-:root[data-appearance="3d"] .data-card {
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--card-bg-start) 95%, transparent) 0%,
-    color-mix(in srgb, var(--theme-soft) 95%, transparent) 45%,
-    color-mix(in srgb, var(--card-bg-end) 95%, transparent) 100%
-  ) !important;
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
-}
+/* ==========================================================
+   20. REDUCED MOTION
+   Every 3D animation and transition switches off.
+   Toasts still disappear (fade only, no movement).
+========================================================== */
 
-/* Sub-panels stay more opaque for legibility of labels and values. */
-:root[data-appearance="3d"] :is(
-  .subcard,
-  .sub-card,
-  .staff-group-card,
-  .pick-subcard,
-  .barcode-subcard,
-  .shift-subcard
-) {
-  background: color-mix(in srgb, var(--subcard-bg) 97%, transparent) !important;
-}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-appearance="3d"] *,
+  :root[data-appearance="3d"] *::before,
+  :root[data-appearance="3d"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 
-/* Ensure content text stays above decorative overlays. */
-:root[data-appearance="3d"] .data-card > *,
-:root[data-appearance="3d"] .subcard > *,
-:root[data-appearance="3d"] .sub-card > *,
-:root[data-appearance="3d"] .staff-group-card > *,
-:root[data-appearance="3d"] .pick-subcard > *,
-:root[data-appearance="3d"] .barcode-subcard > *,
-:root[data-appearance="3d"] .shift-subcard > * {
-  position: relative;
-  z-index: 1;
-}
+  :root[data-appearance="3d"] button:hover,
+  :root[data-appearance="3d"] button:active {
+    transform: none;
+  }
 
-/* Do not dim text when an animated scene is enabled. */
-:root[data-appearance="3d"]:is(
-  [data-water="on"],
-  [data-fire="on"],
-  [data-storm="on"],
-  [data-fairy="on"],
-  [data-christmas="on"]
-) .data-card,
-:root[data-appearance="3d"]:is(
-  [data-water="on"],
-  [data-fire="on"],
-  [data-storm="on"],
-  [data-fairy="on"],
-  [data-christmas="on"]
-) .data-card :is(h1, h2, h3, h4, h5, h6, p, label, span, strong, small, td, th) {
-  text-rendering: optimizeLegibility;
+  :root[data-appearance="3d"] .toast-notification-center {
+    animation: slideFadeCenter3dReduced 2s linear forwards !important;
+  }
+
+  .fx-bubble,
+  .fx-flash,
+  .fx-streak,
+  .fx-spark,
+  .fx-shockwave,
+  .fx-lightning,
+  .fx-storm-flash,
+  .fx-sparkle {
+    animation: none !important;
+    display: none;
+  }
+
+  @keyframes slideFadeCenter3dReduced {
+    0%   { opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 1; }
+    100% { opacity: 0; }
+  }
 }
