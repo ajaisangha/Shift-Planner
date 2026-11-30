@@ -2901,128 +2901,92 @@
 }
 
 /* ==========================================================
-   UPDATE: NO EXTRA BACKGROUND BEHIND SLIDES + EFFECTS SHOW ON
-   SLIDES + DARKER, READABLE TEXT
-   Paste at the very end of App1.css.
+   SLIDE CLEANUP + VISIBLE BACKGROUND EFFECTS
+   - Remove decorative layers behind/around slide content.
+   - Keep the page effects visible in slide gutters and softly
+     through content panels without reducing text contrast.
+   - Keep all existing controls, animations and interactions.
 ========================================================== */
-
-/* ----------------------------------------------------------
-   1. REMOVE THE EXTRA PANEL BEHIND THE SLIDES
-   The rounded frame (background, border, shadow, padding)
-   around the carousel is gone. Slides sit directly on the page.
----------------------------------------------------------- */
 
 :root[data-appearance="3d"] .carousel-container {
   background: transparent !important;
   border-color: transparent !important;
   box-shadow: none !important;
-  padding: 0 !important;
 }
 
-/* ----------------------------------------------------------
-   2. EFFECTS SHOW ON THE SLIDES
-   Cards and sub-cards become see-through, so the active effect
-   (clouds, snow, lava glow, stars...) is visible on the slide.
-   Change the two percentages to make the slides more or less
-   see-through (higher = more solid).
----------------------------------------------------------- */
-
-:root[data-appearance="3d"]:is(
-    [data-water="on"],
-    [data-fire="on"],
-    [data-storm="on"],
-    [data-fairy="on"],
-    [data-christmas="on"]
-  ) {
-  --fx-card-alpha: 62%;
-  --fx-sub-alpha: 55%;
+:root[data-appearance="3d"] .carousel,
+:root[data-appearance="3d"] .carousel .slider-wrapper,
+:root[data-appearance="3d"] .carousel .slider,
+:root[data-appearance="3d"] .carousel .slide,
+:root[data-appearance="3d"] .carousel-slide,
+:root[data-appearance="3d"] .slide-scroll-area {
+  background: transparent !important;
+  background-image: none !important;
 }
 
-:root[data-appearance="3d"]:is(
-    [data-water="on"],
-    [data-fire="on"],
-    [data-storm="on"],
-    [data-fairy="on"],
-    [data-christmas="on"]
-  ) .data-card {
+/* Let animated scene layers show through the slide area. */
+:root[data-appearance="3d"] .app-main,
+:root[data-appearance="3d"] .carousel-container,
+:root[data-appearance="3d"] .carousel,
+:root[data-appearance="3d"] .carousel .slider-wrapper,
+:root[data-appearance="3d"] .carousel .slide,
+:root[data-appearance="3d"] .carousel-slide,
+:root[data-appearance="3d"] .slide-scroll-area {
+  position: relative;
+  z-index: 910;
+}
+
+/* Main cards remain high-contrast, with only a slight translucency
+   so water, storm, fairy and seasonal effects remain perceptible. */
+:root[data-appearance="3d"] .data-card {
   background: linear-gradient(
     145deg,
-    color-mix(in srgb, var(--card-bg-start) var(--fx-card-alpha), transparent) 0%,
-    color-mix(in srgb, var(--theme-soft) var(--fx-card-alpha), transparent) 45%,
-    color-mix(in srgb, var(--card-bg-end) var(--fx-card-alpha), transparent) 100%
-  );
+    color-mix(in srgb, var(--card-bg-start) 95%, transparent) 0%,
+    color-mix(in srgb, var(--theme-soft) 95%, transparent) 45%,
+    color-mix(in srgb, var(--card-bg-end) 95%, transparent) 100%
+  ) !important;
+  -webkit-backdrop-filter: blur(2px);
+  backdrop-filter: blur(2px);
 }
 
-:root[data-appearance="3d"]:is(
-    [data-water="on"],
-    [data-fire="on"],
-    [data-storm="on"],
-    [data-fairy="on"],
-    [data-christmas="on"]
-  ) :is(
-    .subcard,
-    .sub-card,
-    .staff-group-card,
-    .pick-subcard,
-    .barcode-subcard,
-    .shift-subcard
-  ) {
-  background: linear-gradient(
-    145deg,
-    color-mix(in srgb, var(--subcard-bg) var(--fx-sub-alpha), transparent),
-    color-mix(in srgb, var(--theme-soft) var(--fx-sub-alpha), transparent)
-  );
+/* Sub-panels stay more opaque for legibility of labels and values. */
+:root[data-appearance="3d"] :is(
+  .subcard,
+  .sub-card,
+  .staff-group-card,
+  .pick-subcard,
+  .barcode-subcard,
+  .shift-subcard
+) {
+  background: color-mix(in srgb, var(--subcard-bg) 97%, transparent) !important;
 }
 
-/* ----------------------------------------------------------
-   3. DARKER TEXT SO IT STAYS READABLE OVER THE EFFECTS
----------------------------------------------------------- */
-
-:root[data-appearance="3d"]:is(
-    [data-water="on"],
-    [data-fire="on"],
-    [data-storm="on"],
-    [data-fairy="on"],
-    [data-christmas="on"]
-  ) {
-  --text-main: #0a1220;
-  --text-heading: #050a14;
-  --text-muted: #1a2433;
-  --text-soft: #243044;
-  --table-head-text: #050a14;
+/* Ensure content text stays above decorative overlays. */
+:root[data-appearance="3d"] .data-card > *,
+:root[data-appearance="3d"] .subcard > *,
+:root[data-appearance="3d"] .sub-card > *,
+:root[data-appearance="3d"] .staff-group-card > *,
+:root[data-appearance="3d"] .pick-subcard > *,
+:root[data-appearance="3d"] .barcode-subcard > *,
+:root[data-appearance="3d"] .shift-subcard > * {
+  position: relative;
+  z-index: 1;
 }
 
-/* Grey and blue text that is set directly in the components */
-
+/* Do not dim text when an animated scene is enabled. */
 :root[data-appearance="3d"]:is(
-    [data-water="on"],
-    [data-fire="on"],
-    [data-storm="on"],
-    [data-fairy="on"],
-    [data-christmas="on"]
-  ) .data-card [style*="color: rgb(91, 100, 114)"] {
-  color: #1a2433 !important;
-}
-
+  [data-water="on"],
+  [data-fire="on"],
+  [data-storm="on"],
+  [data-fairy="on"],
+  [data-christmas="on"]
+) .data-card,
 :root[data-appearance="3d"]:is(
-    [data-water="on"],
-    [data-fire="on"],
-    [data-storm="on"],
-    [data-fairy="on"],
-    [data-christmas="on"]
-  ) .data-card [style*="color: rgb(18, 60, 115)"] {
-  color: #071a35 !important;
-}
-
-/* Slightly stronger text on the slides themselves */
-
-:root[data-appearance="3d"]:is(
-    [data-water="on"],
-    [data-fire="on"],
-    [data-storm="on"],
-    [data-fairy="on"],
-    [data-christmas="on"]
-  ) .data-card {
-  color: var(--text-main) !important;
-  font-weight: 500;
+  [data-water="on"],
+  [data-fire="on"],
+  [data-storm="on"],
+  [data-fairy="on"],
+  [data-christmas="on"]
+) .data-card :is(h1, h2, h3, h4, h5, h6, p, label, span, strong, small, td, th) {
+  text-rendering: optimizeLegibility;
 }
