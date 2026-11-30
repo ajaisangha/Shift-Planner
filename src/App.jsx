@@ -37,6 +37,7 @@ const EFFECT_OPTIONS = [
   { value: "storm", label: "Thunderstorm" },
   { value: "fairy", label: "Fairy land" },
   { value: "christmas", label: "Christmas" },
+  { value: "canada", label: "Canada (autumn)" },
 ];
 
 // Theme color applied once when an effect is picked.
@@ -46,6 +47,7 @@ const EFFECT_THEMES = {
   storm: "black",
   fairy: "pink",
   christmas: "red",
+  canada: "orange",
 };
 
 function readSavedAppearance() {

@@ -400,6 +400,59 @@ const spawnGift = (x, y) => {
   }
 };
 
+/* ---------- Canada: tumbling maple leaves ---------- */
+
+const MAPLE_COLORS = ["#c8102e", "#e03c1f", "#e86f1c", "#f2a900", "#a6192e"];
+
+const MAPLE_PATH =
+  "M12 1 L13.8 6.2 L17.5 4.8 L16.2 8.8 L21 8.5 L18.2 12 L21 14 L15.5 14.5 L16.2 17.5 L12.8 16.2 L12.8 22.5 L11.2 22.5 L11.2 16.2 L7.8 17.5 L8.5 14.5 L3 14 L5.8 12 L3 8.5 L7.8 8.8 L6.5 4.8 L10.2 6.2 Z";
+
+const spawnMapleLeaves = (x, y) => {
+  for (let i = 0; i < 14; i += 1) {
+    const size = 16 + Math.random() * 14;
+    const color = MAPLE_COLORS[Math.floor(Math.random() * MAPLE_COLORS.length)];
+    const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.4;
+    const distance = 45 + Math.random() * 85;
+    const dx = Math.cos(angle) * distance;
+    const dy = Math.sin(angle) * distance;
+    const spin = (Math.random() - 0.5) * 540;
+
+    const svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    Object.assign(svg.style, {
+      position: "fixed",
+      zIndex: "4500",
+      width: `${size}px`,
+      height: `${size}px`,
+      marginLeft: `${-size / 2}px`,
+      marginTop: `${-size / 2}px`,
+      pointerEvents: "none",
+      filter: "drop-shadow(0 2px 4px rgba(80, 20, 0, 0.3))",
+    });
+
+    const leaf = document.createElementNS(SVG_NS, "path");
+    leaf.setAttribute("d", MAPLE_PATH);
+    leaf.setAttribute("fill", color);
+    svg.appendChild(leaf);
+
+    place(svg, x, y, 2200);
+
+    svg.animate(
+      [
+        { opacity: 0, transform: "translate(0px, 0px) scale(0.3) rotate(0deg)", offset: 0 },
+        { opacity: 1, transform: `translate(${dx * 0.6}px, ${dy * 0.6}px) scale(1.05) rotate(${spin * 0.4}deg)`, offset: 0.35 },
+        { opacity: 0.9, transform: `translate(${dx}px, ${dy + 35}px) scale(0.95) rotate(${spin * 0.75}deg)`, offset: 0.72 },
+        { opacity: 0, transform: `translate(${dx + (Math.random() - 0.5) * 40}px, ${dy + 95}px) scale(0.75) rotate(${spin}deg)`, offset: 1 },
+      ],
+      {
+        duration: 1300 + Math.random() * 650,
+        easing: "cubic-bezier(0.22, 0.61, 0.36, 1)",
+        fill: "forwards",
+      }
+    );
+  }
+};
+
 /* ---------- Setup ---------- */
 
 // Cursor spotlight targets.
@@ -454,7 +507,7 @@ export function initFx3d() {
     const y = event.clientY;
 
     // Activate the selected visual effect.
-    if (isOn("data-fire")) {
+        if (isOn("data-fire")) {
       spawnFirecracker(x, y);
     } else if (isOn("data-storm")) {
       spawnLightning(x, y);
@@ -462,6 +515,8 @@ export function initFx3d() {
       spawnSparkles(x, y);
     } else if (isOn("data-christmas")) {
       spawnGift(x, y);
+    } else if (isOn("data-canada")) {
+      spawnMapleLeaves(x, y);
     } else if (isOn("data-water")) {
       spawnBubbles(x, y);
     }
