@@ -1,12 +1,8 @@
-const SPOT =
-  ".data-card, .subcard, .sub-card, .staff-group-card, .pick-subcard, .barcode-subcard, .shift-subcard";
-
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 const FIRE_COLORS = ["#fff3c4", "#ffd24a", "#ff9a1f", "#ff5a1f", "#ff2d2d"];
 const STORM_COLORS = ["#ffffff", "#dbe6ff", "#a9c2ff", "#7d9dff"];
 const SPARKLE_COLORS = ["#ffffff", "#ffd6f0", "#ff9ad5", "#e0b8ff", "#fff0a8"];
-const XMAS_COLORS = ["#ff3b3b", "#ffd24a", "#30c46c", "#ffffff", "#6fa8ff"];
 
 const isOn = (attribute) =>
   document.documentElement.getAttribute(attribute) === "on";
@@ -23,6 +19,62 @@ const spawnFlash = (x, y, modifier = "") => {
   flash.className = `fx-flash ${modifier}`.trim();
   place(flash, x, y, 500);
 };
+
+const NO_EFFECT_TARGETS =
+  "input, textarea, select, option, [contenteditable='true'], [contenteditable='']";
+
+export function initFx3d() {
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    return () => {};
+  }
+
+  const onDown = (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+
+    // Clicking into a field (or the effect dropdown) shows no effect.
+    if (target?.closest(NO_EFFECT_TARGETS)) return;
+
+    const x = event.clientX;
+    const y = event.clientY;
+
+    // Only one effect is active at a time, shown at the pointer.
+    if (isOn("data-fire")) {
+      spawnFirecracker(x, y);
+    } else if (isOn("data-storm")) {
+      spawnLightning(x, y);
+    } else if (isOn("data-fairy")) {
+      spawnSparkles(x, y);
+    } else if (isOn("data-christmas")) {
+      spawnGift(x, y);
+    } else if (isOn("data-water")) {
+      spawnBubbles(x, y);
+    }
+
+    // Ripple + ring only when a button is pressed.
+    const button = target ? target.closest("button") : null;
+
+    if (!button || button.disabled) return;
+
+    const rect = button.getBoundingClientRect();
+    button.style.setProperty("--rx", `${x - rect.left}px`);
+    button.style.setProperty("--ry", `${y - rect.top}px`);
+
+    button.classList.remove("fx-ripple");
+    void button.offsetWidth;
+    button.classList.add("fx-ripple");
+    window.setTimeout(() => button.classList.remove("fx-ripple"), 700);
+
+    const ring = document.createElement("div");
+    ring.className = "fx-shockwave";
+    place(ring, x, y, 750);
+  };
+
+  window.addEventListener("pointerdown", onDown, { passive: true });
+
+  return () => {
+    window.removeEventListener("pointerdown", onDown);
+  };
+}
 
 /* ---------- Underwater: bubbles ---------- */
 

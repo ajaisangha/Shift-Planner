@@ -2782,3 +2782,120 @@
     display: none;
   }
 }
+
+/* ==========================================================
+   UPDATE: BIGGER XMAS LIGHTS, READABLE TEXT, NO CURSOR GLOW
+   Paste at the very end of App1.css.
+========================================================== */
+
+/* ----------------------------------------------------------
+   1. CHRISTMAS LIGHTS: ~1.5x bigger, one string under the header
+---------------------------------------------------------- */
+
+/* Remove the older garland layer so there is only one string */
+:root[data-appearance="3d"][data-christmas="on"] #root::after {
+  content: none;
+}
+
+:root[data-appearance="3d"][data-christmas="on"] .header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  bottom: auto;
+  height: 27px;
+  pointer-events: none;
+  background-color: transparent;
+  background-repeat: repeat-x;
+  background-position: 0 0;
+  background-size: 180px 27px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='18' viewBox='0 0 120 18'><path d='M0 2 Q30 14 60 2 Q90 14 120 2' fill='none' stroke='%23294a36' stroke-width='1.4'/><g fill-opacity='0.32'><circle cx='15' cy='9' r='6.2' fill='%23ff4d4d'/><circle cx='30' cy='11' r='6.2' fill='%23ffd24a'/><circle cx='45' cy='9' r='6.2' fill='%232ecc71'/><circle cx='75' cy='9' r='6.2' fill='%234da3ff'/><circle cx='90' cy='11' r='6.2' fill='%23ff4d4d'/><circle cx='105' cy='9' r='6.2' fill='%23ffd24a'/></g><circle cx='15' cy='9' r='3.6' fill='%23ff4d4d'/><circle cx='30' cy='11' r='3.6' fill='%23ffd24a'/><circle cx='45' cy='9' r='3.6' fill='%232ecc71'/><circle cx='75' cy='9' r='3.6' fill='%234da3ff'/><circle cx='90' cy='11' r='3.6' fill='%23ff4d4d'/><circle cx='105' cy='9' r='3.6' fill='%23ffd24a'/></svg>");
+  animation: fxXmasLightsBig 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes fxXmasLightsBig {
+  from { opacity: 0.6; }
+  to   { opacity: 1; }
+}
+
+/* ----------------------------------------------------------
+   2. READABLE TEXT IN EVERY EFFECT
+   - The app content sits above all effect layers, so clouds,
+     rain, tints, snow and glows can never dim or cover text.
+   - Panels stay almost solid (effects still show around them).
+   - Muted and soft grey text is raised to the main text color.
+---------------------------------------------------------- */
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) .app-main {
+  position: relative;
+  z-index: 910;
+}
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) {
+  --text-muted: var(--text-main);
+  --text-soft: var(--text-main);
+}
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) .carousel-container {
+  background: color-mix(in srgb, var(--theme-soft) 85%, transparent);
+}
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) .data-card {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--card-bg-start) 97%, transparent) 0%,
+    color-mix(in srgb, var(--theme-soft) 97%, transparent) 45%,
+    color-mix(in srgb, var(--card-bg-end) 97%, transparent) 100%
+  );
+}
+
+/* ----------------------------------------------------------
+   3. NO MORE "WHERE THE POINTER IS" HIGHLIGHTS
+---------------------------------------------------------- */
+
+/* Spotlight on cards */
+:root[data-appearance="3d"] :is(
+    .data-card,
+    .subcard,
+    .sub-card,
+    .staff-group-card,
+    .pick-subcard,
+    .barcode-subcard,
+    .shift-subcard
+  )::before {
+  content: none !important;
+  display: none !important;
+}
+
+/* Cursor-following light on the page background */
+:root[data-appearance="3d"] .app-container {
+  background:
+    radial-gradient(ellipse at 10% 10%, var(--theme-shadow-soft), transparent 45%),
+    radial-gradient(ellipse at 90% 90%, var(--theme-shadow-soft), transparent 45%),
+    linear-gradient(145deg, var(--page-bg-start), var(--page-bg-end));
+}

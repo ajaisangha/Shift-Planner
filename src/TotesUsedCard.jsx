@@ -4,6 +4,7 @@ import { db } from "./firebase";
 import "./App.css";
 import "./totesused.css";
 import ToastPortal from "./ToastPortal";
+import { createPortal } from "react-dom";
 
 const TOTESDOC = doc(db, "totes", "totesUsed");
 
@@ -848,265 +849,272 @@ export default function TotesUsedCard({
         </div>
       </div>
 
-      {showOvercapacityModal && (
-        <div
-          className="totes-modal-overlay"
-          onClick={() => setShowOvercapacityModal(false)}
-        >
-          <div className="totes-modal" onClick={(e) => e.stopPropagation()}>
-            <div className="totes-modal-header">
-              <div>
-                <h3>Overcapacity Route Details</h3>
-                <p>Total Overcapacity Totes: {totalOvercapacity}</p>
-              </div>
-
-              <button
-                type="button"
-                className="totes-modal-close"
-                onClick={() => setShowOvercapacityModal(false)}
-                aria-label="Close overcapacity modal"
-              />
-            </div>
-
-            <div className="totes-modal-body">
-              {overcapacityRows.length === 0 ? (
-                <p className="no-data">No overcapacity routes found.</p>
-              ) : (
-                <div className="totes-modal-table-wrap">
-                  <table className="totes-modal-table">
-                    <thead>
-                      <tr>
-                        <th>Route</th>
-                        <th>Route ID</th>
-                        <th>Consignment</th>
-                        <th>Amb Totes</th>
-                        <th>Chill + Freezer</th>
-                        <th>Overcapacity</th>
-                      </tr>
-                    </thead>
-
-                    <tbody>
-                      {overcapacityRows.map((row) => (
-                        <tr key={row.consignment}>
-                          <td>{row.route}</td>
-                          <td>{row.shipment || "-"}</td>
-                          <td>{row.consignment}</td>
-                          <td>{row.ambient || 0}</td>
-                          <td>{row.chillFreezerCombined}</td>
-                          <td>{row.totalOver}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+      {showOvercapacityModal &&
+        createPortal(
+          <div
+            className="totes-modal-overlay"
+            onClick={() => setShowOvercapacityModal(false)}
+          >
+            <div className="totes-modal" onClick={(e) => e.stopPropagation()}>
+              <div className="totes-modal-header">
+                <div>
+                  <h3>Overcapacity Route Details</h3>
+                  <p>Total Overcapacity Totes: {totalOvercapacity}</p>
                 </div>
-              )}
-            </div>
-          </div>
-        </div>
-      )}
 
-      {showRouteDeleteModal && selectedRoute && (
-        <div className="totes-modal-overlay" onClick={closeRouteDeleteModal}>
-          <div
-            className="totes-modal route-delete-modal"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="totes-modal-header">
-              <div>
-                <h3>Manage {selectedRoute.short} Routes</h3>
-                <p>
-                  {selectedRoute.count} uploaded route
-                  {selectedRoute.count === 1 ? "" : "s"} available
-                </p>
-              </div>
-
-              <button
-                type="button"
-                className="totes-modal-close"
-                onClick={closeRouteDeleteModal}
-                aria-label="Close route deletion modal"
-              />
-            </div>
-
-            <div className="totes-modal-body route-delete-modal-body">
-              <p className="route-delete-message">
-                Enter how many routes you want to remove. This removes the most
-                recently uploaded consignments for{" "}
-                <strong>{selectedRoute.short}</strong>.
-              </p>
-
-              <label
-                className="route-delete-label"
-                htmlFor="routes-to-delete"
-              >
-                Number of routes to delete
-              </label>
-
-              <input
-                id="routes-to-delete"
-                className="route-delete-input"
-                type="number"
-                min="1"
-                max={selectedRoute.count}
-                value={routesToDelete}
-                onChange={(e) => setRoutesToDelete(e.target.value)}
-                placeholder={`1 - ${selectedRoute.count}`}
-              />
-
-              <div className="route-delete-actions">
                 <button
                   type="button"
-                  className="calculate-btn"
-                  onClick={handleDeleteSomeRoutes}
+                  className="totes-modal-close"
+                  onClick={() => setShowOvercapacityModal(false)}
+                  aria-label="Close overcapacity modal"
+                />
+              </div>
+
+              <div className="totes-modal-body">
+                {overcapacityRows.length === 0 ? (
+                  <p className="no-data">No overcapacity routes found.</p>
+                ) : (
+                  <div className="totes-modal-table-wrap">
+                    <table className="totes-modal-table">
+                      <thead>
+                        <tr>
+                          <th>Route</th>
+                          <th>Route ID</th>
+                          <th>Consignment</th>
+                          <th>Amb Totes</th>
+                          <th>Chill + Freezer</th>
+                          <th>Overcapacity</th>
+                        </tr>
+                      </thead>
+
+                      <tbody>
+                        {overcapacityRows.map((row) => (
+                          <tr key={row.consignment}>
+                            <td>{row.route}</td>
+                            <td>{row.shipment || "-"}</td>
+                            <td>{row.consignment}</td>
+                            <td>{row.ambient || 0}</td>
+                            <td>{row.chillFreezerCombined}</td>
+                            <td>{row.totalOver}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+              </div>
+            </div>
+          </div>,
+          document.body
+        )}
+
+      {showRouteDeleteModal &&
+        selectedRoute &&
+        createPortal(
+          <div className="totes-modal-overlay" onClick={closeRouteDeleteModal}>
+            <div
+              className="totes-modal route-delete-modal"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="totes-modal-header">
+                <div>
+                  <h3>Manage {selectedRoute.short} Routes</h3>
+                  <p>
+                    {selectedRoute.count} uploaded route
+                    {selectedRoute.count === 1 ? "" : "s"} available
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  className="totes-modal-close"
+                  onClick={closeRouteDeleteModal}
+                  aria-label="Close route deletion modal"
+                />
+              </div>
+
+              <div className="totes-modal-body route-delete-modal-body">
+                <p className="route-delete-message">
+                  Enter how many routes you want to remove. This removes the
+                  most recently uploaded consignments for{" "}
+                  <strong>{selectedRoute.short}</strong>.
+                </p>
+
+                <label
+                  className="route-delete-label"
+                  htmlFor="routes-to-delete"
                 >
-                  Delete Selected Amount
+                  Number of routes to delete
+                </label>
+
+                <input
+                  id="routes-to-delete"
+                  className="route-delete-input"
+                  type="number"
+                  min="1"
+                  max={selectedRoute.count}
+                  value={routesToDelete}
+                  onChange={(e) => setRoutesToDelete(e.target.value)}
+                  placeholder={`1 - ${selectedRoute.count}`}
+                />
+
+                <div className="route-delete-actions">
+                  <button
+                    type="button"
+                    className="calculate-btn"
+                    onClick={handleDeleteSomeRoutes}
+                  >
+                    Delete Selected Amount
+                  </button>
+
+                  <button
+                    type="button"
+                    className="clear-btn"
+                    onClick={handleDeleteAllRoutes}
+                  >
+                    Delete All Routes
+                  </button>
+                </div>
+
+                <div className="route-delete-divider">
+                  <span>OR</span>
+                </div>
+
+                <button
+                  type="button"
+                  className="calculate-btn route-delete-search-btn"
+                  onClick={openConsignmentDeleteModal}
+                >
+                  Search by Consignment
                 </button>
 
                 <button
                   type="button"
-                  className="clear-btn"
-                  onClick={handleDeleteAllRoutes}
+                  className="route-delete-cancel"
+                  onClick={closeRouteDeleteModal}
                 >
-                  Delete All Routes
+                  Cancel
                 </button>
               </div>
-
-              <div className="route-delete-divider">
-                <span>OR</span>
-              </div>
-
-              <button
-                type="button"
-                className="calculate-btn route-delete-search-btn"
-                onClick={openConsignmentDeleteModal}
-              >
-                Search by Consignment
-              </button>
-
-              <button
-                type="button"
-                className="route-delete-cancel"
-                onClick={closeRouteDeleteModal}
-              >
-                Cancel
-              </button>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
 
-      {showConsignmentDeleteModal && (
-        <div
-          className="totes-modal-overlay"
-          onClick={closeConsignmentDeleteModal}
-        >
+      {showConsignmentDeleteModal &&
+        createPortal(
           <div
-            className="totes-modal route-delete-modal"
-            onClick={(e) => e.stopPropagation()}
+            className="totes-modal-overlay"
+            onClick={closeConsignmentDeleteModal}
           >
-            <div className="totes-modal-header">
-              <div>
-                <h3>Delete by Consignment</h3>
-                <p>Search uploaded data using the Consignment column.</p>
+            <div
+              className="totes-modal route-delete-modal"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="totes-modal-header">
+                <div>
+                  <h3>Delete by Consignment</h3>
+                  <p>Search uploaded data using the Consignment column.</p>
+                </div>
+
+                <button
+                  type="button"
+                  className="totes-modal-close"
+                  onClick={closeConsignmentDeleteModal}
+                  aria-label="Close consignment search modal"
+                />
               </div>
 
-              <button
-                type="button"
-                className="totes-modal-close"
-                onClick={closeConsignmentDeleteModal}
-                aria-label="Close consignment search modal"
-              />
-            </div>
+              <div className="totes-modal-body route-delete-modal-body">
+                <label
+                  className="route-delete-label"
+                  htmlFor="consignment-search"
+                >
+                  Search consignment
+                </label>
 
-            <div className="totes-modal-body route-delete-modal-body">
-              <label
-                className="route-delete-label"
-                htmlFor="consignment-search"
-              >
-                Search consignment
-              </label>
+                <input
+                  id="consignment-search"
+                  className="route-delete-input consignment-search-input"
+                  type="text"
+                  value={consignmentSearch}
+                  onChange={(e) => {
+                    setConsignmentSearch(e.target.value);
+                    setSelectedConsignment(null);
+                  }}
+                  placeholder="Enter consignment number"
+                  autoFocus
+                />
 
-              <input
-                id="consignment-search"
-                className="route-delete-input consignment-search-input"
-                type="text"
-                value={consignmentSearch}
-                onChange={(e) => {
-                  setConsignmentSearch(e.target.value);
-                  setSelectedConsignment(null);
-                }}
-                placeholder="Enter consignment number"
-                autoFocus
-              />
-
-              {!normalizedConsignmentSearch && (
-                <p className="consignment-search-help">
-                  Enter a full or partial consignment number to search.
-                </p>
-              )}
-
-              {normalizedConsignmentSearch &&
-                consignmentMatches.length === 0 && (
-                  <p className="no-data consignment-search-help">
-                    No matching consignments found.
+                {!normalizedConsignmentSearch && (
+                  <p className="consignment-search-help">
+                    Enter a full or partial consignment number to search.
                   </p>
                 )}
 
-              {consignmentMatches.length > 0 && (
-                <div className="consignment-results">
-                  {consignmentMatches.map((row) => (
-                    <button
-                      key={row.consignment}
-                      type="button"
-                      className={`consignment-result-row ${
-                        selectedConsignment?.consignment === row.consignment
-                          ? "selected"
-                          : ""
-                      }`}
-                      onClick={() => setSelectedConsignment(row)}
-                    >
-                      <span className="consignment-result-id">
-                        {row.consignment}
-                      </span>
-                      <span className="consignment-result-route">
-                        {row.route || "Unknown route"}
-                      </span>
-                    </button>
-                  ))}
-                </div>
-              )}
+                {normalizedConsignmentSearch &&
+                  consignmentMatches.length === 0 && (
+                    <p className="no-data consignment-search-help">
+                      No matching consignments found.
+                    </p>
+                  )}
 
-              {selectedConsignment && (
-                <div className="selected-consignment-info">
-                  Selected: <strong>{selectedConsignment.consignment}</strong>
-                  <br />
-                  Route:{" "}
-                  <strong>{selectedConsignment.route || "Unknown"}</strong>
-                </div>
-              )}
+                {consignmentMatches.length > 0 && (
+                  <div className="consignment-results">
+                    {consignmentMatches.map((row) => (
+                      <button
+                        key={row.consignment}
+                        type="button"
+                        className={`consignment-result-row ${
+                          selectedConsignment?.consignment === row.consignment
+                            ? "selected"
+                            : ""
+                        }`}
+                        onClick={() => setSelectedConsignment(row)}
+                      >
+                        <span className="consignment-result-id">
+                          {row.consignment}
+                        </span>
+                        <span className="consignment-result-route">
+                          {row.route || "Unknown route"}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
 
-              <div className="route-delete-actions">
+                {selectedConsignment && (
+                  <div className="selected-consignment-info">
+                    Selected: <strong>{selectedConsignment.consignment}</strong>
+                    <br />
+                    Route:{" "}
+                    <strong>{selectedConsignment.route || "Unknown"}</strong>
+                  </div>
+                )}
+
+                <div className="route-delete-actions">
+                  <button
+                    type="button"
+                    className="clear-btn"
+                    onClick={handleDeleteConsignment}
+                    disabled={!selectedConsignment}
+                  >
+                    Delete Selected Consignment
+                  </button>
+                </div>
+
                 <button
                   type="button"
-                  className="clear-btn"
-                  onClick={handleDeleteConsignment}
-                  disabled={!selectedConsignment}
+                  className="route-delete-cancel"
+                  onClick={closeConsignmentDeleteModal}
                 >
-                  Delete Selected Consignment
+                  Cancel
                 </button>
               </div>
-
-              <button
-                type="button"
-                className="route-delete-cancel"
-                onClick={closeConsignmentDeleteModal}
-              >
-                Cancel
-              </button>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
 
       {toast.show && <ToastPortal message={toast.message} />}
     </section>
