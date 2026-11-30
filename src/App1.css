@@ -2899,3 +2899,130 @@
     radial-gradient(ellipse at 90% 90%, var(--theme-shadow-soft), transparent 45%),
     linear-gradient(145deg, var(--page-bg-start), var(--page-bg-end));
 }
+
+/* ==========================================================
+   UPDATE: NO EXTRA BACKGROUND BEHIND SLIDES + EFFECTS SHOW ON
+   SLIDES + DARKER, READABLE TEXT
+   Paste at the very end of App1.css.
+========================================================== */
+
+/* ----------------------------------------------------------
+   1. REMOVE THE EXTRA PANEL BEHIND THE SLIDES
+   The rounded frame (background, border, shadow, padding)
+   around the carousel is gone. Slides sit directly on the page.
+---------------------------------------------------------- */
+
+:root[data-appearance="3d"] .carousel-container {
+  background: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+/* ----------------------------------------------------------
+   2. EFFECTS SHOW ON THE SLIDES
+   Cards and sub-cards become see-through, so the active effect
+   (clouds, snow, lava glow, stars...) is visible on the slide.
+   Change the two percentages to make the slides more or less
+   see-through (higher = more solid).
+---------------------------------------------------------- */
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) {
+  --fx-card-alpha: 62%;
+  --fx-sub-alpha: 55%;
+}
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) .data-card {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--card-bg-start) var(--fx-card-alpha), transparent) 0%,
+    color-mix(in srgb, var(--theme-soft) var(--fx-card-alpha), transparent) 45%,
+    color-mix(in srgb, var(--card-bg-end) var(--fx-card-alpha), transparent) 100%
+  );
+}
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) :is(
+    .subcard,
+    .sub-card,
+    .staff-group-card,
+    .pick-subcard,
+    .barcode-subcard,
+    .shift-subcard
+  ) {
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--subcard-bg) var(--fx-sub-alpha), transparent),
+    color-mix(in srgb, var(--theme-soft) var(--fx-sub-alpha), transparent)
+  );
+}
+
+/* ----------------------------------------------------------
+   3. DARKER TEXT SO IT STAYS READABLE OVER THE EFFECTS
+---------------------------------------------------------- */
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) {
+  --text-main: #0a1220;
+  --text-heading: #050a14;
+  --text-muted: #1a2433;
+  --text-soft: #243044;
+  --table-head-text: #050a14;
+}
+
+/* Grey and blue text that is set directly in the components */
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) .data-card [style*="color: rgb(91, 100, 114)"] {
+  color: #1a2433 !important;
+}
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) .data-card [style*="color: rgb(18, 60, 115)"] {
+  color: #071a35 !important;
+}
+
+/* Slightly stronger text on the slides themselves */
+
+:root[data-appearance="3d"]:is(
+    [data-water="on"],
+    [data-fire="on"],
+    [data-storm="on"],
+    [data-fairy="on"],
+    [data-christmas="on"]
+  ) .data-card {
+  color: var(--text-main) !important;
+  font-weight: 500;
+}
