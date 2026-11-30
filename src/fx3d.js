@@ -1,3 +1,4 @@
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 const FIRE_COLORS = ["#fff3c4", "#ffd24a", "#ff9a1f", "#ff5a1f", "#ff2d2d"];
@@ -22,59 +23,6 @@ const spawnFlash = (x, y, modifier = "") => {
 
 const NO_EFFECT_TARGETS =
   "input, textarea, select, option, [contenteditable='true'], [contenteditable='']";
-
-export function initFx3d() {
-  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-    return () => {};
-  }
-
-  const onDown = (event) => {
-    const target = event.target instanceof Element ? event.target : null;
-
-    // Clicking into a field (or the effect dropdown) shows no effect.
-    if (target?.closest(NO_EFFECT_TARGETS)) return;
-
-    const x = event.clientX;
-    const y = event.clientY;
-
-    // Only one effect is active at a time, shown at the pointer.
-    if (isOn("data-fire")) {
-      spawnFirecracker(x, y);
-    } else if (isOn("data-storm")) {
-      spawnLightning(x, y);
-    } else if (isOn("data-fairy")) {
-      spawnSparkles(x, y);
-    } else if (isOn("data-christmas")) {
-      spawnGift(x, y);
-    } else if (isOn("data-water")) {
-      spawnBubbles(x, y);
-    }
-
-    // Ripple + ring only when a button is pressed.
-    const button = target ? target.closest("button") : null;
-
-    if (!button || button.disabled) return;
-
-    const rect = button.getBoundingClientRect();
-    button.style.setProperty("--rx", `${x - rect.left}px`);
-    button.style.setProperty("--ry", `${y - rect.top}px`);
-
-    button.classList.remove("fx-ripple");
-    void button.offsetWidth;
-    button.classList.add("fx-ripple");
-    window.setTimeout(() => button.classList.remove("fx-ripple"), 700);
-
-    const ring = document.createElement("div");
-    ring.className = "fx-shockwave";
-    place(ring, x, y, 750);
-  };
-
-  window.addEventListener("pointerdown", onDown, { passive: true });
-
-  return () => {
-    window.removeEventListener("pointerdown", onDown);
-  };
-}
 
 /* ---------- Underwater: bubbles ---------- */
 
@@ -110,10 +58,12 @@ const spawnFirecracker = (x, y) => {
   for (let i = 0; i < 10; i += 1) {
     const streak = document.createElement("span");
     streak.className = "fx-streak";
+
     streak.style.setProperty(
       "--ang",
       `${(360 / 10) * i + Math.random() * 20}deg`
     );
+
     streak.style.setProperty("--len", `${45 + Math.random() * 45}px`);
     place(streak, x, y, 700);
   }
@@ -272,6 +222,7 @@ const spawnSparkles = (x, y) => {
     const size = 8 + Math.random() * 14;
     const color =
       SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)];
+
     const star = document.createElement("span");
 
     star.className = "fx-sparkle";
@@ -316,8 +267,8 @@ const spawnGift = (x, y) => {
   const ribbonBand = (ribbon, base) =>
     `linear-gradient(90deg, transparent 42%, ${ribbon} 42%, ${ribbon} 58%, transparent 58%), ${base}`;
 
-  /* Gift container */
   const gift = document.createElement("div");
+
   Object.assign(gift.style, {
     position: "fixed",
     zIndex: "4500",
@@ -328,8 +279,8 @@ const spawnGift = (x, y) => {
     transformOrigin: "50% 100%",
   });
 
-  /* Box */
   const box = document.createElement("span");
+
   Object.assign(box.style, {
     position: "absolute",
     display: "block",
@@ -343,8 +294,8 @@ const spawnGift = (x, y) => {
       "inset 0 -5px 0 rgba(0,0,0,0.18), 0 4px 8px rgba(0,0,0,0.25)",
   });
 
-  /* Lid */
   const lid = document.createElement("span");
+
   Object.assign(lid.style, {
     position: "absolute",
     display: "block",
@@ -358,8 +309,8 @@ const spawnGift = (x, y) => {
     transformOrigin: "0 100%",
   });
 
-  /* Bow on the lid */
   const bow = document.createElement("span");
+
   Object.assign(bow.style, {
     position: "absolute",
     display: "block",
@@ -374,9 +325,9 @@ const spawnGift = (x, y) => {
   lid.appendChild(bow);
   gift.appendChild(lid);
   gift.appendChild(box);
+
   place(gift, x, y, duration + 300);
 
-  /* Pop up, hold, float up and fade */
   gift.animate(
     [
       { opacity: 1, transform: "translateY(10px) scale(0)", offset: 0 },
@@ -388,7 +339,6 @@ const spawnGift = (x, y) => {
     { duration, easing: "ease-out", fill: "forwards" }
   );
 
-  /* Lid flips open */
   lid.animate(
     [
       { transform: "translate(0px, 0px) rotate(0deg)", offset: 0 },
@@ -399,17 +349,18 @@ const spawnGift = (x, y) => {
     { duration, easing: "ease-out", fill: "forwards" }
   );
 
-  /* Confetti bursts out when the lid opens */
   for (let i = 0; i < 18; i += 1) {
     const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3;
     const distance = 40 + Math.random() * 80;
     const dx = Math.cos(angle) * distance;
     const dy = Math.sin(angle) * distance;
     const spin = (Math.random() - 0.5) * 720;
+
     const color =
       CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
 
     const piece = document.createElement("span");
+
     Object.assign(piece.style, {
       position: "fixed",
       zIndex: "4500",
@@ -451,6 +402,9 @@ const spawnGift = (x, y) => {
 
 /* ---------- Setup ---------- */
 
+// Cursor spotlight targets.
+const SPOT = "[data-spotlight], .data-card";
+
 export function initFx3d() {
   if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
     return () => {};
@@ -464,13 +418,14 @@ export function initFx3d() {
 
     const { clientX, clientY, target } = event;
 
-    frame = requestAnimationFrame(() => {
+    frame = window.requestAnimationFrame(() => {
       frame = 0;
 
       root.style.setProperty(
         "--fx-x",
         `${(clientX / window.innerWidth) * 100}%`
       );
+
       root.style.setProperty(
         "--fx-y",
         `${(clientY / window.innerHeight) * 100}%`
@@ -480,18 +435,25 @@ export function initFx3d() {
 
       while (element) {
         const rect = element.getBoundingClientRect();
+
         element.style.setProperty("--mx", `${clientX - rect.left}px`);
         element.style.setProperty("--my", `${clientY - rect.top}px`);
+
         element = element.parentElement?.closest(SPOT) ?? null;
       }
     });
   };
 
   const onDown = (event) => {
+    const target = event.target instanceof Element ? event.target : null;
+
+    // Ignore form fields.
+    if (target?.closest(NO_EFFECT_TARGETS)) return;
+
     const x = event.clientX;
     const y = event.clientY;
 
-        // Only one effect is active at a time, shown at the pointer.
+    // Activate the selected visual effect.
     if (isOn("data-fire")) {
       spawnFirecracker(x, y);
     } else if (isOn("data-storm")) {
@@ -504,32 +466,41 @@ export function initFx3d() {
       spawnBubbles(x, y);
     }
 
-    // Ripple + ring only when a button is pressed.
-    const button =
-      event.target instanceof Element ? event.target.closest("button") : null;
+    // Button ripple and shockwave.
+    const button = target?.closest("button");
 
     if (!button || button.disabled) return;
 
     const rect = button.getBoundingClientRect();
+
     button.style.setProperty("--rx", `${x - rect.left}px`);
     button.style.setProperty("--ry", `${y - rect.top}px`);
 
     button.classList.remove("fx-ripple");
     void button.offsetWidth;
     button.classList.add("fx-ripple");
-    window.setTimeout(() => button.classList.remove("fx-ripple"), 700);
+
+    window.setTimeout(() => {
+      button.classList.remove("fx-ripple");
+    }, 700);
 
     const ring = document.createElement("div");
     ring.className = "fx-shockwave";
+
     place(ring, x, y, 750);
   };
 
   window.addEventListener("pointermove", onMove, { passive: true });
   window.addEventListener("pointerdown", onDown, { passive: true });
 
+  // Cleanup function.
   return () => {
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("pointerdown", onDown);
-    if (frame) cancelAnimationFrame(frame);
+
+    if (frame) {
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+    }
   };
 }
