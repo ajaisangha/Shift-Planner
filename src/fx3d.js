@@ -453,6 +453,78 @@ const spawnMapleLeaves = (x, y) => {
   }
 };
 
+/* ---------- Canada: pop-up Canadian flag + red & white burst ---------- */
+
+const CANADA_CONFETTI = ["#d80621", "#ffffff", "#ff3b4e", "#f8fafc"];
+
+const spawnCanadaPop = (x, y) => {
+  const duration = 1400;
+
+  const flag = document.createElementNS(SVG_NS, "svg");
+  flag.setAttribute("viewBox", "0 0 60 32");
+  Object.assign(flag.style, {
+    position: "fixed",
+    zIndex: "4500",
+    width: "54px",
+    height: "29px",
+    marginLeft: "-27px",
+    marginTop: "-15px",
+    borderRadius: "4px",
+    boxShadow: "0 4px 12px rgba(180, 0, 20, 0.35)",
+    pointerEvents: "none",
+  });
+
+  flag.innerHTML =
+    '<rect width="60" height="32" fill="#ffffff"/>' +
+    '<rect width="15" height="32" fill="#d80621"/>' +
+    '<rect x="45" width="15" height="32" fill="#d80621"/>' +
+    `<g transform="translate(18 4) scale(1.0)"><path d="${MAPLE_PATH}" fill="#d80621"/></g>`;
+
+  place(flag, x, y, duration + 200);
+
+  flag.animate(
+    [
+      { opacity: 0, transform: "translateY(12px) scale(0.2) rotate(-10deg)", offset: 0 },
+      { opacity: 1, transform: "translateY(-10px) scale(1.18) rotate(4deg)", offset: 0.25 },
+      { opacity: 1, transform: "translateY(-6px) scale(1) rotate(-2deg)", offset: 0.7 },
+      { opacity: 0, transform: "translateY(-34px) scale(0.85) rotate(6deg)", offset: 1 },
+    ],
+    { duration, easing: "ease-out", fill: "forwards" }
+  );
+
+  for (let i = 0; i < 16; i += 1) {
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 35 + Math.random() * 75;
+    const dx = Math.cos(angle) * distance;
+    const dy = Math.sin(angle) * distance;
+    const spin = (Math.random() - 0.5) * 540;
+    const color = CANADA_CONFETTI[Math.floor(Math.random() * CANADA_CONFETTI.length)];
+
+    const piece = document.createElement("span");
+    Object.assign(piece.style, {
+      position: "fixed",
+      zIndex: "4500",
+      width: `${5 + Math.random() * 4}px`,
+      height: `${8 + Math.random() * 5}px`,
+      borderRadius: "2px",
+      background: color,
+      boxShadow: "0 1px 3px rgba(0, 0, 0, 0.2)",
+      pointerEvents: "none",
+    });
+
+    place(piece, x, y, 1600);
+
+    piece.animate(
+      [
+        { opacity: 1, transform: "translate(0px, 0px) rotate(0deg)", offset: 0 },
+        { opacity: 1, transform: `translate(${dx}px, ${dy}px) rotate(${spin * 0.6}deg)`, offset: 0.6 },
+        { opacity: 0, transform: `translate(${dx}px, ${dy + 45}px) rotate(${spin}deg)`, offset: 1 },
+      ],
+      { duration: 850 + Math.random() * 450, easing: "ease-out", fill: "forwards" }
+    );
+  }
+};
+
 /* ---------- Setup ---------- */
 
 // Cursor spotlight targets.
@@ -517,8 +589,11 @@ export function initFx3d() {
       spawnGift(x, y);
     } else if (isOn("data-canada")) {
       spawnMapleLeaves(x, y);
+    } else if (isOn("data-canadaday")) {
+      spawnCanadaPop(x, y);
     } else if (isOn("data-water")) {
       spawnBubbles(x, y);
+      
     }
 
     // Button ripple and shockwave.

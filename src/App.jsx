@@ -33,11 +33,12 @@ const CLEAR_DOCUMENTS = [
 const EFFECT_OPTIONS = [
   { value: "none", label: "No effect" },
   { value: "water", label: "Underwater" },
-  { value: "fire", label: "Fire (volcano)" },
+  { value: "fire", label: "Volcano" },
   { value: "storm", label: "Thunderstorm" },
   { value: "fairy", label: "Fairy land" },
   { value: "christmas", label: "Christmas" },
-  { value: "canada", label: "Canada (autumn)" },
+  { value: "canada", label: "Autumn" },
+  { value: "canadaday", label: "Canada" },
 ];
 
 // Theme color applied once when an effect is picked.
@@ -48,6 +49,7 @@ const EFFECT_THEMES = {
   fairy: "pink",
   christmas: "red",
   canada: "orange",
+  canadaday: "red",
 };
 
 function readSavedAppearance() {

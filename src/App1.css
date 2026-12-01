@@ -936,7 +936,8 @@
     [data-storm="on"],
     [data-fairy="on"],
     [data-christmas="on"],
-    [data-canada="on"]
+    [data-canada="on"],
+    [data-canadaday="on"]
   ) {
   --fx-card-alpha: 62%;
   --fx-sub-alpha: 55%;
@@ -953,7 +954,8 @@
     [data-storm="on"],
     [data-fairy="on"],
     [data-christmas="on"],
-    [data-canada="on"]
+    [data-canada="on"],
+    [data-canadaday="on"]
   ) .app-main {
   position: relative;
   z-index: 910;
@@ -965,7 +967,8 @@
     [data-storm="on"],
     [data-fairy="on"],
     [data-christmas="on"],
-    [data-canada="on"]
+    [data-canada="on"],
+    [data-canadaday="on"]
   ) .data-card {
   background: linear-gradient(
     145deg,
@@ -983,7 +986,8 @@
     [data-storm="on"],
     [data-fairy="on"],
     [data-christmas="on"],
-    [data-canada="on"]
+    [data-canada="on"],
+    [data-canadaday="on"]
   ) :is(
     .subcard,
     .sub-card,
@@ -1007,7 +1011,8 @@
     [data-storm="on"],
     [data-fairy="on"],
     [data-christmas="on"],
-    [data-canada="on"]
+    [data-canada="on"],
+    [data-canadaday="on"]
   ) .data-card [style*="color: rgb(91, 100, 114)"] {
   color: #1a2433 !important;
 }
@@ -1018,7 +1023,8 @@
     [data-storm="on"],
     [data-fairy="on"],
     [data-christmas="on"],
-    [data-canada="on"]
+    [data-canada="on"],
+    [data-canadaday="on"]
   ) .data-card [style*="color: rgb(18, 60, 115)"] {
   color: #071a35 !important;
 }
@@ -1512,11 +1518,11 @@
   pointer-events: none;
   background-size: 700px 700px;
   background-image:
-    radial-gradient(circle 4px at 120px 620px, rgba(255, 210, 90, 0.9), rgba(255, 120, 0, 0.45) 55%, transparent 100%),
-    radial-gradient(circle 3px at 330px 420px, rgba(255, 190, 70, 0.85), rgba(255, 110, 0, 0.4) 55%, transparent 100%),
-    radial-gradient(circle 5px at 540px 660px, rgba(255, 200, 80, 0.85), rgba(255, 100, 0, 0.4) 55%, transparent 100%),
-    radial-gradient(circle 3px at 620px 230px, rgba(255, 220, 110, 0.9), rgba(255, 120, 0, 0.4) 55%, transparent 100%),
-    radial-gradient(circle 4px at 220px 140px, rgba(255, 190, 70, 0.8), rgba(255, 90, 0, 0.4) 55%, transparent 100%);
+    radial-gradient(circle 18px at 120px 620px, rgba(255, 230, 130, 0.92), rgba(255, 115, 0, 0.55) 52%, transparent 100%),
+    radial-gradient(circle 13px at 330px 420px, rgba(255, 200, 85, 0.88), rgba(255, 95, 0, 0.5) 52%, transparent 100%),
+    radial-gradient(circle 22px at 540px 660px, rgba(255, 215, 100, 0.9), rgba(255, 90, 0, 0.5) 52%, transparent 100%),
+    radial-gradient(circle 14px at 620px 230px, rgba(255, 235, 140, 0.92), rgba(255, 110, 0, 0.5) 52%, transparent 100%),
+    radial-gradient(circle 16px at 220px 140px, rgba(255, 205, 90, 0.85), rgba(255, 85, 0, 0.48) 52%, transparent 100%);
   animation: fxEmbersUp 22s linear infinite;
 }
 
@@ -1531,9 +1537,9 @@
   pointer-events: none;
   background-size: 520px 520px;
   background-image:
-    radial-gradient(circle 3px at 70px 470px,  rgba(255, 200, 90, 0.85), rgba(255, 110, 0, 0.4) 55%, transparent 100%),
-    radial-gradient(circle 2px at 280px 180px, rgba(255, 220, 120, 0.85), rgba(255, 120, 0, 0.35) 55%, transparent 100%),
-    radial-gradient(circle 4px at 430px 360px, rgba(255, 190, 80, 0.8), rgba(255, 100, 0, 0.4) 55%, transparent 100%);
+    radial-gradient(circle 12px at 70px 470px,  rgba(255, 215, 110, 0.88), rgba(255, 105, 0, 0.48) 52%, transparent 100%),
+    radial-gradient(circle 10px at 280px 180px, rgba(255, 230, 135, 0.88), rgba(255, 115, 0, 0.44) 52%, transparent 100%),
+    radial-gradient(circle 15px at 430px 360px, rgba(255, 200, 90, 0.85), rgba(255, 95, 0, 0.48) 52%, transparent 100%);
   animation: fxEmbersUpSlow 32s linear infinite;
 }
 
@@ -1624,15 +1630,13 @@
   top: 0;
   left: 0;
   width: calc(100vw + 900px);
-  height: 46vh;
+  height: 100vh;
   z-index: 900;
   pointer-events: none;
-  opacity: 0.85;
-  background-size: 900px 300px;
-  background-repeat: repeat-x;
+  opacity: 0.78;
+  background-size: 900px 420px;
+  background-repeat: repeat;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='300'><filter id='c' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.005 0.012' numOctaves='4' seed='7' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.09 0 0 0 0 0.1 0 0 0 0 0.15 0 0 0 2.2 -0.75'/></filter><rect width='900' height='300' filter='url(%23c)'/></svg>");
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 35%, transparent 100%);
   animation: fxCloudA 80s linear infinite;
 }
 
@@ -1644,15 +1648,13 @@
   top: 0;
   left: -600px;
   width: calc(100vw + 600px);
-  height: 38vh;
+  height: 100vh;
   z-index: 900;
   pointer-events: none;
-  opacity: 0.5;
-  background-size: 600px 240px;
-  background-repeat: repeat-x;
+  opacity: 0.48;
+  background-size: 600px 340px;
+  background-repeat: repeat;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='240'><filter id='c' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.008 0.016' numOctaves='4' seed='3' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.22 0 0 0 0 0.24 0 0 0 0 0.3 0 0 0 2.2 -0.8'/></filter><rect width='600' height='240' filter='url(%23c)'/></svg>");
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 100%);
   animation: fxCloudB 55s linear infinite;
 }
 
@@ -2082,14 +2084,14 @@
   opacity: 0.8;
   background-size: 500px 500px;
   background-image:
-    radial-gradient(circle 3px at 60px 40px,   #fff 0, rgba(255,255,255,0.85) 55%, transparent 100%),
-    radial-gradient(circle 2px at 180px 210px, #fff 0, rgba(255,255,255,0.85) 55%, transparent 100%),
-    radial-gradient(circle 4px at 300px 90px,  #fff 0, rgba(255,255,255,0.85) 55%, transparent 100%),
-    radial-gradient(circle 3px at 420px 330px, #fff 0, rgba(255,255,255,0.85) 55%, transparent 100%),
-    radial-gradient(circle 2px at 110px 400px, #fff 0, rgba(255,255,255,0.85) 55%, transparent 100%),
-    radial-gradient(circle 3px at 250px 470px, #fff 0, rgba(255,255,255,0.85) 55%, transparent 100%),
-    radial-gradient(circle 2px at 380px 180px, #fff 0, rgba(255,255,255,0.85) 55%, transparent 100%),
-    radial-gradient(circle 3px at 470px 20px,  #fff 0, rgba(255,255,255,0.85) 55%, transparent 100%);
+    radial-gradient(circle 7px at 60px 40px,   #fff 0, rgba(255,255,255,0.88) 55%, transparent 100%),
+    radial-gradient(circle 5px at 180px 210px, #fff 0, rgba(255,255,255,0.85) 55%, transparent 100%),
+    radial-gradient(circle 9px at 300px 90px,  #fff 0, rgba(255,255,255,0.9) 55%, transparent 100%),
+    radial-gradient(circle 6px at 420px 330px, #fff 0, rgba(255,255,255,0.88) 55%, transparent 100%),
+    radial-gradient(circle 5px at 110px 400px, #fff 0, rgba(255,255,255,0.85) 55%, transparent 100%),
+    radial-gradient(circle 8px at 250px 470px, #fff 0, rgba(255,255,255,0.88) 55%, transparent 100%),
+    radial-gradient(circle 6px at 380px 180px, #fff 0, rgba(255,255,255,0.85) 55%, transparent 100%),
+    radial-gradient(circle 7px at 470px 20px,  #fff 0, rgba(255,255,255,0.88) 55%, transparent 100%);
   animation: fxSnowFall 16s linear infinite;
 }
 
@@ -2108,7 +2110,7 @@
   pointer-events: none;
   background-repeat: repeat;
   background-size: 400px 400px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><g fill='white' fill-opacity='0.85'><circle cx='30' cy='40' r='2.6'/><circle cx='95' cy='120' r='1.8'/><circle cx='160' cy='20' r='2.2'/><circle cx='230' cy='90' r='3'/><circle cx='300' cy='30' r='1.6'/><circle cx='360' cy='150' r='2.4'/><circle cx='60' cy='210' r='2'/><circle cx='140' cy='270' r='2.8'/><circle cx='210' cy='200' r='1.6'/><circle cx='280' cy='290' r='2.4'/><circle cx='350' cy='240' r='1.8'/><circle cx='20' cy='330' r='2.2'/><circle cx='120' cy='370' r='1.6'/><circle cx='320' cy='370' r='2.6'/></g></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><g stroke='%23ffffff' stroke-width='2' stroke-linecap='round' opacity='0.9'><g transform='translate(55 60)'><line x1='-9' y1='0' x2='9' y2='0'/><line x1='0' y1='-9' x2='0' y2='9'/><line x1='-6.5' y1='-6.5' x2='6.5' y2='6.5'/><line x1='-6.5' y1='6.5' x2='6.5' y2='-6.5'/></g><g transform='translate(210 120) scale(1.25)'><line x1='-9' y1='0' x2='9' y2='0'/><line x1='0' y1='-9' x2='0' y2='9'/><line x1='-6.5' y1='-6.5' x2='6.5' y2='6.5'/><line x1='-6.5' y1='6.5' x2='6.5' y2='-6.5'/></g><g transform='translate(330 230) scale(1.1)'><line x1='-9' y1='0' x2='9' y2='0'/><line x1='0' y1='-9' x2='0' y2='9'/><line x1='-6.5' y1='-6.5' x2='6.5' y2='6.5'/><line x1='-6.5' y1='6.5' x2='6.5' y2='-6.5'/></g><g transform='translate(120 310) scale(1.15)'><line x1='-9' y1='0' x2='9' y2='0'/><line x1='0' y1='-9' x2='0' y2='9'/><line x1='-6.5' y1='-6.5' x2='6.5' y2='6.5'/><line x1='-6.5' y1='6.5' x2='6.5' y2='-6.5'/></g></g><g fill='%23ffffff' opacity='0.8'><circle cx='310' cy='50' r='5'/><circle cx='90' cy='180' r='6'/><circle cx='260' cy='340' r='5.5'/><circle cx='365' cy='355' r='4.5'/></g></svg>");
   animation: fxSnowA 12s linear infinite;
   opacity: 0.7;
 }
@@ -2121,7 +2123,7 @@
   pointer-events: none;
   background-repeat: repeat;
   background-size: 300px 300px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><g fill='white' fill-opacity='0.65'><circle cx='20' cy='30' r='1.4'/><circle cx='80' cy='90' r='1.8'/><circle cx='140' cy='20' r='1.2'/><circle cx='200' cy='130' r='2'/><circle cx='260' cy='60' r='1.4'/><circle cx='50' cy='170' r='1.6'/><circle cx='120' cy='230' r='1.2'/><circle cx='190' cy='270' r='1.8'/><circle cx='250' cy='210' r='1.4'/><circle cx='20' cy='280' r='1.6'/></g></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><g stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' opacity='0.85'><g transform='translate(75 80) scale(0.95)'><line x1='-8' y1='0' x2='8' y2='0'/><line x1='0' y1='-8' x2='0' y2='8'/><line x1='-5.5' y1='-5.5' x2='5.5' y2='5.5'/><line x1='-5.5' y1='5.5' x2='5.5' y2='-5.5'/></g><g transform='translate(225 190) scale(1.1)'><line x1='-8' y1='0' x2='8' y2='0'/><line x1='0' y1='-8' x2='0' y2='8'/><line x1='-5.5' y1='-5.5' x2='5.5' y2='5.5'/><line x1='-5.5' y1='5.5' x2='5.5' y2='-5.5'/></g></g><g fill='%23ffffff' opacity='0.75'><circle cx='170' cy='45' r='5'/><circle cx='45' cy='230' r='6'/><circle cx='260' cy='70' r='4.5'/><circle cx='140' cy='265' r='5.5'/></g></svg>");
   animation: fxSnowB 18s linear infinite;
   opacity: 0.55;
 }
@@ -2277,13 +2279,13 @@
   left: 0;
   right: 0;
   bottom: 0;
-  height: 150px;
+  height: clamp(260px, 42vh, 420px);
   z-index: 902;
   pointer-events: none;
-  background-repeat: repeat-x;
+  background-repeat: no-repeat;
   background-position: 0 100%;
-  background-size: 900px 150px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='150' viewBox='0 0 900 150'><path d='M0 150 L0 95 L90 45 L175 88 L280 28 L395 85 L510 38 L625 90 L740 32 L835 82 L900 95 L900 150 Z' fill='%236b2c20' opacity='0.28'/><path d='M0 150 Q110 108 225 124 T450 118 T675 126 T900 115 L900 150 Z' fill='%23b83b1d' opacity='0.34'/><path d='M0 150 Q150 122 300 135 T600 128 T900 134 L900 150 Z' fill='%23e07a1f' opacity='0.38'/></svg>");
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='360' viewBox='0 0 1200 360' preserveAspectRatio='none'><path d='M0 360 L0 215 L125 95 L235 190 L385 42 L530 185 L685 68 L835 195 L985 35 L1120 165 L1200 215 L1200 360 Z' fill='%23475569' opacity='0.34'/><path d='M125 95 L92 128 L112 124 L125 136 L142 120 L158 126 Z M385 42 L338 92 L364 86 L385 104 L408 82 L432 90 Z M685 68 L645 110 L668 104 L685 118 L705 100 L726 108 Z M985 35 L940 84 L965 78 L985 96 L1008 74 L1030 82 Z' fill='%23f8fafc' opacity='0.78'/><path d='M0 360 L0 230 L165 145 L300 235 L490 125 L650 230 L840 135 L1020 235 L1125 185 L1200 230 L1200 360 Z' fill='%23334155' opacity='0.4'/><path d='M165 145 L138 168 L156 165 L165 174 L178 162 L192 167 Z M490 125 L458 154 L478 150 L490 162 L506 148 L522 153 Z M840 135 L810 162 L828 158 L840 168 L855 156 L870 161 Z' fill='%23e2e8f0' opacity='0.65'/><path d='M0 360 L0 308 Q150 282 300 308 T600 308 T900 308 T1200 308 L1200 360 Z' fill='%239a3412' opacity='0.36'/><path d='M0 360 L0 330 Q150 310 300 330 T600 330 T900 330 T1200 330 L1200 360 Z' fill='%23d97706' opacity='0.42'/></svg>");
 }
 
 :root[data-appearance="3d"][data-canada="on"] .header-title {
@@ -2291,98 +2293,66 @@
 }
 
 /* ==========================================================
-   AURORA BOREALIS  (data-aurora="on")
+   CANADA  (theme: red, data-canadaday="on")
+   .app-container::before  red-white-red Canadian flag glow
+   body::before            drifting crimson maple leaves
+   #root::before           seamless Canadian skyline (CN Tower,
+                           Parliament Hill, Rockies & pines)
+   .header::before / title red-and-white accent
 ========================================================== */
 
-:root[data-aurora="on"] .fx-shockwave {
-  border-color: #38f9d7;
+:root[data-canadaday="on"] .fx-shockwave {
+  border-color: #d80621;
 }
 
-:root[data-appearance="3d"][data-aurora="on"] .app-container::before {
+:root[data-appearance="3d"][data-canadaday="on"] .app-container::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 899;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 35% at 25% 10%, rgba(56, 249, 215, 0.28), transparent 65%),
-    radial-gradient(ellipse 65% 32% at 72% 16%, rgba(161, 140, 209, 0.26), transparent 65%),
-    radial-gradient(ellipse 55% 28% at 50% 8%, rgba(67, 233, 123, 0.22), transparent 65%);
-  animation: fxAuroraWave 10s ease-in-out infinite alternate;
+    linear-gradient(
+      90deg,
+      rgba(216, 6, 33, 0.22) 0%,
+      rgba(216, 6, 33, 0.08) 18%,
+      rgba(255, 255, 255, 0.14) 50%,
+      rgba(216, 6, 33, 0.08) 82%,
+      rgba(216, 6, 33, 0.22) 100%
+    ),
+    radial-gradient(circle at 50% 25%, rgba(255, 255, 255, 0.28), transparent 55%);
 }
 
-@keyframes fxAuroraWave {
-  from { transform: translateX(-3%) skewX(-4deg); opacity: 0.78; }
-  to   { transform: translateX(3%) skewX(4deg); opacity: 1; }
-}
-
-/* ==========================================================
-   SAKURA — CHERRY BLOSSOM  (data-sakura="on")
-========================================================== */
-
-:root[data-sakura="on"] .fx-shockwave {
-  border-color: #ff9ec7;
-}
-
-:root[data-appearance="3d"][data-sakura="on"] .app-container::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 899;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 20% 15%, rgba(255, 196, 222, 0.32), transparent 48%),
-    radial-gradient(circle at 82% 80%, rgba(255, 224, 238, 0.28), transparent 48%);
-}
-
-:root[data-appearance="3d"][data-sakura="on"] body::before {
+:root[data-appearance="3d"][data-canadaday="on"] body::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 901;
   pointer-events: none;
   background-repeat: repeat;
-  background-size: 300px 300px;
-  opacity: 0.65;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><ellipse cx='48' cy='40' rx='7' ry='4.5' fill='%23ffb7d5' transform='rotate(25 48 40)'/><ellipse cx='180' cy='110' rx='6' ry='4' fill='%23ffd1e3' transform='rotate(-20 180 110)'/><ellipse cx='105' cy='220' rx='7' ry='4.5' fill='%23ff9ec7' transform='rotate(35 105 220)'/><ellipse cx='250' cy='250' rx='5.5' ry='3.5' fill='%23ffe4ef' transform='rotate(-30 250 250)'/></svg>");
+  background-size: 340px 340px;
+  opacity: 0.62;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='340' height='340' viewBox='0 0 340 340'><g fill='%23d80621' opacity='0.85' transform='translate(45 40) rotate(16) scale(0.95)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><g fill='%23ffffff' opacity='0.85' transform='translate(210 110) rotate(-22) scale(0.85)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><g fill='%23d80621' opacity='0.78' transform='translate(120 235) rotate(28) scale(0.8)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><g fill='%23ff3b4e' opacity='0.75' transform='translate(275 265) rotate(-14) scale(0.9)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g></svg>");
   animation: fxLeavesFallA 20s linear infinite;
 }
 
-/* ==========================================================
-   SPACE — GALAXY  (data-space="on")
-========================================================== */
-
-:root[data-space="on"] .fx-shockwave {
-  border-color: #a8d8ff;
-}
-
-:root[data-appearance="3d"][data-space="on"] .app-container::before {
+:root[data-appearance="3d"][data-canadaday="on"] #root::before {
   content: "";
   position: fixed;
-  inset: 0;
-  z-index: 899;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(220px, 36vh, 340px);
+  z-index: 902;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 22% 20%, rgba(124, 77, 255, 0.22), transparent 46%),
-    radial-gradient(circle at 78% 72%, rgba(56, 189, 248, 0.2), transparent 48%),
-    radial-gradient(circle at 55% 40%, rgba(236, 72, 153, 0.14), transparent 50%);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='300' viewBox='0 0 1200 300' preserveAspectRatio='none'><path d='M0 300 L0 215 L140 125 L260 200 L420 105 L560 195 L720 120 L880 200 L1040 115 L1200 215 L1200 300 Z' fill='%23991b1b' opacity='0.22'/><g fill='%237f1d1d' opacity='0.34'><rect x='172' y='72' width='6' height='228'/><ellipse cx='175' cy='112' rx='22' ry='9'/><rect x='174' y='28' width='2' height='46'/><rect x='560' y='168' width='90' height='132'/><polygon points='595,168 605,98 615,168'/><rect x='598' y='118' width='14' height='50'/><circle cx='605' cy='136' r='4' fill='%23ffffff' opacity='0.7'/><polygon points='880,300 905,210 930,300'/><polygon points='925,300 948,225 971,300'/><polygon points='970,300 998,200 1026,300'/></g><path d='M0 300 L0 264 Q150 246 300 264 T600 264 T900 264 T1200 264 L1200 300 Z' fill='%23d80621' opacity='0.3'/></svg>");
 }
 
-:root[data-appearance="3d"][data-space="on"] body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 901;
-  pointer-events: none;
-  background-repeat: repeat;
-  background-size: 260px 260px;
-  opacity: 0.7;
-  background-image:
-    radial-gradient(circle 1.5px at 30px 40px, #ffffff, transparent),
-    radial-gradient(circle 1px at 140px 90px, #a8d8ff, transparent),
-    radial-gradient(circle 2px at 210px 180px, #ffe699, transparent),
-    radial-gradient(circle 1.2px at 80px 220px, #d4b3ff, transparent);
-  animation: fxCanadaGlow 4s ease-in-out infinite alternate;
+:root[data-appearance="3d"][data-canadaday="on"] .header-title {
+  text-shadow: 0 0 14px rgba(255, 255, 255, 0.75);
 }
 
 /* ==========================================================
@@ -2429,7 +2399,7 @@
   }
 
   :root[data-appearance="3d"][data-storm="on"] body::before {
-    height: 36vh;
+    height: 100vh;
   }
 
   :root[data-appearance="3d"][data-fairy="on"] #root::before {
