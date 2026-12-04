@@ -202,6 +202,63 @@
   font-weight: 700;
 }
 
+/* ---------- 2-column effect dropdown popover ---------- */
+
+.effect-dropdown {
+  position: relative;
+}
+
+.effect-dropdown__trigger {
+  min-width: 148px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.effect-dropdown__menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 2500;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(128px, 1fr));
+  gap: 6px;
+  padding: 8px;
+  border-radius: 14px;
+  border: 1px solid var(--theme-border, #cbd5e1);
+  background: var(--card-bg-start, #ffffff);
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.24);
+}
+
+.effect-dropdown__item {
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--theme-border, rgba(0, 0, 0, 0.08));
+  background: var(--theme-soft, #f8fafc);
+  color: var(--text-heading, #0f172a);
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.effect-dropdown__item:hover {
+  background: var(--theme-light, #e2e8f0);
+  border-color: var(--theme-main, #4a90e2);
+  transform: none;
+}
+
+.effect-dropdown__item.active {
+  background: var(--theme-main, #4a90e2);
+  border-color: var(--theme-main, #4a90e2);
+  color: var(--text-on-theme, #ffffff);
+}
+
+.effect-dropdown__item--full {
+  grid-column: 1 / -1;
+}
+
 /* ==========================================================
    4. SIDEBAR NAVIGATION
    (press behavior is in section 8)

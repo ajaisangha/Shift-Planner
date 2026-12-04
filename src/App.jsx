@@ -64,7 +64,6 @@ function readSavedAppearance() {
   }
 }
 
-// Returns "none", "water", "fire", "storm" or "fairy".
 function readSavedEffect() {
   try {
     const saved = localStorage.getItem("shift-planner-effect");
@@ -93,7 +92,34 @@ function Header({
   effect,
   onEffectChange,
 }) {
-    const themeOptions = [
+  const [menuOpen, setMenuOpen] = useState(false);
+  const dropdownRef = useRef(null);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+
+    const handleOutside = (event) => {
+      if (!dropdownRef.current?.contains(event.target)) {
+        setMenuOpen(false);
+      }
+    };
+
+    const handleKey = (event) => {
+      if (event.key === "Escape") setMenuOpen(false);
+    };
+
+    document.addEventListener("pointerdown", handleOutside);
+    document.addEventListener("keydown", handleKey);
+    return () => {
+      document.removeEventListener("pointerdown", handleOutside);
+      document.removeEventListener("keydown", handleKey);
+    };
+  }, [menuOpen]);
+
+  const activeEffectLabel =
+    EFFECT_OPTIONS.find((opt) => opt.value === effect)?.label || "No effect";
+
+  const themeOptions = [
     { name: "blue", label: "Blue", color: "#4a90e2" },
     { name: "red", label: "Red", color: "#d32f2f" },
     { name: "black", label: "Black", color: "#222222" },
@@ -108,19 +134,40 @@ function Header({
 
       <div className="header-controls">
         {appearance === "3d" && (
-          <select
-            className="effect-select"
-            value={effect}
-            onChange={(event) => onEffectChange(event.target.value)}
-            aria-label="Visual effect"
-            title="Visual effect"
-          >
-            {EFFECT_OPTIONS.map((option) => (
-              <option key={option.value} value={option.value}>
-                {option.label}
-              </option>
-            ))}
-          </select>
+          <div className="effect-dropdown" ref={dropdownRef}>
+            <button
+              type="button"
+              className="effect-select effect-dropdown__trigger"
+              aria-haspopup="listbox"
+              aria-expanded={menuOpen}
+              onClick={() => setMenuOpen((prev) => !prev)}
+              title="Visual effect"
+            >
+              {activeEffectLabel}
+            </button>
+
+            {menuOpen && (
+              <div className="effect-dropdown__menu" role="listbox">
+                {EFFECT_OPTIONS.map((option) => (
+                  <button
+                    key={option.value}
+                    type="button"
+                    role="option"
+                    aria-selected={effect === option.value}
+                    className={`effect-dropdown__item ${
+                      option.value === "none" ? "effect-dropdown__item--full" : ""
+                    } ${effect === option.value ? "active" : ""}`}
+                    onClick={() => {
+                      onEffectChange(option.value);
+                      setMenuOpen(false);
+                    }}
+                  >
+                    {option.label}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
         )}
 
         <div
@@ -161,9 +208,9 @@ function Header({
               }`}
               style={{ backgroundColor: item.color }}
               onClick={() => setTheme(item.name)}
-              aria-label={`Switch to ${item.name} theme`}
+              aria-label={`Switch to ${item.label} theme`}
               aria-pressed={theme === item.name}
-              title={item.name}
+              title={item.label}
             />
           ))}
         </div>
