@@ -24,196 +24,284 @@ const spawnFlash = (x, y, modifier = "") => {
 const NO_EFFECT_TARGETS =
   "input, textarea, select, option, [contenteditable='true'], [contenteditable='']";
 
-/* ---------- Underwater: bubble gun jet ---------- */
+/* ---------- Underwater: Squirtle Bubble Beam ---------- */
 
 const spawnBubbles = (x, y) => {
-  // Aim toward the opposite side of the screen with a slight upward tilt
-  const baseAngle = x < window.innerWidth / 2 ? -0.25 : Math.PI + 0.25;
-  const count = 22;
+  // Shoot horizontally across the screen (away from the nearer edge) with a slight upward tilt
+    const baseAngle = Math.random() * Math.PI * 2;
+  const count = 28;
+
+  // Quick aqua launch flash at the click point
+  const flash = document.createElement("span");
+  Object.assign(flash.style, {
+    position: "fixed",
+    zIndex: "4500",
+    width: "26px",
+    height: "26px",
+    marginLeft: "-13px",
+    marginTop: "-13px",
+    borderRadius: "50%",
+    background: "radial-gradient(circle, #ffffff 0%, #38bdf8 55%, transparent 100%)",
+    pointerEvents: "none",
+  });
+  place(flash, x, y, 260);
+  flash.animate(
+    [
+      { opacity: 0.95, transform: "scale(0.3)" },
+      { opacity: 0, transform: "scale(1.8)" },
+    ],
+    { duration: 240, easing: "ease-out", fill: "forwards" }
+  );
 
   for (let i = 0; i < count; i += 1) {
-    const delay = i * 28;
+    const delay = i * 18; // rapid-fire beam
 
     window.setTimeout(() => {
-      const size = 7 + Math.random() * 14;
-      const spread = (Math.random() - 0.5) * 0.42; // tight cone
+      const size = 12 + Math.random() * 16;
+      const spread = (Math.random() - 0.5) * 0.22; // tight beam cone
       const angle = baseAngle + spread;
-      const distance = 180 + Math.random() * 200;
+      const distance = 260 + Math.random() * 240;
       const dx = Math.cos(angle) * distance;
       const dy = Math.sin(angle) * distance;
-      const floatUp = -(30 + Math.random() * 55);
-      const duration = 900 + Math.random() * 550;
+      const wobble = (Math.random() - 0.5) * 28;
+      const duration = 620 + Math.random() * 280;
 
       const bubble = document.createElement("span");
-      bubble.className = "fx-bubble";
       Object.assign(bubble.style, {
+        position: "fixed",
+        zIndex: "4500",
         width: `${size}px`,
         height: `${size}px`,
         marginLeft: `${-size / 2}px`,
         marginTop: `${-size / 2}px`,
-        animation: "none",
+        borderRadius: "50%",
+        background:
+          "radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.96) 0%, rgba(186, 238, 255, 0.72) 28%, rgba(14, 165, 233, 0.42) 68%, rgba(2, 132, 199, 0.75) 100%)",
+        border: "1.5px solid rgba(2, 132, 199, 0.85)",
+        boxShadow:
+          "inset -2px -3px 5px rgba(2, 132, 199, 0.45), 0 0 8px rgba(56, 189, 248, 0.65)",
+        pointerEvents: "none",
       });
 
-      place(bubble, x, y, duration + 120);
+      place(bubble, x, y, duration + 100);
 
       bubble.animate(
         [
-          { opacity: 0.95, transform: "translate(0px, 0px) scale(0.35)", offset: 0 },
-          { opacity: 0.95, transform: `translate(${dx * 0.55}px, ${dy * 0.55}px) scale(1)`, offset: 0.32 },
-          { opacity: 0.85, transform: `translate(${dx * 0.88}px, ${dy * 0.85 + floatUp * 0.5}px) scale(1.1)`, offset: 0.75 },
-          { opacity: 0, transform: `translate(${dx}px, ${dy + floatUp}px) scale(1.3)`, offset: 1 },
+          { opacity: 1, transform: "translate(0px, 0px) scale(0.35)", offset: 0 },
+          { opacity: 1, transform: `translate(${dx * 0.45}px, ${dy * 0.45 + wobble * 0.4}px) scale(1)`, offset: 0.35 },
+          { opacity: 0.95, transform: `translate(${dx * 0.88}px, ${dy * 0.88 + wobble}px) scale(1.08)`, offset: 0.84 },
+          { opacity: 0, transform: `translate(${dx}px, ${dy + wobble}px) scale(1.45)`, offset: 1 },
         ],
-        { duration, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+        { duration, easing: "cubic-bezier(0.12, 0.8, 0.25, 1)", fill: "forwards" }
       );
     }, delay);
   }
 };
 
-/* ---------- Ice: pop-up penguin & arctic animals ---------- */
+/* ---------- Ice: Pokémon Ice Beam (jagged thunder-like ray) ---------- */
 
-const ICE_ANIMALS = ["🐧", "🐻‍❄️", "🦭", "🦌", "⛄"];
-const ICE_SPARKS = ["#ffffff", "#e0f2fe", "#bae6fd", "#7dd3fc"];
+const ICE_SHARD_COLORS = ["#ffffff", "#f8fafc", "#f1f5f9", "#e2e8f0"];
 
 const spawnSnowballs = (x, y) => {
-  const duration = 1400;
-  const animal = ICE_ANIMALS[Math.floor(Math.random() * ICE_ANIMALS.length)];
-  const tilt = (Math.random() - 0.5) * 16;
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const angle = Math.random() * Math.PI * 2;
+  const length = 340 + Math.random() * 200;
+  const endX = x + Math.cos(angle) * length;
+  const endY = y + Math.sin(angle) * length;
 
-  const critter = document.createElement("span");
-  critter.textContent = animal;
-  Object.assign(critter.style, {
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  svg.setAttribute("preserveAspectRatio", "none");
+  Object.assign(svg.style, {
     position: "fixed",
+    inset: "0",
+    width: "100vw",
+    height: "100vh",
     zIndex: "4500",
-    fontSize: "42px",
-    lineHeight: "1",
-    marginLeft: "-21px",
-    marginTop: "-21px",
     pointerEvents: "none",
-    userSelect: "none",
-    filter: "drop-shadow(0 4px 10px rgba(56, 130, 200, 0.35))",
+    filter: "drop-shadow(0 0 10px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 3px rgba(100, 116, 139, 0.35))",
   });
 
-  place(critter, x, y, duration + 200);
+  // Main jagged Ice Beam ray + 2 frost branches
+  const main = jaggedPoints(x, y, endX, endY, 12, 34);
+  const rays = [main];
 
-  critter.animate(
+  for (let i = 0; i < 2; i += 1) {
+    const start = main[Math.floor(main.length * (0.3 + Math.random() * 0.45))];
+    const branchAngle = angle + (Math.random() < 0.5 ? -0.55 : 0.55);
+    const branchLen = 70 + Math.random() * 80;
+    rays.push(
+      jaggedPoints(
+        start[0],
+        start[1],
+        start[0] + Math.cos(branchAngle) * branchLen,
+        start[1] + Math.sin(branchAngle) * branchLen,
+        5,
+        18
+      )
+    );
+  }
+
+  rays.forEach((points, index) => {
+    const d = toPath(points);
+    const isMain = index === 0;
+
+    const outerGlow = document.createElementNS(SVG_NS, "path");
+    outerGlow.setAttribute("d", d);
+    outerGlow.setAttribute("fill", "none");
+    outerGlow.setAttribute("stroke", "rgba(56, 189, 248, 0.7)");
+    outerGlow.setAttribute("stroke-width", isMain ? "12" : "6");
+    outerGlow.setAttribute("stroke-linejoin", "round");
+    outerGlow.setAttribute("stroke-linecap", "round");
+    outerGlow.setAttribute("stroke", "rgba(255, 255, 255, 0.6)");
+
+    const midIce = document.createElementNS(SVG_NS, "path");
+    midIce.setAttribute("d", d);
+    midIce.setAttribute("fill", "none");
+    midIce.setAttribute("stroke", "#bae6fd");
+    midIce.setAttribute("stroke-width", isMain ? "5.5" : "3");
+    midIce.setAttribute("stroke-linejoin", "round");
+    midIce.setAttribute("stroke-linecap", "round");
+    midIce.setAttribute("stroke", "#f8fafc");
+
+    const core = document.createElementNS(SVG_NS, "path");
+    core.setAttribute("d", d);
+    core.setAttribute("fill", "none");
+    core.setAttribute("stroke", "#ffffff");
+    core.setAttribute("stroke-width", isMain ? "2.5" : "1.5");
+    core.setAttribute("stroke-linejoin", "round");
+    core.setAttribute("stroke-linecap", "round");
+
+    svg.appendChild(outerGlow);
+    svg.appendChild(midIce);
+    svg.appendChild(core);
+  });
+
+  document.body.appendChild(svg);
+  svg.animate(
     [
-      { opacity: 0, transform: "translateY(16px) scale(0.2) rotate(0deg)", offset: 0 },
-      { opacity: 1, transform: `translateY(-14px) scale(1.22) rotate(${tilt}deg)`, offset: 0.24 },
-      { opacity: 1, transform: `translateY(-4px) scale(1) rotate(${-tilt * 0.6}deg)`, offset: 0.42 },
-      { opacity: 1, transform: `translateY(-8px) scale(1.04) rotate(${tilt * 0.4}deg)`, offset: 0.72 },
-      { opacity: 0, transform: "translateY(-36px) scale(0.85) rotate(0deg)", offset: 1 },
+      { opacity: 0, offset: 0 },
+      { opacity: 1, offset: 0.1 },
+      { opacity: 0.85, offset: 0.3 },
+      { opacity: 1, offset: 0.45 },
+      { opacity: 0, offset: 1 },
     ],
-    { duration, easing: "ease-out", fill: "forwards" }
+    { duration: 650, easing: "ease-out", fill: "forwards" }
   );
+  window.setTimeout(() => svg.remove(), 700);
 
-  // Burst of frosty snow puffs around the animal
-  for (let i = 0; i < 12; i += 1) {
-    const angle = Math.random() * Math.PI * 2;
-    const distance = 28 + Math.random() * 58;
-    const size = 5 + Math.random() * 6;
-    const color = ICE_SPARKS[Math.floor(Math.random() * ICE_SPARKS.length)];
+  // Icy diamond crystals bursting along the beam
+  for (let i = 0; i < 16; i += 1) {
+    const pt = main[Math.floor(Math.random() * main.length)];
+    const size = 6 + Math.random() * 8;
+    const color = ICE_SHARD_COLORS[Math.floor(Math.random() * ICE_SHARD_COLORS.length)];
+    const dx = (Math.random() - 0.5) * 70;
+    const dy = (Math.random() - 0.5) * 70;
 
-    const flake = document.createElement("span");
-    Object.assign(flake.style, {
+    const crystal = document.createElement("span");
+    Object.assign(crystal.style, {
       position: "fixed",
-      zIndex: "4495",
+      zIndex: "4501",
       width: `${size}px`,
       height: `${size}px`,
-      fontSize: "58px",
-      lineHeight: "1",
-      marginLeft: "-29px",
-      marginTop: "-29px",
-      borderRadius: "50%",
+      marginLeft: `${-size / 2}px`,
+      marginTop: `${-size / 2}px`,
       background: color,
       boxShadow: `0 0 8px ${color}`,
+      clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)",
       pointerEvents: "none",
     });
 
-    place(flake, x, y, 1200);
+    place(crystal, pt[0], pt[1], 900);
 
-    flake.animate(
+    crystal.animate(
       [
-        { opacity: 0.95, transform: "translate(0px, 0px) scale(0.5)", offset: 0 },
-        { opacity: 0.85, transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(1)`, offset: 0.6 },
-        { opacity: 0, transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance + 28}px) scale(0.4)`, offset: 1 },
+        { opacity: 1, transform: "translate(0px, 0px) scale(0.5) rotate(0deg)", offset: 0 },
+        { opacity: 0.9, transform: `translate(${dx * 0.6}px, ${dy * 0.6}px) scale(1.1) rotate(90deg)`, offset: 0.5 },
+        { opacity: 0, transform: `translate(${dx}px, ${dy + 20}px) scale(0.3) rotate(180deg)`, offset: 1 },
       ],
-      { duration: 750 + Math.random() * 350, easing: "ease-out", fill: "forwards" }
+      { duration: 550 + Math.random() * 300, easing: "ease-out", fill: "forwards" }
     );
   }
 };
 
-/* ---------- Volcano: eruption (lava fountain, ash plume, embers) ---------- */
+/* ---------- Volcano: Charizard Flamethrower ---------- */
 
 const spawnVolcanoEruption = (x, y) => {
+  const baseAngle = Math.random() * Math.PI * 2;
+  const count = 30;
+
   spawnFlash(x, y);
 
-  // Rising volcanic ash / smoke puffs
-  for (let i = 0; i < 6; i += 1) {
-    const size = 18 + Math.random() * 20;
-    const dx = (Math.random() - 0.5) * 46;
-    const dy = -75 - Math.random() * 75;
-    const duration = 900 + Math.random() * 450;
+  for (let i = 0; i < count; i += 1) {
+    const delay = i * 16; // roaring flamethrower stream
 
-    const puff = document.createElement("span");
-    Object.assign(puff.style, {
-      position: "fixed",
-      zIndex: "4490",
-      width: `${size}px`,
-      height: `${size}px`,
-      marginLeft: `${-size / 2}px`,
-      marginTop: `${-size / 2}px`,
-      borderRadius: "50%",
-      background: "radial-gradient(circle, rgba(90, 45, 30, 0.55), rgba(35, 18, 12, 0.25) 65%, transparent 100%)",
-      filter: "blur(3px)",
-      pointerEvents: "none",
-    });
+    window.setTimeout(() => {
+      const spread = (Math.random() - 0.5) * 0.28;
+      const angle = baseAngle + spread;
+      const distance = 220 + Math.random() * 260;
+      const dx = Math.cos(angle) * distance;
+      const dy = Math.sin(angle) * distance;
+      const size = 16 + Math.random() * 22;
+      const duration = 520 + Math.random() * 260;
 
-    place(puff, x + (Math.random() - 0.5) * 16, y, duration + 150);
+      const flame = document.createElement("span");
+      Object.assign(flame.style, {
+        position: "fixed",
+        zIndex: "4500",
+        width: `${size}px`,
+        height: `${size}px`,
+        marginLeft: `${-size / 2}px`,
+        marginTop: `${-size / 2}px`,
+        borderRadius: "50%",
+        background:
+          "radial-gradient(circle at 40% 40%, #ffffff 0%, #fff3a1 22%, #ff9800 54%, #e62e00 82%, transparent 100%)",
+        boxShadow: "0 0 14px rgba(255, 115, 0, 0.85)",
+        pointerEvents: "none",
+      });
 
-    puff.animate(
-      [
-        { opacity: 0.75, transform: "translate(0px, 0px) scale(0.5)", offset: 0 },
-        { opacity: 0.45, transform: `translate(${dx * 0.6}px, ${dy * 0.6}px) scale(1.35)`, offset: 0.55 },
-        { opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(2)`, offset: 1 },
-      ],
-      { duration, easing: "ease-out", fill: "forwards" }
-    );
-  }
+      place(flame, x, y, duration + 100);
 
-  // Molten lava blobs shooting upward in a fountain arc and falling back
-  for (let i = 0; i < 22; i += 1) {
-    const spread = (Math.random() - 0.5) * 150;
-    const peakY = -(90 + Math.random() * 120);
-    const endY = 35 + Math.random() * 55;
-    const size = 5 + Math.random() * 7;
-    const color = FIRE_COLORS[Math.floor(Math.random() * FIRE_COLORS.length)];
-    const duration = 850 + Math.random() * 500;
+      flame.animate(
+        [
+          { opacity: 1, transform: "translate(0px, 0px) scale(0.35)", offset: 0 },
+          { opacity: 0.98, transform: `translate(${dx * 0.45}px, ${dy * 0.45}px) scale(1.15)`, offset: 0.35 },
+          { opacity: 0.8, transform: `translate(${dx * 0.85}px, ${dy * 0.85}px) scale(1.55)`, offset: 0.78 },
+          { opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(1.9)`, offset: 1 },
+        ],
+        { duration, easing: "cubic-bezier(0.15, 0.75, 0.3, 1)", fill: "forwards" }
+      );
 
-    const blob = document.createElement("span");
-    Object.assign(blob.style, {
-      position: "fixed",
-      zIndex: "4500",
-      width: `${size}px`,
-      height: `${size}px`,
-      marginLeft: `${-size / 2}px`,
-      marginTop: `${-size / 2}px`,
-      borderRadius: "50%",
-      background: `radial-gradient(circle at 35% 35%, #fff7d6, ${color} 60%, #b31900 100%)`,
-      boxShadow: `0 0 10px ${color}`,
-      pointerEvents: "none",
-    });
+      // Trailing hot ember spark
+      if (i % 2 === 0) {
+        const sparkSize = 4 + Math.random() * 4;
+        const sparkColor = FIRE_COLORS[Math.floor(Math.random() * FIRE_COLORS.length)];
+        const spark = document.createElement("span");
+        Object.assign(spark.style, {
+          position: "fixed",
+          zIndex: "4501",
+          width: `${sparkSize}px`,
+          height: `${sparkSize}px`,
+          marginLeft: `${-sparkSize / 2}px`,
+          marginTop: `${-sparkSize / 2}px`,
+          borderRadius: "50%",
+          background: sparkColor,
+          boxShadow: `0 0 8px ${sparkColor}`,
+          pointerEvents: "none",
+        });
 
-    place(blob, x + (Math.random() - 0.5) * 12, y, duration + 150);
+        place(spark, x, y, duration + 250);
 
-    blob.animate(
-      [
-        { opacity: 1, transform: "translate(0px, 0px) scale(1.15)", offset: 0 },
-        { opacity: 1, transform: `translate(${spread * 0.55}px, ${peakY}px) scale(0.95)`, offset: 0.45 },
-        { opacity: 0.85, transform: `translate(${spread * 0.85}px, ${peakY * 0.3}px) scale(0.75)`, offset: 0.78 },
-        { opacity: 0, transform: `translate(${spread}px, ${endY}px) scale(0.35)`, offset: 1 },
-      ],
-      { duration, easing: "cubic-bezier(0.25, 0.46, 0.45, 0.94)", fill: "forwards" }
-    );
+        spark.animate(
+          [
+            { opacity: 1, transform: "translate(0px, 0px) scale(1)", offset: 0 },
+            { opacity: 0, transform: `translate(${dx * 1.15 + (Math.random() - 0.5) * 40}px, ${dy * 1.15 + (Math.random() - 0.5) * 40}px) scale(0.2)`, offset: 1 },
+          ],
+          { duration: duration + 180, easing: "ease-out", fill: "forwards" }
+        );
+      }
+    }, delay);
   }
 };
 
@@ -344,8 +432,8 @@ const spawnSparkles = (x, y) => {
 
   for (let i = 0; i < 18; i += 1) {
     const angle = Math.random() * Math.PI * 2;
-    const distance = 30 + Math.random() * 80;
-    const size = 8 + Math.random() * 14;
+    const size = 26 + Math.random() * 20;
+    const distance = 55 + Math.random() * 105;
     const color =
       SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)];
 
@@ -535,10 +623,10 @@ const MAPLE_PATH =
 
 const spawnMapleLeaves = (x, y) => {
   for (let i = 0; i < 14; i += 1) {
-    const size = 16 + Math.random() * 14;
+    const size = 32 + Math.random() * 24;
     const color = MAPLE_COLORS[Math.floor(Math.random() * MAPLE_COLORS.length)];
     const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.4;
-    const distance = 45 + Math.random() * 85;
+    const distance = 60 + Math.random() * 110;
     const dx = Math.cos(angle) * distance;
     const dy = Math.sin(angle) * distance;
     const spin = (Math.random() - 0.5) * 540;
