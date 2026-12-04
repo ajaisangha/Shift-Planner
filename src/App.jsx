@@ -39,6 +39,7 @@ const EFFECT_OPTIONS = [
   { value: "christmas", label: "Christmas" },
   { value: "canada", label: "Autumn" },
   { value: "canadaday", label: "Canada" },
+  { value: "ice", label: "Ice" },
 ];
 
 // Theme color applied once when an effect is picked.
@@ -50,6 +51,7 @@ const EFFECT_THEMES = {
   christmas: "red",
   canada: "orange",
   canadaday: "red",
+  ice: "white",
 };
 
 function readSavedAppearance() {
@@ -91,12 +93,13 @@ function Header({
   effect,
   onEffectChange,
 }) {
-  const themeOptions = [
-    { name: "blue", color: "#4a90e2" },
-    { name: "red", color: "#d32f2f" },
-    { name: "black", color: "#222222" },
-    { name: "pink", color: "#d96cb3" },
-    { name: "orange", color: "#f28c28" },
+    const themeOptions = [
+    { name: "blue", label: "Blue", color: "#4a90e2" },
+    { name: "red", label: "Red", color: "#d32f2f" },
+    { name: "black", label: "Black", color: "#222222" },
+    { name: "pink", label: "Pink", color: "#d96cb3" },
+    { name: "orange", label: "Orange", color: "#f28c28" },
+    { name: "white", label: "White", color: "#f8fafc" },
   ];
 
   return (

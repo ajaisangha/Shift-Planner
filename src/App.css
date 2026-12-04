@@ -55,6 +55,103 @@
   );
 }
 
+/* WHITE — crisp frost / glacial white */
+:root[data-theme="white"] {
+  --theme-main: #475569;
+  --theme-dark: #1e293b;
+  --theme-light: #f1f5f9;
+  --theme-soft: #f8fafc;
+  --theme-soft-2: #e2e8f0;
+  --theme-border: #cbd5e1;
+  --theme-shadow: rgba(71, 85, 105, 0.18);
+  --theme-shadow-soft: rgba(71, 85, 105, 0.1);
+  --theme-header-start: #f8fafc;
+  --theme-header-end: #e2e8f0;
+  --theme-focus: rgba(71, 85, 105, 0.14);
+  --theme-toast: #334155;
+
+  --secondary-main: #dc2626;
+  --secondary-dark: #b91c1c;
+  --secondary-light: #fef2f2;
+  --secondary-border: #fecaca;
+  --secondary-shadow: rgba(220, 38, 38, 0.18);
+
+  --page-bg-top: rgba(226, 232, 240, 0.45);
+  --page-bg-start: #ffffff;
+  --page-bg-end: #f1f5f9;
+
+  --text-main: #1e293b;
+  --text-heading: #0f172a;
+  --text-muted: #475569;
+  --text-soft: #64748b;
+  --text-on-theme: #ffffff;
+
+  --card-bg-start: #ffffff;
+  --card-bg-end: #f1f5f9;
+  --card-border: rgba(203, 213, 225, 0.95);
+
+  --subcard-bg: #ffffff;
+  --table-head-bg: #f1f5f9;
+  --table-head-text: #0f172a;
+  --table-row: #ffffff;
+  --table-row-alt: #f8fafc;
+  --table-row-hover: #eef2f6;
+  --table-border: #e2e8f0;
+
+  --input-bg: #ffffff;
+  --input-border: #cbd5e1;
+
+  --carousel-surface: linear-gradient(
+    180deg,
+    rgba(148, 163, 184, 0.08),
+    rgba(148, 163, 184, 0.14)
+  );
+}
+
+/* Keep header text and controls dark & readable on the light white header */
+:root[data-theme="white"] .header {
+  border-bottom: 1px solid #cbd5e1;
+}
+
+:root[data-theme="white"] .header-title {
+  color: #0f172a !important;
+}
+
+:root[data-theme="white"] .appearance-toggle {
+  border-color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme="white"] .appearance-toggle__button {
+  color: #334155;
+}
+
+:root[data-theme="white"] .appearance-toggle__button:hover {
+  background: rgba(15, 23, 42, 0.08);
+}
+
+:root[data-theme="white"] .appearance-toggle__button.active {
+  background: #334155;
+  color: #ffffff;
+}
+
+:root[data-theme="white"] .theme-dot {
+  border-color: rgba(15, 23, 42, 0.35);
+}
+
+:root[data-theme="white"] .theme-dot.active {
+  border-color: #0f172a;
+  box-shadow:
+    0 0 0 3px rgba(15, 23, 42, 0.16),
+    0 6px 14px rgba(0, 0, 0, 0.18);
+}
+
+:root[data-theme="white"] .effect-select {
+  color: #0f172a;
+  border-color: #cbd5e1;
+  background-color: rgba(255, 255, 255, 0.85);
+}
+
 :root[data-theme="blue"] {
   --theme-main: #007bff;
   --theme-dark: #0056b3;

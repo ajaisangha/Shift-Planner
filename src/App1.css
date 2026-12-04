@@ -937,7 +937,8 @@
     [data-fairy="on"],
     [data-christmas="on"],
     [data-canada="on"],
-    [data-canadaday="on"]
+    [data-canadaday="on"],
+    [data-ice="on"]
   ) {
   --fx-card-alpha: 62%;
   --fx-sub-alpha: 55%;
@@ -955,7 +956,8 @@
     [data-fairy="on"],
     [data-christmas="on"],
     [data-canada="on"],
-    [data-canadaday="on"]
+    [data-canadaday="on"],
+    [data-ice="on"]
   ) .app-main {
   position: relative;
   z-index: 910;
@@ -968,7 +970,8 @@
     [data-fairy="on"],
     [data-christmas="on"],
     [data-canada="on"],
-    [data-canadaday="on"]
+    [data-canadaday="on"],
+    [data-ice="on"]
   ) .data-card {
   background: linear-gradient(
     145deg,
@@ -987,7 +990,8 @@
     [data-fairy="on"],
     [data-christmas="on"],
     [data-canada="on"],
-    [data-canadaday="on"]
+    [data-canadaday="on"],
+    [data-ice="on"]
   ) :is(
     .subcard,
     .sub-card,
@@ -1012,7 +1016,8 @@
     [data-fairy="on"],
     [data-christmas="on"],
     [data-canada="on"],
-    [data-canadaday="on"]
+    [data-canadaday="on"],
+    [data-ice="on"]
   ) .data-card [style*="color: rgb(91, 100, 114)"] {
   color: #1a2433 !important;
 }
@@ -1024,7 +1029,8 @@
     [data-fairy="on"],
     [data-christmas="on"],
     [data-canada="on"],
-    [data-canadaday="on"]
+    [data-canadaday="on"],
+    [data-ice="on"]
   ) .data-card [style*="color: rgb(18, 60, 115)"] {
   color: #071a35 !important;
 }
@@ -1594,6 +1600,73 @@
   60% {
     text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 10px rgba(255, 190, 80, 0.45);
   }
+}
+
+/* ==========================================================
+   ICE — SNOWING MOUNTAINS  (theme: white, data-ice="on")
+   .app-container::before  frosty glacial mist glow
+   body::before / ::after  falling snow (two layers)
+   #root::before           seamless snow-covered mountain range
+   .header-title           icy white-blue glow
+========================================================== */
+
+:root[data-ice="on"] .fx-shockwave {
+  border-color: #93c5fd;
+}
+
+:root[data-appearance="3d"][data-ice="on"] .app-container::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 899;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(224, 242, 254, 0.55), transparent 52%),
+    radial-gradient(ellipse at 82% 18%, rgba(186, 230, 253, 0.45), transparent 50%),
+    linear-gradient(180deg, rgba(240, 249, 255, 0.35) 0%, rgba(224, 242, 254, 0.18) 100%);
+}
+
+:root[data-appearance="3d"][data-ice="on"] body::before,
+:root[data-appearance="3d"][data-ice="on"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 901;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+
+:root[data-appearance="3d"][data-ice="on"] body::before {
+  background-size: 380px 380px;
+  opacity: 0.85;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'><g fill='%23ffffff'><circle cx='50' cy='45' r='5.5' opacity='0.95'/><circle cx='185' cy='115' r='6.5' opacity='0.9'/><circle cx='310' cy='70' r='5' opacity='0.9'/><circle cx='95' cy='230' r='6' opacity='0.95'/><circle cx='255' cy='270' r='7' opacity='0.85'/><circle cx='345' cy='325' r='5' opacity='0.9'/><circle cx='145' cy='345' r='5.5' opacity='0.85'/></g></svg>");
+  animation: fxSnowA 11s linear infinite;
+}
+
+:root[data-appearance="3d"][data-ice="on"] body::after {
+  background-size: 280px 280px;
+  opacity: 0.65;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='280' height='280' viewBox='0 0 280 280'><g fill='%23dbeafe'><circle cx='40' cy='80' r='4.5'/><circle cx='160' cy='35' r='5.5'/><circle cx='230' cy='165' r='4'/><circle cx='95' cy='220' r='5'/><circle cx='210' cy='250' r='4.5'/></g></svg>");
+  animation: fxSnowB 17s linear infinite;
+}
+
+:root[data-appearance="3d"][data-ice="on"] #root::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(260px, 44vh, 430px);
+  z-index: 902;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='360' viewBox='0 0 1200 360' preserveAspectRatio='none'><path d='M0 360 L0 215 L140 85 L270 190 L430 38 L585 180 L745 55 L905 185 L1055 45 L1200 215 L1200 360 Z' fill='%2394a3b8' opacity='0.34'/><path d='M140 85 L95 135 L122 128 L140 144 L162 124 L184 132 Z M430 38 L372 102 L404 94 L430 116 L460 90 L488 100 Z M745 55 L692 114 L722 106 L745 126 L772 102 L798 112 Z M1055 45 L1002 104 L1032 96 L1055 116 L1082 92 L1108 102 Z' fill='%23ffffff' opacity='0.92'/><path d='M0 360 L0 245 L190 140 L345 235 L540 128 L720 232 L920 135 L1090 230 L1200 245 L1200 360 Z' fill='%23cbd5e1' opacity='0.48'/><path d='M190 140 L156 172 L178 168 L190 180 L206 165 L224 171 Z M540 128 L502 164 L526 158 L540 172 L558 156 L578 163 Z M920 135 L884 168 L906 163 L920 176 L938 161 L956 167 Z' fill='%23f8fafc' opacity='0.9'/><path d='M0 360 L0 314 Q150 292 300 314 T600 314 T900 314 T1200 314 L1200 360 Z' fill='%23f1f5f9' opacity='0.78'/></svg>");
+}
+
+:root[data-appearance="3d"][data-ice="on"] .header-title {
+  text-shadow: 0 0 14px rgba(186, 230, 253, 0.85);
 }
 
 /* ==========================================================

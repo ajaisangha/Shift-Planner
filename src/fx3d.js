@@ -24,70 +24,196 @@ const spawnFlash = (x, y, modifier = "") => {
 const NO_EFFECT_TARGETS =
   "input, textarea, select, option, [contenteditable='true'], [contenteditable='']";
 
-/* ---------- Underwater: bubbles ---------- */
+/* ---------- Underwater: bubble gun jet ---------- */
 
 const spawnBubbles = (x, y) => {
-  for (let i = 0; i < 14; i += 1) {
-    const size = 6 + Math.random() * 18;
-    const bubble = document.createElement("span");
+  // Aim toward the opposite side of the screen with a slight upward tilt
+  const baseAngle = x < window.innerWidth / 2 ? -0.25 : Math.PI + 0.25;
+  const count = 22;
 
-    bubble.className = "fx-bubble";
-    bubble.style.width = `${size}px`;
-    bubble.style.height = `${size}px`;
-    bubble.style.marginLeft = `${-size / 2}px`;
-    bubble.style.marginTop = `${-size / 2}px`;
-    bubble.style.setProperty("--drift", `${(Math.random() - 0.5) * 90}px`);
-    bubble.style.setProperty("--rise", `${90 + Math.random() * 110}px`);
-    bubble.style.animationDuration = `${1.1 + Math.random() * 1.1}s`;
-    bubble.style.animationDelay = `${Math.random() * 0.15}s`;
+  for (let i = 0; i < count; i += 1) {
+    const delay = i * 28;
 
-    place(
-      bubble,
-      x + (Math.random() - 0.5) * 30,
-      y + (Math.random() - 0.5) * 10,
-      2600
+    window.setTimeout(() => {
+      const size = 7 + Math.random() * 14;
+      const spread = (Math.random() - 0.5) * 0.42; // tight cone
+      const angle = baseAngle + spread;
+      const distance = 180 + Math.random() * 200;
+      const dx = Math.cos(angle) * distance;
+      const dy = Math.sin(angle) * distance;
+      const floatUp = -(30 + Math.random() * 55);
+      const duration = 900 + Math.random() * 550;
+
+      const bubble = document.createElement("span");
+      bubble.className = "fx-bubble";
+      Object.assign(bubble.style, {
+        width: `${size}px`,
+        height: `${size}px`,
+        marginLeft: `${-size / 2}px`,
+        marginTop: `${-size / 2}px`,
+        animation: "none",
+      });
+
+      place(bubble, x, y, duration + 120);
+
+      bubble.animate(
+        [
+          { opacity: 0.95, transform: "translate(0px, 0px) scale(0.35)", offset: 0 },
+          { opacity: 0.95, transform: `translate(${dx * 0.55}px, ${dy * 0.55}px) scale(1)`, offset: 0.32 },
+          { opacity: 0.85, transform: `translate(${dx * 0.88}px, ${dy * 0.85 + floatUp * 0.5}px) scale(1.1)`, offset: 0.75 },
+          { opacity: 0, transform: `translate(${dx}px, ${dy + floatUp}px) scale(1.3)`, offset: 1 },
+        ],
+        { duration, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+      );
+    }, delay);
+  }
+};
+
+/* ---------- Ice: pop-up penguin & arctic animals ---------- */
+
+const ICE_ANIMALS = ["🐧", "🐻‍❄️", "🦭", "🦌", "⛄"];
+const ICE_SPARKS = ["#ffffff", "#e0f2fe", "#bae6fd", "#7dd3fc"];
+
+const spawnSnowballs = (x, y) => {
+  const duration = 1400;
+  const animal = ICE_ANIMALS[Math.floor(Math.random() * ICE_ANIMALS.length)];
+  const tilt = (Math.random() - 0.5) * 16;
+
+  const critter = document.createElement("span");
+  critter.textContent = animal;
+  Object.assign(critter.style, {
+    position: "fixed",
+    zIndex: "4500",
+    fontSize: "42px",
+    lineHeight: "1",
+    marginLeft: "-21px",
+    marginTop: "-21px",
+    pointerEvents: "none",
+    userSelect: "none",
+    filter: "drop-shadow(0 4px 10px rgba(56, 130, 200, 0.35))",
+  });
+
+  place(critter, x, y, duration + 200);
+
+  critter.animate(
+    [
+      { opacity: 0, transform: "translateY(16px) scale(0.2) rotate(0deg)", offset: 0 },
+      { opacity: 1, transform: `translateY(-14px) scale(1.22) rotate(${tilt}deg)`, offset: 0.24 },
+      { opacity: 1, transform: `translateY(-4px) scale(1) rotate(${-tilt * 0.6}deg)`, offset: 0.42 },
+      { opacity: 1, transform: `translateY(-8px) scale(1.04) rotate(${tilt * 0.4}deg)`, offset: 0.72 },
+      { opacity: 0, transform: "translateY(-36px) scale(0.85) rotate(0deg)", offset: 1 },
+    ],
+    { duration, easing: "ease-out", fill: "forwards" }
+  );
+
+  // Burst of frosty snow puffs around the animal
+  for (let i = 0; i < 12; i += 1) {
+    const angle = Math.random() * Math.PI * 2;
+    const distance = 28 + Math.random() * 58;
+    const size = 5 + Math.random() * 6;
+    const color = ICE_SPARKS[Math.floor(Math.random() * ICE_SPARKS.length)];
+
+    const flake = document.createElement("span");
+    Object.assign(flake.style, {
+      position: "fixed",
+      zIndex: "4495",
+      width: `${size}px`,
+      height: `${size}px`,
+      fontSize: "58px",
+      lineHeight: "1",
+      marginLeft: "-29px",
+      marginTop: "-29px",
+      borderRadius: "50%",
+      background: color,
+      boxShadow: `0 0 8px ${color}`,
+      pointerEvents: "none",
+    });
+
+    place(flake, x, y, 1200);
+
+    flake.animate(
+      [
+        { opacity: 0.95, transform: "translate(0px, 0px) scale(0.5)", offset: 0 },
+        { opacity: 0.85, transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(1)`, offset: 0.6 },
+        { opacity: 0, transform: `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance + 28}px) scale(0.4)`, offset: 1 },
+      ],
+      { duration: 750 + Math.random() * 350, easing: "ease-out", fill: "forwards" }
     );
   }
 };
 
-/* ---------- Fire: firecracker ---------- */
+/* ---------- Volcano: eruption (lava fountain, ash plume, embers) ---------- */
 
-const spawnFirecracker = (x, y) => {
+const spawnVolcanoEruption = (x, y) => {
   spawnFlash(x, y);
 
-  for (let i = 0; i < 10; i += 1) {
-    const streak = document.createElement("span");
-    streak.className = "fx-streak";
+  // Rising volcanic ash / smoke puffs
+  for (let i = 0; i < 6; i += 1) {
+    const size = 18 + Math.random() * 20;
+    const dx = (Math.random() - 0.5) * 46;
+    const dy = -75 - Math.random() * 75;
+    const duration = 900 + Math.random() * 450;
 
-    streak.style.setProperty(
-      "--ang",
-      `${(360 / 10) * i + Math.random() * 20}deg`
+    const puff = document.createElement("span");
+    Object.assign(puff.style, {
+      position: "fixed",
+      zIndex: "4490",
+      width: `${size}px`,
+      height: `${size}px`,
+      marginLeft: `${-size / 2}px`,
+      marginTop: `${-size / 2}px`,
+      borderRadius: "50%",
+      background: "radial-gradient(circle, rgba(90, 45, 30, 0.55), rgba(35, 18, 12, 0.25) 65%, transparent 100%)",
+      filter: "blur(3px)",
+      pointerEvents: "none",
+    });
+
+    place(puff, x + (Math.random() - 0.5) * 16, y, duration + 150);
+
+    puff.animate(
+      [
+        { opacity: 0.75, transform: "translate(0px, 0px) scale(0.5)", offset: 0 },
+        { opacity: 0.45, transform: `translate(${dx * 0.6}px, ${dy * 0.6}px) scale(1.35)`, offset: 0.55 },
+        { opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(2)`, offset: 1 },
+      ],
+      { duration, easing: "ease-out", fill: "forwards" }
     );
-
-    streak.style.setProperty("--len", `${45 + Math.random() * 45}px`);
-    place(streak, x, y, 700);
   }
 
-  for (let i = 0; i < 28; i += 1) {
-    const angle = Math.random() * Math.PI * 2;
-    const distance = 40 + Math.random() * 90;
-    const size = 2 + Math.random() * 4;
+  // Molten lava blobs shooting upward in a fountain arc and falling back
+  for (let i = 0; i < 22; i += 1) {
+    const spread = (Math.random() - 0.5) * 150;
+    const peakY = -(90 + Math.random() * 120);
+    const endY = 35 + Math.random() * 55;
+    const size = 5 + Math.random() * 7;
     const color = FIRE_COLORS[Math.floor(Math.random() * FIRE_COLORS.length)];
-    const spark = document.createElement("span");
+    const duration = 850 + Math.random() * 500;
 
-    spark.className = "fx-spark";
-    spark.style.width = `${size}px`;
-    spark.style.height = `${size}px`;
-    spark.style.marginLeft = `${-size / 2}px`;
-    spark.style.marginTop = `${-size / 2}px`;
-    spark.style.background = color;
-    spark.style.boxShadow = `0 0 6px ${color}`;
-    spark.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
-    spark.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
-    spark.style.setProperty("--fall", `${30 + Math.random() * 40}px`);
-    spark.style.animationDuration = `${0.6 + Math.random() * 0.6}s`;
+    const blob = document.createElement("span");
+    Object.assign(blob.style, {
+      position: "fixed",
+      zIndex: "4500",
+      width: `${size}px`,
+      height: `${size}px`,
+      marginLeft: `${-size / 2}px`,
+      marginTop: `${-size / 2}px`,
+      borderRadius: "50%",
+      background: `radial-gradient(circle at 35% 35%, #fff7d6, ${color} 60%, #b31900 100%)`,
+      boxShadow: `0 0 10px ${color}`,
+      pointerEvents: "none",
+    });
 
-    place(spark, x, y, 1400);
+    place(blob, x + (Math.random() - 0.5) * 12, y, duration + 150);
+
+    blob.animate(
+      [
+        { opacity: 1, transform: "translate(0px, 0px) scale(1.15)", offset: 0 },
+        { opacity: 1, transform: `translate(${spread * 0.55}px, ${peakY}px) scale(0.95)`, offset: 0.45 },
+        { opacity: 0.85, transform: `translate(${spread * 0.85}px, ${peakY * 0.3}px) scale(0.75)`, offset: 0.78 },
+        { opacity: 0, transform: `translate(${spread}px, ${endY}px) scale(0.35)`, offset: 1 },
+      ],
+      { duration, easing: "cubic-bezier(0.25, 0.46, 0.45, 0.94)", fill: "forwards" }
+    );
   }
 };
 
@@ -580,7 +706,7 @@ export function initFx3d() {
 
     // Activate the selected visual effect.
         if (isOn("data-fire")) {
-      spawnFirecracker(x, y);
+      spawnVolcanoEruption(x, y);
     } else if (isOn("data-storm")) {
       spawnLightning(x, y);
     } else if (isOn("data-fairy")) {
@@ -591,9 +717,10 @@ export function initFx3d() {
       spawnMapleLeaves(x, y);
     } else if (isOn("data-canadaday")) {
       spawnCanadaPop(x, y);
+    } else if (isOn("data-ice")) {
+      spawnSnowballs(x, y);
     } else if (isOn("data-water")) {
       spawnBubbles(x, y);
-      
     }
 
     // Button ripple and shockwave.
