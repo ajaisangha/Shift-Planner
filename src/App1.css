@@ -2407,9 +2407,6 @@
   50%      { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 20px rgba(254, 249, 195, 0.92); }
 }
 
-Replace your entire **`18B. AUTUMN (data-canada="on")`** section in `App1.css` with this complete, ready-to-paste **3D-shaded & 3D-animated** version (breathing golden-hour sky, swaying 3D rim-lit bare gnarled trees, large 3D-shaded herd of 3 antlered stags walking with perspective stride, and two parallax layers of 3D-shaded falling maple leaves & pine cones):
-
-```css
 /* ============================================================================
    18B. AUTUMN — 3D ANIMATED BARE TREES, HERD OF ANTLERED STAGS, LEAVES & CONES
    (theme: orange, data-appearance="3d" data-canada="on")
