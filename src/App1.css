@@ -1977,17 +1977,16 @@
   }
 }
 
-/* ==========================================================
-   17. FAIRY LAND  (theme: pink)
-   data-appearance="3d" + data-fairy="on"
-
-   .app-container::before  pink/lilac glow + soft left rainbow
-   body::before / ::after  twinkling stars
-   .app-container::after   floating light orbs
-   #root::before           hills, castle (bottom-left), mountains
-   #root::after            fairy flying across the screen
-   .header::before / title shimmer
-========================================================== */
+/* ============================================================================
+   17. FAIRY LAND (theme: pink, data-appearance="3d" data-fairy="on")
+   Layers used:
+     .app-container::before  twilight enchanted-glade mist & luminous rainbow
+     body::before / ::after  twinkling firefly dust motes
+     .app-container::after   soft-focus floating magical bokeh orbs
+     :root::before           misty twilight hills + glowing fairy castle silhouette
+     :root::after            luminous glowing fairy sprite gliding across screen
+     .header::before / title iridescent rose-gold shimmer
+   ============================================================================ */
 
 :root[data-appearance="3d"][data-fairy="on"] .app-container::before {
   content: "";
@@ -1997,85 +1996,86 @@
   pointer-events: none;
   background:
     radial-gradient(
-      circle 430px at 6% 100%,
+      circle 460px at 8% 102%,
       transparent 0,
-      transparent 330px,
-      rgba(255, 110, 150, 0.12) 330px,
-      rgba(255, 110, 150, 0.12) 345px,
-      rgba(255, 190, 110, 0.12) 345px,
-      rgba(255, 190, 110, 0.12) 360px,
-      rgba(255, 250, 150, 0.1) 360px,
-      rgba(255, 250, 150, 0.1) 375px,
-      rgba(150, 240, 180, 0.1) 375px,
-      rgba(150, 240, 180, 0.1) 390px,
-      rgba(140, 200, 255, 0.1) 390px,
-      rgba(140, 200, 255, 0.1) 405px,
-      rgba(200, 150, 255, 0.1) 405px,
-      rgba(200, 150, 255, 0.1) 420px,
-      transparent 421px
+      transparent 340px,
+      rgba(255, 120, 165, 0.14) 340px,
+      rgba(255, 195, 120, 0.12) 360px,
+      rgba(255, 245, 155, 0.11) 380px,
+      rgba(150, 235, 190, 0.11) 400px,
+      rgba(155, 200, 255, 0.12) 420px,
+      rgba(205, 155, 255, 0.12) 440px,
+      transparent 455px
     ),
-    radial-gradient(circle at 18% 12%, rgba(255, 182, 225, 0.3), transparent 45%),
-    radial-gradient(circle at 85% 78%, rgba(206, 170, 255, 0.24), transparent 45%),
-    radial-gradient(circle at 55% 45%, rgba(255, 225, 242, 0.16), transparent 55%);
-  animation: fxFairyGlow 9s ease-in-out infinite alternate;
+    radial-gradient(ellipse 75% 45% at 18% 8%, rgba(255, 175, 225, 0.36), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 86% 18%, rgba(196, 155, 255, 0.32), transparent 55%),
+    radial-gradient(ellipse 80% 45% at 50% 95%, rgba(255, 195, 220, 0.28), transparent 60%),
+    linear-gradient(180deg, rgba(255, 230, 246, 0.18) 0%, rgba(235, 210, 255, 0.16) 55%, rgba(255, 200, 230, 0.22) 100%);
+  animation: fxFairyGlow 8s ease-in-out infinite alternate;
 }
 
 @keyframes fxFairyGlow {
-  from { opacity: 0.75; }
+  from { opacity: 0.82; }
   to   { opacity: 1; }
 }
 
-/* Twinkling stars (two layers) */
-
+/* Twinkling firefly / fairy dust motes (two layers) */
 :root[data-appearance="3d"][data-fairy="on"] body::before {
   content: "";
   position: fixed;
   left: 0;
   top: 0;
   width: 100vw;
-  height: calc(100vh + 400px);
+  height: calc(100vh + 420px);
   z-index: 900;
   pointer-events: none;
-  background-size: 400px 400px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400'><defs><path id='s' d='M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z'/></defs><use href='%23s' transform='translate(40 60) scale(0.9)' fill='white'/><use href='%23s' transform='translate(210 30) scale(0.6)' fill='%23ffd6f0'/><use href='%23s' transform='translate(330 120) scale(1.1)' fill='white'/><use href='%23s' transform='translate(120 210) scale(0.7)' fill='%23fff0a8'/><use href='%23s' transform='translate(290 270) scale(0.9)' fill='%23ffd6f0'/><use href='%23s' transform='translate(30 330) scale(0.6)' fill='white'/><use href='%23s' transform='translate(190 350) scale(1)' fill='white'/></svg>");
-  animation:
-    fxTwinkle 2.6s ease-in-out infinite alternate,
-    fxStarRise 70s linear infinite;
+  background-size: 420px 420px;
+  background-image:
+    radial-gradient(circle 4px at 55px 70px, #ffffff 0%, rgba(255, 214, 240, 0.85) 45%, transparent 100%),
+    radial-gradient(circle 3px at 185px 40px, #fff8d6 0%, rgba(255, 225, 140, 0.75) 50%, transparent 100%),
+    radial-gradient(circle 5px at 320px 135px, #ffffff 0%, rgba(232, 180, 255, 0.85) 45%, transparent 100%),
+    radial-gradient(circle 3.5px at 120px 230px, #fff0f8 0%, rgba(255, 154, 213, 0.8) 50%, transparent 100%),
+    radial-gradient(circle 4.5px at 285px 300px, #ffffff 0%, rgba(255, 240, 175, 0.85) 45%, transparent 100%),
+    radial-gradient(circle 3px at 380px 370px, #ffffff 0%, rgba(255, 180, 230, 0.8) 50%, transparent 100%);
+  animation: fxTwinkle 2.8s ease-in-out infinite alternate, fxStarRise 48s linear infinite;
 }
 
+/* Drifting falling sakura (cherry blossom) petals — larger */
 :root[data-appearance="3d"][data-fairy="on"] body::after {
   content: "";
   position: fixed;
-  left: 0;
-  top: 0;
-  width: 100vw;
-  height: calc(100vh + 300px);
-  z-index: 900;
+  inset: 0;
+  z-index: 901;
   pointer-events: none;
-  background-size: 300px 300px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><defs><path id='s' d='M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z'/></defs><use href='%23s' transform='translate(70 40) scale(0.6)' fill='%23ffffff'/><use href='%23s' transform='translate(230 90) scale(0.8)' fill='%23ffc2e6'/><use href='%23s' transform='translate(150 190) scale(0.5)' fill='%23fff0a8'/><use href='%23s' transform='translate(20 250) scale(0.7)' fill='%23ffffff'/></svg>");
-  animation:
-    fxTwinkle 3.4s ease-in-out 0.8s infinite alternate,
-    fxStarRiseSlow 90s linear infinite;
+  opacity: 0.9;
+  background-repeat: repeat;
+  background-size: 420px 420px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'><defs><path id='p' d='M10 1 C14 3 16 8 14 13 C12 17 10 19 10 19 C10 19 8 17 6 13 C4 8 6 3 10 1 L10 5 Z'/></defs><use href='%23p' transform='translate(45 35) rotate(28) scale(1.9)' fill='%23fbcfe8'/><use href='%23p' transform='translate(195 85) rotate(-35) scale(1.65)' fill='%23f9a8d4'/><use href='%23p' transform='translate(335 55) rotate(62) scale(1.85)' fill='%23ffd6e7'/><use href='%23p' transform='translate(105 205) rotate(-18) scale(1.55)' fill='%23fda4af'/><use href='%23p' transform='translate(265 235) rotate(48) scale(2.05)' fill='%23fbcfe8'/><use href='%23p' transform='translate(365 315) rotate(-52) scale(1.5)' fill='%23f9a8d4'/><use href='%23p' transform='translate(155 345) rotate(22) scale(1.8)' fill='%23ffd6e7'/><use href='%23p' transform='translate(35 330) rotate(-65) scale(1.6)' fill='%23fda4af'/></svg>");
+  animation: fxSakuraFall 16s linear infinite;
+}
+
+@keyframes fxSakuraFall {
+  0%   { background-position: 0 0; }
+  50%  { background-position: 85px 210px; }
+  100% { background-position: 160px 420px; }
 }
 
 @keyframes fxTwinkle {
-  from { opacity: 0.4; }
+  from { opacity: 0.45; }
   to   { opacity: 1; }
 }
 
 @keyframes fxStarRise {
   from { transform: translateY(0); }
-  to   { transform: translateY(-400px); }
+  to   { transform: translateY(-420px); }
 }
 
 @keyframes fxStarRiseSlow {
   from { transform: translateY(0); }
-  to   { transform: translateY(-300px); }
+  to   { transform: translateY(-320px); }
 }
 
-/* Floating light orbs */
-
+/* Soft-focus magical bokeh orbs */
 :root[data-appearance="3d"][data-fairy="on"] .app-container::after {
   content: "";
   position: fixed;
@@ -2087,12 +2087,12 @@
   pointer-events: none;
   background-size: 700px 700px;
   background-image:
-    radial-gradient(circle 26px at 120px 560px, rgba(255, 190, 230, 0.35), transparent 70%),
-    radial-gradient(circle 18px at 330px 380px, rgba(220, 190, 255, 0.35), transparent 70%),
-    radial-gradient(circle 34px at 540px 620px, rgba(255, 200, 235, 0.3), transparent 70%),
-    radial-gradient(circle 14px at 620px 180px, rgba(255, 240, 180, 0.35), transparent 70%),
-    radial-gradient(circle 22px at 200px 120px, rgba(255, 190, 230, 0.3), transparent 70%);
-  animation: fxOrbRise 45s linear infinite;
+    radial-gradient(circle 32px at 120px 560px, rgba(255, 210, 238, 0.34), rgba(255, 160, 215, 0.12) 45%, transparent 72%),
+    radial-gradient(circle 22px at 330px 380px, rgba(220, 190, 255, 0.34), rgba(190, 150, 255, 0.12) 45%, transparent 72%),
+    radial-gradient(circle 40px at 540px 620px, rgba(255, 220, 240, 0.28), rgba(255, 170, 220, 0.1) 45%, transparent 72%),
+    radial-gradient(circle 18px at 620px 180px, rgba(255, 242, 190, 0.34), rgba(255, 210, 120, 0.1) 45%, transparent 72%),
+    radial-gradient(circle 26px at 200px 120px, rgba(255, 195, 232, 0.3), transparent 72%);
+  animation: fxOrbRise 42s linear infinite;
 }
 
 @keyframes fxOrbRise {
@@ -2100,95 +2100,54 @@
   to   { transform: translateY(-700px); }
 }
 
-/* Fairy-land scene: flowered hills, mushroom hills, bottom-left castle, mountains */
-
-:root[data-appearance="3d"][data-fairy="on"] #root::before {
+/* Misty twilight hills & glowing fairy castle silhouette */
+:root[data-appearance="3d"][data-fairy="on"]::before {
   content: "";
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 300px;
+  height: clamp(200px, 32vh, 300px);
   z-index: 902;
   pointer-events: none;
-  background-repeat: repeat-x, repeat-x, no-repeat, repeat-x;
-  background-position:
-    0 100%,
-    120px 100%,
-    10px calc(100% - 18px),
-    0 100%;
-  background-size:
-    700px 90px,
-    500px 70px,
-    max(0px, min(100px, calc((100vh - 700px) / 1.2))) auto,
-    900px 150px;
-  background-image:
-    /* 1. front hills with flowers */
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='700' height='90' viewBox='0 0 700 90'><path d='M0 60 Q 175 8 350 55 T 700 60 V90 H0 Z' fill='rgba(255,140,205,0.45)'/><g fill='white'><circle cx='87' cy='39' r='2.5'/><circle cx='175' cy='31' r='3'/><circle cx='262' cy='36' r='2.5'/></g><g fill='%23ffd24a'><circle cx='87' cy='39' r='1'/><circle cx='175' cy='31' r='1.2'/><circle cx='262' cy='36' r='1'/></g></svg>"),
-    /* 2. mid hills with mushrooms */
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='500' height='70' viewBox='0 0 500 70'><path d='M0 46 Q 125 6 250 42 T 500 46 V70 H0 Z' fill='rgba(214,110,200,0.5)'/><rect x='123' y='22' width='4' height='6' fill='white'/><path d='M116 23 a9 7 0 0 1 18 0 z' fill='%23ff7ac8'/><circle cx='122' cy='19' r='1.2' fill='white'/><circle cx='128' cy='18' r='1.2' fill='white'/><rect x='61' y='28' width='3' height='5' fill='white'/><path d='M56 29 a7 5 0 0 1 14 0 z' fill='%23ffa6dc'/></svg>"),
-    /* 3. castle */
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='240' viewBox='0 0 200 240'><g stroke='%23b98bd9' stroke-width='1.5' stroke-linejoin='round'><rect x='20' y='140' width='36' height='80' fill='%23ffd6f0'/><rect x='144' y='140' width='36' height='80' fill='%23ffd6f0'/><rect x='56' y='170' width='88' height='50' fill='%23f3e3ff'/><rect x='70' y='110' width='60' height='110' fill='%23e9d5ff'/><polygon points='14,140 38,92 62,140' fill='%23d96cb3'/><polygon points='138,140 162,92 186,140' fill='%23d96cb3'/><polygon points='62,110 100,50 138,110' fill='%23ff9ad5'/></g><g stroke='%23b98bd9' stroke-width='1.5'><line x1='100' y1='50' x2='100' y2='26'/><line x1='38' y1='92' x2='38' y2='70'/><line x1='162' y1='92' x2='162' y2='70'/></g><polygon points='100,26 124,33 100,40' fill='%23ffd24a'/><polygon points='38,70 56,76 38,82' fill='%23ff7ac8'/><polygon points='162,70 180,76 162,82' fill='%23ff7ac8'/><g fill='%23fff3a8'><path d='M94 140 v-14 a6 6 0 0 1 12 0 v14 z'/><rect x='33' y='160' width='10' height='18' rx='5'/><rect x='157' y='160' width='10' height='18' rx='5'/><rect x='80' y='184' width='8' height='14' rx='4'/><rect x='112' y='184' width='8' height='14' rx='4'/></g><path d='M88 220 v-26 a12 12 0 0 1 24 0 v26 z' fill='%237d3c98'/><g fill='white'><path transform='translate(138 14) scale(0.6)' d='M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z'/><path transform='translate(58 34) scale(0.45)' d='M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z'/><path transform='translate(176 46) scale(0.4)' d='M10 0 L12.5 7.5 L20 10 L12.5 12.5 L10 20 L7.5 12.5 L0 10 L7.5 7.5 Z'/></g></svg>"),
-    /* 4. far misty mountains */
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='900' height='150' viewBox='0 0 900 150'><path d='M0 150 L0 100 Q 90 40 180 95 T 360 90 Q 450 30 540 88 T 720 92 Q 810 45 900 100 L900 150 Z' fill='rgba(220,170,240,0.28)'/></svg>");
-  filter: drop-shadow(0 0 12px rgba(255, 170, 230, 0.5)) brightness(0.96);
-  animation:
-    fxHills2 60s linear infinite,
-    fxCastleGlow 6s ease-in-out infinite alternate;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='300' viewBox='0 0 1200 300' preserveAspectRatio='none'><defs><linearGradient id='h1' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23c084fc' stop-opacity='0.26'/><stop offset='100%' stop-color='%236b21a8' stop-opacity='0.42'/></linearGradient><linearGradient id='h2' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23f472b6' stop-opacity='0.34'/><stop offset='100%' stop-color='%23831843' stop-opacity='0.46'/></linearGradient><filter id='cg'><feGaussianBlur stdDeviation='2'/></filter></defs><path d='M0 300 L0 190 Q 180 105 380 175 T 790 155 Q 1000 100 1200 175 L1200 300 Z' fill='url(%23h1)'/><g transform='translate(70 68) scale(0.75)'><g fill='%237e22ce' fill-opacity='0.52'><rect x='22' y='118' width='26' height='76'/><rect x='112' y='118' width='26' height='76'/><rect x='48' y='140' width='64' height='54'/><rect x='60' y='92' width='40' height='102'/><polygon points='18,118 35,76 52,118'/><polygon points='108,118 125,76 142,118'/><polygon points='54,92 80,40 106,92'/></g><g fill='%23fef08a' filter='url(%23cg)'><rect x='76' y='112' width='8' height='14' rx='4'/><rect x='32' y='136' width='6' height='11' rx='3'/><rect x='122' y='136' width='6' height='11' rx='3'/><rect x='66' y='158' width='6' height='10' rx='3'/><rect x='88' y='158' width='6' height='10' rx='3'/></g></g><path d='M0 300 L0 232 Q 220 176 460 226 T 940 218 Q 1080 192 1200 228 L1200 300 Z' fill='url(%23h2)'/></svg>");
+  filter: drop-shadow(0 0 18px rgba(244, 114, 182, 0.35));
+  animation: fxCastleGlow 6s ease-in-out infinite alternate;
 }
-
-@keyframes fxHills2 {
-  from {
-    background-position:
-      0 100%,
-      120px 100%,
-      10px calc(100% - 18px),
-      0 100%;
-  }
-  to {
-    background-position:
-      700px 100%,
-      -380px 100%,
-      10px calc(100% - 18px),
-      900px 100%;
-  }
-}
-
-/* Castle and hills glow gently */
 
 @keyframes fxCastleGlow {
-  from { filter: drop-shadow(0 0 12px rgba(255, 170, 230, 0.5)) brightness(0.96); }
-  to   { filter: drop-shadow(0 0 22px rgba(255, 200, 240, 0.85)) brightness(1.1); }
+  from { filter: drop-shadow(0 0 14px rgba(244, 114, 182, 0.3)) brightness(0.96); }
+  to   { filter: drop-shadow(0 0 24px rgba(251, 207, 232, 0.65)) brightness(1.08); }
 }
 
-/* Fairy flying across the screen */
-
-:root[data-appearance="3d"][data-fairy="on"] #root::after {
+/* Luminous glowing fairy sprite gliding across the screen */
+:root[data-appearance="3d"][data-fairy="on"]::after {
   content: "";
   position: fixed;
   left: 0;
   top: 0;
-  width: 70px;
-  height: 50px;
+  width: 68px;
+  height: 48px;
   z-index: 903;
   pointer-events: none;
   background-repeat: no-repeat;
   background-position: center;
   background-size: contain;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='70' height='50' viewBox='0 0 70 50'><defs><radialGradient id='g'><stop offset='0' stop-color='white'/><stop offset='1' stop-color='%23ff9ad5' stop-opacity='0'/></radialGradient></defs><ellipse cx='25' cy='19' rx='17' ry='9' transform='rotate(-28 25 19)' fill='rgba(255,255,255,0.75)'/><ellipse cx='45' cy='19' rx='17' ry='9' transform='rotate(28 45 19)' fill='rgba(255,214,240,0.8)'/><circle cx='35' cy='28' r='15' fill='url(%23g)'/><circle cx='35' cy='28' r='4' fill='white'/></svg>");
-  filter: drop-shadow(0 0 8px #ff9ad5);
-  animation:
-    fxFairyFly 28s ease-in-out infinite,
-    fxFairyFlap 0.45s ease-in-out infinite alternate;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='70' height='50' viewBox='0 0 70 50'><defs><radialGradient id='g'><stop offset='0%' stop-color='white'/><stop offset='40%' stop-color='%23ffd6f0' stop-opacity='0.85'/><stop offset='100%' stop-color='%23ff9ad5' stop-opacity='0'/></radialGradient></defs><ellipse cx='25' cy='19' rx='17' ry='8' transform='rotate(-26 25 19)' fill='rgba(255,255,255,0.72)'/><ellipse cx='45' cy='19' rx='17' ry='8' transform='rotate(26 45 19)' fill='rgba(255,220,245,0.78)'/><circle cx='35' cy='28' r='16' fill='url(%23g)'/><circle cx='35' cy='28' r='4' fill='white'/></svg>");
+  filter: drop-shadow(0 0 10px #ff9ad5) drop-shadow(0 0 18px #fef08a);
+  animation: fxFairyFly 26s ease-in-out infinite, fxFairyFlap 0.42s ease-in-out infinite alternate;
 }
 
 @keyframes fxFairyFly {
-  0%   { translate: -80px 60vh; }
-  20%  { translate: 22vw 38vh; }
-  40%  { translate: 45vw 62vh; }
-  60%  { translate: 66vw 30vh; }
-  80%  { translate: 88vw 52vh; }
-  100% { translate: calc(100vw + 80px) 40vh; }
+  0%   { translate: -80px 58vh; }
+  20%  { translate: 22vw 36vh; }
+  40%  { translate: 46vw 60vh; }
+  60%  { translate: 68vw 28vh; }
+  80%  { translate: 88vw 50vh; }
+  100% { translate: calc(100vw + 80px) 38vh; }
 }
 
 @keyframes fxFairyFlap {
@@ -2196,8 +2155,7 @@
   to   { transform: scaleY(0.82) scaleX(0.94); }
 }
 
-/* Header shimmer and soft title glow */
-
+/* Iridescent header shimmer and soft title glow */
 :root[data-appearance="3d"][data-fairy="on"] .header::before {
   content: "";
   position: absolute;
@@ -2209,10 +2167,10 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 214, 240, 0.9),
-    rgba(224, 184, 255, 0.9),
-    rgba(255, 255, 255, 0.95),
-    rgba(255, 154, 213, 0.9),
+    rgba(255, 214, 240, 0.92),
+    rgba(224, 184, 255, 0.92),
+    rgba(255, 255, 255, 0.96),
+    rgba(255, 154, 213, 0.92),
     transparent
   );
   background-size: 300% 100%;
@@ -2229,46 +2187,48 @@
 }
 
 @keyframes fxFairyTitle {
-  0%, 100% {
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 8px rgba(255, 190, 230, 0.4);
-  }
-  50% {
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 18px rgba(255, 220, 245, 0.85);
-  }
+  0%, 100% { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 8px rgba(255, 190, 230, 0.45); }
+  50%      { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 18px rgba(255, 225, 248, 0.9); }
 }
 
-/* ==========================================================
-   18. CHRISTMAS  (theme: red)
-   data-appearance="3d" + data-christmas="on"
+/* ============================================================================
+   18. CHRISTMAS — IMAGE BACKDROP + MOVING REINDEER SLEIGH + FALLING SNOW
+   (theme: red, data-appearance="3d" data-christmas="on")
+   File required: public/fx/christmas-bg.png
+   ============================================================================ */
 
-   .app-container::before  soft festive glow
-   .app-container::after   falling snow (medium flakes)
-   body::before / ::after  falling snow (two SVG layers)
-   #root::before           snowy ground + Christmas tree
-   .header::before         bigger decorative lights string
-   .header-title           warm title glow
-========================================================== */
-
-:root[data-appearance="3d"][data-christmas="on"] .app-container::before {
+/* Full-screen Disney-style Christmas wonderland background image */
+:root[data-appearance="3d"][data-christmas="on"]::before {
   content: "";
   position: fixed;
   inset: 0;
   z-index: 899;
   pointer-events: none;
-  background:
-    radial-gradient(circle at 10% 100%, rgba(255, 70, 70, 0.1), transparent 45%),
-    radial-gradient(circle at 92% 0%, rgba(60, 200, 120, 0.08), transparent 40%),
-    linear-gradient(180deg, rgba(200, 40, 40, 0.04), transparent 40%);
-  animation: fxXmasGlow 6s ease-in-out infinite alternate;
+  background: url("/fx/christmas-bg.png") center bottom / cover no-repeat;
+  animation: fxXmasBgBreathe 12s ease-in-out infinite alternate;
 }
 
-@keyframes fxXmasGlow {
-  from { opacity: 0.8; }
-  to   { opacity: 1; }
+@keyframes fxXmasBgBreathe {
+  from { filter: brightness(0.96) saturate(1.02); }
+  to   { filter: brightness(1.04) saturate(1.08); }
 }
 
-/* Snow: medium flakes */
+/* Soft subtle veil so UI cards remain crisp and easy to read */
+:root[data-appearance="3d"][data-christmas="on"] .app-container::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(15, 23, 54, 0.14) 0%,
+    rgba(15, 23, 54, 0.06) 55%,
+    rgba(255, 255, 255, 0.08) 100%
+  );
+}
 
+/* Soft-focus cinema bokeh snow */
 :root[data-appearance="3d"][data-christmas="on"] .app-container::after {
   content: "";
   position: fixed;
@@ -2276,98 +2236,86 @@
   z-index: 901;
   pointer-events: none;
   opacity: 0.8;
-  background-size: 500px 500px;
+  background-size: 540px 540px;
   background-image:
-    radial-gradient(circle 7px at 60px 40px,   #fff 0, rgba(255,255,255,0.88) 55%, transparent 100%),
-    radial-gradient(circle 5px at 180px 210px, #fff 0, rgba(255,255,255,0.85) 55%, transparent 100%),
-    radial-gradient(circle 9px at 300px 90px,  #fff 0, rgba(255,255,255,0.9) 55%, transparent 100%),
-    radial-gradient(circle 6px at 420px 330px, #fff 0, rgba(255,255,255,0.88) 55%, transparent 100%),
-    radial-gradient(circle 5px at 110px 400px, #fff 0, rgba(255,255,255,0.85) 55%, transparent 100%),
-    radial-gradient(circle 8px at 250px 470px, #fff 0, rgba(255,255,255,0.88) 55%, transparent 100%),
-    radial-gradient(circle 6px at 380px 180px, #fff 0, rgba(255,255,255,0.85) 55%, transparent 100%),
-    radial-gradient(circle 7px at 470px 20px,  #fff 0, rgba(255,255,255,0.88) 55%, transparent 100%);
+    radial-gradient(circle 8px at 70px 50px, rgba(255,255,255,0.95) 0, rgba(224,242,254,0.55) 45%, transparent 100%),
+    radial-gradient(circle 5px at 200px 210px, rgba(255,255,255,0.9) 0, rgba(254,249,195,0.5) 45%, transparent 100%),
+    radial-gradient(circle 10px at 340px 100px, rgba(255,255,255,0.9) 0, rgba(224,242,254,0.5) 45%, transparent 100%),
+    radial-gradient(circle 6px at 450px 350px, rgba(255,255,255,0.9) 0, rgba(224,242,254,0.55) 45%, transparent 100%),
+    radial-gradient(circle 5px at 120px 420px, rgba(255,255,255,0.88) 0, rgba(254,249,195,0.45) 45%, transparent 100%),
+    radial-gradient(circle 9px at 270px 490px, rgba(255,255,255,0.92) 0, rgba(224,242,254,0.55) 45%, transparent 100%);
   animation: fxSnowFall 16s linear infinite;
 }
 
-/* Snow: large, slow flakes */
-
 @keyframes fxSnowFall {
   from { background-position: 0 0; }
-  to   { background-position: 0 500px; }
+  to   { background-position: 0 540px; }
 }
 
+/* Layered falling snowfall */
 :root[data-appearance="3d"][data-christmas="on"] body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 900;
+  z-index: 901;
   pointer-events: none;
   background-repeat: repeat;
-  background-size: 400px 400px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><g stroke='%23ffffff' stroke-width='2' stroke-linecap='round' opacity='0.9'><g transform='translate(55 60)'><line x1='-9' y1='0' x2='9' y2='0'/><line x1='0' y1='-9' x2='0' y2='9'/><line x1='-6.5' y1='-6.5' x2='6.5' y2='6.5'/><line x1='-6.5' y1='6.5' x2='6.5' y2='-6.5'/></g><g transform='translate(210 120) scale(1.25)'><line x1='-9' y1='0' x2='9' y2='0'/><line x1='0' y1='-9' x2='0' y2='9'/><line x1='-6.5' y1='-6.5' x2='6.5' y2='6.5'/><line x1='-6.5' y1='6.5' x2='6.5' y2='-6.5'/></g><g transform='translate(330 230) scale(1.1)'><line x1='-9' y1='0' x2='9' y2='0'/><line x1='0' y1='-9' x2='0' y2='9'/><line x1='-6.5' y1='-6.5' x2='6.5' y2='6.5'/><line x1='-6.5' y1='6.5' x2='6.5' y2='-6.5'/></g><g transform='translate(120 310) scale(1.15)'><line x1='-9' y1='0' x2='9' y2='0'/><line x1='0' y1='-9' x2='0' y2='9'/><line x1='-6.5' y1='-6.5' x2='6.5' y2='6.5'/><line x1='-6.5' y1='6.5' x2='6.5' y2='-6.5'/></g></g><g fill='%23ffffff' opacity='0.8'><circle cx='310' cy='50' r='5'/><circle cx='90' cy='180' r='6'/><circle cx='260' cy='340' r='5.5'/><circle cx='365' cy='355' r='4.5'/></g></svg>");
-  animation: fxSnowA 12s linear infinite;
-  opacity: 0.7;
+  background-size: 420px 420px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'><g fill='%23ffffff' opacity='0.88'><circle cx='48' cy='62' r='4.2'/><circle cx='180' cy='125' r='5'/><circle cx='330' cy='78' r='3.8'/><circle cx='110' cy='255' r='4.8'/><circle cx='268' cy='310' r='5.2'/><circle cx='375' cy='365' r='4'/><circle cx='62' cy='375' r='3.5'/></g></svg>");
+  animation: fxSnowA 13s linear infinite;
+  opacity: 0.78;
 }
 
 :root[data-appearance="3d"][data-christmas="on"] body::after {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: 900;
+  z-index: 901;
   pointer-events: none;
   background-repeat: repeat;
   background-size: 300px 300px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><g stroke='%23ffffff' stroke-width='1.8' stroke-linecap='round' opacity='0.85'><g transform='translate(75 80) scale(0.95)'><line x1='-8' y1='0' x2='8' y2='0'/><line x1='0' y1='-8' x2='0' y2='8'/><line x1='-5.5' y1='-5.5' x2='5.5' y2='5.5'/><line x1='-5.5' y1='5.5' x2='5.5' y2='-5.5'/></g><g transform='translate(225 190) scale(1.1)'><line x1='-8' y1='0' x2='8' y2='0'/><line x1='0' y1='-8' x2='0' y2='8'/><line x1='-5.5' y1='-5.5' x2='5.5' y2='5.5'/><line x1='-5.5' y1='5.5' x2='5.5' y2='-5.5'/></g></g><g fill='%23ffffff' opacity='0.75'><circle cx='170' cy='45' r='5'/><circle cx='45' cy='230' r='6'/><circle cx='260' cy='70' r='4.5'/><circle cx='140' cy='265' r='5.5'/></g></svg>");
-  animation: fxSnowB 18s linear infinite;
-  opacity: 0.55;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300' viewBox='0 0 300 300'><g fill='%23e0f2fe' opacity='0.72'><circle cx='65' cy='45' r='2.8'/><circle cx='195' cy='95' r='3.2'/><circle cx='120' cy='185' r='2.5'/><circle cx='255' cy='230' r='3'/><circle cx='40' cy='260' r='2.8'/></g></svg>");
+  animation: fxSnowB 20s linear infinite;
+  opacity: 0.65;
 }
 
 @keyframes fxSnowA {
   0%   { background-position: 0 0; }
-  50%  { background-position: 30px 200px; }
-  100% { background-position: 0 400px; }
+  50%  { background-position: 34px 210px; }
+  100% { background-position: 0 420px; }
 }
 
 @keyframes fxSnowB {
   0%   { background-position: 0 0; }
-  50%  { background-position: -20px 150px; }
+  50%  { background-position: -24px 150px; }
   100% { background-position: 0 300px; }
 }
 
-:root[data-appearance="3d"][data-christmas="on"] #root::before {
+/* Moving Disney-style Santa & reindeer sleigh image (black background invisible via screen blend) */
+:root[data-appearance="3d"][data-christmas="on"]::after {
   content: "";
   position: fixed;
   left: 0;
-  right: 0;
-  bottom: 0;
-  height: 260px;
-  z-index: 902;
+  top: 0;
+  width: clamp(320px, 34vw, 520px);
+  height: clamp(160px, 17vw, 260px);
+  z-index: 903;
   pointer-events: none;
-  background-repeat: no-repeat, repeat-x, repeat-x;
-  background-position:
-    10px calc(100% - 8px),
-    0 100%,
-    200px 100%;
-  background-size:
-    max(0px, min(100px, calc((100vh - 700px) / 1.46))) auto,
-    600px 16px,
-    800px 16px;
-  background-image:
-    /* tree with ornaments, snow and presents */
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='175' viewBox='0 0 120 175'><rect x='52' y='140' width='16' height='20' fill='%238b5a2b'/><polygon points='60,20 20,70 100,70' fill='%232e8b57'/><polygon points='60,45 12,105 108,105' fill='%23277a4b'/><polygon points='60,75 4,145 116,145' fill='%231f6f43'/><path d='M34 52 Q47 46 60 52 T86 52 L100 70 L20 70 Z' fill='white' fill-opacity='0.85'/><path d='M28 88 Q44 82 60 88 T92 88 L108 105 L12 105 Z' fill='white' fill-opacity='0.8'/><path d='M22 124 Q41 118 60 124 T98 124 L116 145 L4 145 Z' fill='white' fill-opacity='0.75'/><path d='M60 2 L63 11 L72 11 L65 17 L68 26 L60 20 L52 26 L55 17 L48 11 L57 11 Z' fill='%23ffd24a'/><circle cx='50' cy='58' r='3.4' fill='%23ff4d4d'/><circle cx='70' cy='64' r='3.4' fill='%23ffd24a'/><circle cx='38' cy='94' r='3.6' fill='%234da3ff'/><circle cx='62' cy='98' r='3.6' fill='%23ff4d4d'/><circle cx='84' cy='96' r='3.6' fill='%23ffd24a'/><circle cx='26' cy='130' r='4' fill='%23ffd24a'/><circle cx='52' cy='134' r='4' fill='%23ff4d4d'/><circle cx='76' cy='132' r='4' fill='%234da3ff'/><circle cx='98' cy='134' r='4' fill='%23ffd24a'/><rect x='14' y='150' width='26' height='22' fill='%23d32f2f'/><rect x='24' y='150' width='6' height='22' fill='%23ffd24a'/><rect x='14' y='158' width='26' height='5' fill='%23ffd24a'/><rect x='80' y='153' width='24' height='19' fill='%232e8b57'/><rect x='89' y='153' width='6' height='19' fill='%23ff4d4d'/><rect x='80' y='160' width='24' height='5' fill='%23ff4d4d'/></svg>"),
-    /* front snow bank */
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='16' viewBox='0 0 600 16'><path d='M0 10 Q 75 0 150 9 T 300 10 T 450 9 T 600 10 V16 H0 Z' fill='rgba(255,255,255,0.92)'/></svg>"),
-    /* back snow bank */
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='800' height='16' viewBox='0 0 800 16'><path d='M0 9 Q 100 0 200 8 T 400 9 T 600 8 T 800 9 V16 H0 Z' fill='rgba(205,225,250,0.8)'/></svg>");
-  filter: drop-shadow(0 0 8px rgba(255, 214, 120, 0.5));
-  animation: fxXmasTree 2.4s ease-in-out infinite alternate;
+  background: url("/fx/santa-sleigh.png") center / contain no-repeat;
+  mix-blend-mode: screen;
+  filter: contrast(1.12) saturate(1.15);
+  animation: fxSantaFly 22s linear infinite;
 }
 
-@keyframes fxXmasTree {
-  from { filter: drop-shadow(0 0 6px rgba(255, 214, 120, 0.4)) brightness(0.96); }
-  to   { filter: drop-shadow(0 0 14px rgba(255, 214, 120, 0.8)) brightness(1.12); }
+@keyframes fxSantaFly {
+  0%   { transform: translate(-540px, 12vh) rotate(-3deg); opacity: 0; }
+  8%   { opacity: 1; }
+  50%  { transform: translate(42vw, 6vh) rotate(2deg); opacity: 1; }
+  92%  { opacity: 1; }
+  100% { transform: translate(calc(100vw + 540px), 13vh) rotate(-2deg); opacity: 0; }
 }
 
+/* Warm glowing festive fairy lights under the header */
 :root[data-appearance="3d"][data-christmas="on"] .header::before {
   content: "";
   position: absolute;
@@ -2381,12 +2329,12 @@
   background-repeat: repeat-x;
   background-position: 0 0;
   background-size: 180px 27px;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='18' viewBox='0 0 120 18'><path d='M0 2 Q30 14 60 2 Q90 14 120 2' fill='none' stroke='%23294a36' stroke-width='1.4'/><g fill-opacity='0.32'><circle cx='15' cy='9' r='6.2' fill='%23ff4d4d'/><circle cx='30' cy='11' r='6.2' fill='%23ffd24a'/><circle cx='45' cy='9' r='6.2' fill='%232ecc71'/><circle cx='75' cy='9' r='6.2' fill='%234da3ff'/><circle cx='90' cy='11' r='6.2' fill='%23ff4d4d'/><circle cx='105' cy='9' r='6.2' fill='%23ffd24a'/></g><circle cx='15' cy='9' r='3.6' fill='%23ff4d4d'/><circle cx='30' cy='11' r='3.6' fill='%23ffd24a'/><circle cx='45' cy='9' r='3.6' fill='%232ecc71'/><circle cx='75' cy='9' r='3.6' fill='%234da3ff'/><circle cx='90' cy='11' r='3.6' fill='%23ff4d4d'/><circle cx='105' cy='9' r='3.6' fill='%23ffd24a'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='18' viewBox='0 0 120 18'><path d='M0 2 Q30 14 60 2 Q90 14 120 2' fill='none' stroke='%23294a36' stroke-width='1.4'/><g fill-opacity='0.38'><circle cx='15' cy='9' r='6.5' fill='%23ef4444'/><circle cx='30' cy='11' r='6.5' fill='%23fde047'/><circle cx='45' cy='9' r='6.5' fill='%2322c55e'/><circle cx='75' cy='9' r='6.5' fill='%2338bdf8'/><circle cx='90' cy='11' r='6.5' fill='%23ef4444'/><circle cx='105' cy='9' r='6.5' fill='%23fde047'/></g><circle cx='15' cy='9' r='3.6' fill='%23ff5a5f'/><circle cx='30' cy='11' r='3.6' fill='%23fef08a'/><circle cx='45' cy='9' r='3.6' fill='%234ade80'/><circle cx='75' cy='9' r='3.6' fill='%237dd3fc'/><circle cx='90' cy='11' r='3.6' fill='%23ff5a5f'/><circle cx='105' cy='9' r='3.6' fill='%23fef08a'/></svg>");
   animation: fxXmasLightsBig 2.4s ease-in-out infinite alternate;
 }
 
 @keyframes fxXmasLightsBig {
-  from { opacity: 0.6; }
+  from { opacity: 0.7; }
   to   { opacity: 1; }
 }
 
@@ -2395,95 +2343,8 @@
 }
 
 @keyframes fxXmasTitle {
-  0%, 100% {
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 8px rgba(255, 215, 120, 0.35);
-  }
-  50% {
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 18px rgba(255, 235, 170, 0.85);
-  }
-}
-
-/* ==========================================================
-   CANADA — CANADIAN AUTUMN  (data-canada="on")
-   .app-container::before  warm autumn golden-crimson glow
-   body::before / ::after  drifting maple leaves (two layers)
-   #root::before           autumn mountains & maple treeline
-   .header-title           warm amber-red glow
-========================================================== */
-
-:root[data-canada="on"] .fx-shockwave {
-  border-color: #d94e1f;
-}
-
-:root[data-appearance="3d"][data-canada="on"] .app-container::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 899;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 18% 12%, rgba(242, 169, 0, 0.24), transparent 48%),
-    radial-gradient(ellipse at 84% 20%, rgba(217, 78, 31, 0.2), transparent 46%),
-    radial-gradient(ellipse at 50% 95%, rgba(166, 25, 46, 0.16), transparent 50%);
-  animation: fxCanadaGlow 8s ease-in-out infinite alternate;
-}
-
-@keyframes fxCanadaGlow {
-  from { opacity: 0.8; }
-  to   { opacity: 1; }
-}
-
-:root[data-appearance="3d"][data-canada="on"] body::before,
-:root[data-appearance="3d"][data-canada="on"] body::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 901;
-  pointer-events: none;
-  background-repeat: repeat;
-}
-
-:root[data-appearance="3d"][data-canada="on"] body::before {
-  background-size: 320px 320px;
-  opacity: 0.72;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320' viewBox='0 0 320 320'><g fill='%23c8102e' opacity='0.85' transform='translate(40 30) rotate(18) scale(0.9)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><g fill='%23e86f1c' opacity='0.8' transform='translate(190 95) rotate(-25) scale(1.1)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><g fill='%23f2a900' opacity='0.8' transform='translate(110 210) rotate(32) scale(0.85)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><g fill='%23a6192e' opacity='0.75' transform='translate(260 250) rotate(-14) scale(0.95)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g></svg>");
-  animation: fxLeavesFallA 18s linear infinite;
-}
-
-:root[data-appearance="3d"][data-canada="on"] body::after {
-  background-size: 420px 420px;
-  opacity: 0.55;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='420' height='420' viewBox='0 0 420 420'><g fill='%23e03c1f' opacity='0.8' transform='translate(75 60) rotate(-30) scale(0.75)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><g fill='%23f2a900' opacity='0.75' transform='translate(290 150) rotate(22) scale(0.8)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><g fill='%23c8102e' opacity='0.75' transform='translate(175 310) rotate(12) scale(0.7)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g></svg>");
-  animation: fxLeavesFallB 26s linear infinite;
-}
-
-@keyframes fxLeavesFallA {
-  from { background-position: 0 0; }
-  to   { background-position: 90px 320px; }
-}
-
-@keyframes fxLeavesFallB {
-  from { background-position: 0 0; }
-  to   { background-position: -110px 420px; }
-}
-
-:root[data-appearance="3d"][data-canada="on"] #root::before {
-  content: "";
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: clamp(260px, 42vh, 420px);
-  z-index: 902;
-  pointer-events: none;
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 100% 100%;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='1200' height='360' viewBox='0 0 1200 360' preserveAspectRatio='none'><path d='M0 360 L0 215 L125 95 L235 190 L385 42 L530 185 L685 68 L835 195 L985 35 L1120 165 L1200 215 L1200 360 Z' fill='%23475569' opacity='0.34'/><path d='M125 95 L92 128 L112 124 L125 136 L142 120 L158 126 Z M385 42 L338 92 L364 86 L385 104 L408 82 L432 90 Z M685 68 L645 110 L668 104 L685 118 L705 100 L726 108 Z M985 35 L940 84 L965 78 L985 96 L1008 74 L1030 82 Z' fill='%23f8fafc' opacity='0.78'/><path d='M0 360 L0 230 L165 145 L300 235 L490 125 L650 230 L840 135 L1020 235 L1125 185 L1200 230 L1200 360 Z' fill='%23334155' opacity='0.4'/><path d='M165 145 L138 168 L156 165 L165 174 L178 162 L192 167 Z M490 125 L458 154 L478 150 L490 162 L506 148 L522 153 Z M840 135 L810 162 L828 158 L840 168 L855 156 L870 161 Z' fill='%23e2e8f0' opacity='0.65'/><path d='M0 360 L0 308 Q150 282 300 308 T600 308 T900 308 T1200 308 L1200 360 Z' fill='%239a3412' opacity='0.36'/><path d='M0 360 L0 330 Q150 310 300 330 T600 330 T900 330 T1200 330 L1200 360 Z' fill='%23d97706' opacity='0.42'/></svg>");
-}
-
-:root[data-appearance="3d"][data-canada="on"] .header-title {
-  text-shadow: 0 0 14px rgba(242, 169, 0, 0.55);
+  0%, 100% { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 10px rgba(254, 240, 138, 0.45); }
+  50%      { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 20px rgba(254, 249, 195, 0.92); }
 }
 
 /* ==========================================================

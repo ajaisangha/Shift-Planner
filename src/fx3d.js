@@ -495,45 +495,93 @@ const spawnLightning = (x, y) => {
   }
 };
 
-/* ---------- Fairy land: sparkles ---------- */
+/* ---------- Fairy land: floating glowing hearts ---------- */
+
+const HEART_COLORS = [
+  { main: "#ff4d8d", hi: "#ffd1e3" },
+  { main: "#f472b6", hi: "#fce7f3" },
+  { main: "#e879f9", hi: "#fae8ff" },
+  { main: "#fb7185", hi: "#ffe4e6" },
+  { main: "#ec4899", hi: "#fbcfe8" },
+];
+
+const HEART_PATH =
+  "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z";
 
 const spawnSparkles = (x, y) => {
   spawnFlash(x, y, "fx-flash--fairy");
 
-  for (let i = 0; i < 18; i += 1) {
-    const angle = Math.random() * Math.PI * 2;
-    const size = 26 + Math.random() * 20;
-    const distance = 55 + Math.random() * 105;
-    const color =
-      SPARKLE_COLORS[Math.floor(Math.random() * SPARKLE_COLORS.length)];
+  for (let i = 0; i < 16; i += 1) {
+    const delay = i * 18;
 
-    const star = document.createElement("span");
+    window.setTimeout(() => {
+      const size = 18 + Math.random() * 18;
+      const palette =
+        HEART_COLORS[Math.floor(Math.random() * HEART_COLORS.length)];
+      const spreadX = (Math.random() - 0.5) * 140;
+      const rise = 90 + Math.random() * 140;
+      const sway = (Math.random() < 0.5 ? -1 : 1) * (10 + Math.random() * 16);
+      const tilt = (Math.random() - 0.5) * 28;
+      const duration = 1100 + Math.random() * 600;
+      const gradId = `hg-${Date.now()}-${i}`;
 
-    star.className = "fx-sparkle";
-    star.style.width = `${size}px`;
-    star.style.height = `${size}px`;
-    star.style.marginLeft = `${-size / 2}px`;
-    star.style.marginTop = `${-size / 2}px`;
-    star.style.background = color;
-    star.style.filter = `drop-shadow(0 0 4px ${color})`;
-    star.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
-    star.style.setProperty("--dy", `${Math.sin(angle) * distance - 24}px`);
-    star.style.setProperty("--spin", `${(Math.random() - 0.5) * 360}deg`);
-    star.style.animationDuration = `${0.8 + Math.random() * 0.7}s`;
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("viewBox", "0 0 24 24");
+      Object.assign(svg.style, {
+        position: "fixed",
+        zIndex: "4500",
+        width: `${size}px`,
+        height: `${size}px`,
+        marginLeft: `${-size / 2}px`,
+        marginTop: `${-size / 2}px`,
+        pointerEvents: "none",
+        filter: `drop-shadow(0 0 8px ${palette.main})`,
+      });
 
-    place(star, x, y, 1700);
+      svg.innerHTML =
+        `<defs><radialGradient id="${gradId}" cx="35%" cy="30%" r="70%">` +
+        `<stop offset="0%" stop-color="${palette.hi}"/>` +
+        `<stop offset="55%" stop-color="${palette.main}"/>` +
+        `<stop offset="100%" stop-color="${palette.main}" stop-opacity="0.9"/>` +
+        `</radialGradient></defs>` +
+        `<path d="${HEART_PATH}" fill="url(#${gradId})"/>`;
+
+      place(svg, x, y, duration + 120);
+
+      svg.animate(
+        [
+          {
+            opacity: 0,
+            transform: `translate(0px, 4px) scale(0.25) rotate(${tilt}deg)`,
+            offset: 0,
+          },
+          {
+            opacity: 1,
+            transform: `translate(${spreadX * 0.35 + sway}px, ${-rise * 0.3}px) scale(1.12) rotate(${-tilt * 0.5}deg)`,
+            offset: 0.25,
+          },
+          {
+            opacity: 0.92,
+            transform: `translate(${spreadX * 0.72 - sway * 0.7}px, ${-rise * 0.68}px) scale(1) rotate(${tilt * 0.6}deg)`,
+            offset: 0.68,
+          },
+          {
+            opacity: 0,
+            transform: `translate(${spreadX}px, ${-rise}px) scale(0.65) rotate(${-tilt}deg)`,
+            offset: 1,
+          },
+        ],
+        {
+          duration,
+          easing: "cubic-bezier(0.22, 0.61, 0.36, 1)",
+          fill: "forwards",
+        }
+      );
+    }, delay);
   }
 };
 
-/* ---------- Christmas: pop-up gift box ---------- */
-
-const GIFT_COLORS = [
-  { gift: "#d32f2f", ribbon: "#ffd24a" },
-  { gift: "#2e8b57", ribbon: "#ff4d4d" },
-  { gift: "#1e6fd9", ribbon: "#ffffff" },
-  { gift: "#ffffff", ribbon: "#d32f2f" },
-  { gift: "#8e44ad", ribbon: "#ffd24a" },
-];
+/* ---------- Christmas: realistic Disney-style pop-up gift box (true alpha) ---------- */
 
 const CONFETTI_COLORS = [
   "#ff4d4d",
@@ -544,120 +592,116 @@ const CONFETTI_COLORS = [
   "#ff9ad5",
 ];
 
+let transparentGiftUrl = null;
+let giftLoadPromise = null;
+
+const getTransparentGiftUrl = () => {
+  if (transparentGiftUrl) return Promise.resolve(transparentGiftUrl);
+  if (giftLoadPromise) return giftLoadPromise;
+
+  giftLoadPromise = new Promise((resolve) => {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = () => {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0);
+
+        const frame = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        const data = frame.data;
+
+        // Turn pure/near-black background pixels into smooth transparency
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i];
+          const g = data[i + 1];
+          const b = data[i + 2];
+          const max = Math.max(r, g, b);
+
+          if (max < 22) {
+            data[i + 3] = 0;
+          } else if (max < 58) {
+            data[i + 3] = Math.round(((max - 22) / 36) * 255);
+          }
+        }
+
+        ctx.putImageData(frame, 0, 0);
+        transparentGiftUrl = canvas.toDataURL("image/png");
+        resolve(transparentGiftUrl);
+      } catch {
+        resolve("/fx/christmas-gift.png");
+      }
+    };
+    img.onerror = () => resolve("/fx/christmas-gift.png");
+    img.src = "/fx/christmas-gift.png";
+  });
+
+  return giftLoadPromise;
+};
+
 const spawnGift = (x, y) => {
-  const palette = GIFT_COLORS[Math.floor(Math.random() * GIFT_COLORS.length)];
-  const duration = 1500;
+  const duration = 1600;
+  const size = 108 + Math.random() * 22;
+  const tilt = (Math.random() - 0.5) * 14;
 
-  const ribbonBand = (ribbon, base) =>
-    `linear-gradient(90deg, transparent 42%, ${ribbon} 42%, ${ribbon} 58%, transparent 58%), ${base}`;
+  getTransparentGiftUrl().then((src) => {
+    const gift = document.createElement("img");
+    gift.src = src;
+    gift.alt = "";
+    Object.assign(gift.style, {
+      position: "fixed",
+      zIndex: "6000",
+      width: `${size}px`,
+      height: `${size}px`,
+      marginLeft: `${-size / 2}px`,
+      marginTop: `${-size / 2}px`,
+      objectFit: "contain",
+      filter: "drop-shadow(0 8px 16px rgba(15, 23, 42, 0.35))",
+      pointerEvents: "none",
+      userSelect: "none",
+    });
 
-  const gift = document.createElement("div");
+    place(gift, x, y, duration + 200);
 
-  Object.assign(gift.style, {
-    position: "fixed",
-    zIndex: "4500",
-    width: "44px",
-    height: "44px",
-    margin: "-22px 0 0 -22px",
-    pointerEvents: "none",
-    transformOrigin: "50% 100%",
+    gift.animate(
+      [
+        { opacity: 0, transform: `translateY(18px) scale(0.2) rotate(${tilt}deg)`, offset: 0 },
+        { opacity: 1, transform: `translateY(-14px) scale(1.18) rotate(${-tilt * 0.5}deg)`, offset: 0.22 },
+        { opacity: 1, transform: `translateY(-4px) scale(0.96) rotate(${tilt * 0.35}deg)`, offset: 0.38 },
+        { opacity: 1, transform: `translateY(-10px) scale(1.02) rotate(${-tilt * 0.25}deg)`, offset: 0.72 },
+        { opacity: 0, transform: `translateY(-42px) scale(0.88) rotate(${tilt}deg)`, offset: 1 },
+      ],
+      { duration, easing: "cubic-bezier(0.22, 0.61, 0.36, 1)", fill: "forwards" }
+    );
   });
 
-  const box = document.createElement("span");
-
-  Object.assign(box.style, {
-    position: "absolute",
-    display: "block",
-    left: "4px",
-    right: "4px",
-    bottom: "0",
-    height: "28px",
-    borderRadius: "3px",
-    background: ribbonBand(palette.ribbon, palette.gift),
-    boxShadow:
-      "inset 0 -5px 0 rgba(0,0,0,0.18), 0 4px 8px rgba(0,0,0,0.25)",
-  });
-
-  const lid = document.createElement("span");
-
-  Object.assign(lid.style, {
-    position: "absolute",
-    display: "block",
-    left: "0",
-    right: "0",
-    bottom: "26px",
-    height: "12px",
-    borderRadius: "3px",
-    background: ribbonBand(palette.ribbon, palette.gift),
-    boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
-    transformOrigin: "0 100%",
-  });
-
-  const bow = document.createElement("span");
-
-  Object.assign(bow.style, {
-    position: "absolute",
-    display: "block",
-    left: "50%",
-    top: "-9px",
-    width: "20px",
-    height: "11px",
-    marginLeft: "-10px",
-    background: `radial-gradient(circle at 25% 65%, ${palette.ribbon} 0 5px, transparent 5.5px), radial-gradient(circle at 75% 65%, ${palette.ribbon} 0 5px, transparent 5.5px)`,
-  });
-
-  lid.appendChild(bow);
-  gift.appendChild(lid);
-  gift.appendChild(box);
-
-  place(gift, x, y, duration + 300);
-
-  gift.animate(
-    [
-      { opacity: 1, transform: "translateY(10px) scale(0)", offset: 0 },
-      { opacity: 1, transform: "translateY(-6px) scale(1.25)", offset: 0.2 },
-      { opacity: 1, transform: "translateY(0) scale(1)", offset: 0.32 },
-      { opacity: 1, transform: "translateY(-4px) scale(1)", offset: 0.75 },
-      { opacity: 0, transform: "translateY(-28px) scale(0.9)", offset: 1 },
-    ],
-    { duration, easing: "ease-out", fill: "forwards" }
-  );
-
-  lid.animate(
-    [
-      { transform: "translate(0px, 0px) rotate(0deg)", offset: 0 },
-      { transform: "translate(0px, 0px) rotate(0deg)", offset: 0.3 },
-      { transform: "translate(-6px, -22px) rotate(-28deg)", offset: 0.48 },
-      { transform: "translate(-12px, -34px) rotate(-42deg)", offset: 1 },
-    ],
-    { duration, easing: "ease-out", fill: "forwards" }
-  );
-
-  for (let i = 0; i < 18; i += 1) {
-    const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.3;
-    const distance = 40 + Math.random() * 80;
+  // Festive confetti & golden sparkles bursting around the gift
+  for (let i = 0; i < 20; i += 1) {
+    const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.4;
+    const distance = 55 + Math.random() * 95;
     const dx = Math.cos(angle) * distance;
     const dy = Math.sin(angle) * distance;
     const spin = (Math.random() - 0.5) * 720;
-
     const color =
       CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)];
 
     const piece = document.createElement("span");
-
     Object.assign(piece.style, {
       position: "fixed",
-      zIndex: "4500",
+      zIndex: "6001",
       display: "block",
-      width: `${4 + Math.random() * 4}px`,
-      height: `${8 + Math.random() * 5}px`,
-      borderRadius: "1px",
+      width: `${5 + Math.random() * 5}px`,
+      height: `${9 + Math.random() * 6}px`,
+      borderRadius: "2px",
       background: color,
+      boxShadow: `0 0 6px ${color}`,
       pointerEvents: "none",
       opacity: "0",
     });
 
-    place(piece, x, y - 12, 2400);
+    place(piece, x, y - 16, 2200);
 
     piece.animate(
       [
@@ -670,13 +714,13 @@ const spawnGift = (x, y) => {
         },
         {
           opacity: 0,
-          transform: `translate(${dx}px, ${dy + 60}px) rotate(${spin}deg)`,
+          transform: `translate(${dx}px, ${dy + 65}px) rotate(${spin}deg)`,
           offset: 1,
         },
       ],
       {
-        duration: 900 + Math.random() * 600,
-        delay: 350,
+        duration: 950 + Math.random() * 550,
+        delay: 180,
         easing: "ease-out",
         fill: "both",
       }
