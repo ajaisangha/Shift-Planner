@@ -137,6 +137,107 @@ const spawnBubbles = (x, y) => {
   }
 };
 
+function spawnVoilaBurst(x, y) {
+  const dir = Math.random() < 0.5 ? 1 : -1; // tilts right or left
+
+  // 1. 3D animated kraft-paper Voilà grocery bag (matching reference photo)
+  const bag = document.createElement('div');
+  bag.style.cssText = `
+    position:fixed; left:${x}px; top:${y}px; z-index:4506; pointer-events:none;
+    width:92px; height:98px;
+    transform-origin:50% 50%;
+    filter:drop-shadow(0 10px 18px rgba(45, 28, 12, 0.38));
+  `;
+
+  bag.innerHTML = `
+    <svg width="92" height="98" viewBox="0 0 92 98">
+      <defs>
+        <linearGradient id="kraftF" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#e3be8a"/>
+          <stop offset="55%" stop-color="#cfa26b"/>
+          <stop offset="100%" stop-color="#b5864f"/>
+        </linearGradient>
+        <linearGradient id="kraftS" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#9e713d"/>
+          <stop offset="100%" stop-color="#7c5529"/>
+        </linearGradient>
+      </defs>
+      <!-- 3D dark inner mouth -->
+      <polygon points="10,12 74,12 84,18 18,18" fill="#6b4720"/>
+      <!-- 3D right gusset side -->
+      <polygon points="74,12 84,18 82,92 72,88" fill="url(#kraftS)"/>
+      <!-- Front kraft paper face -->
+      <polygon points="10,12 74,12 72,88 12,88" fill="url(#kraftF)" stroke="#8c6233" stroke-width="0.9"/>
+      <!-- Horizontal fold crease -->
+      <line x1="11" y1="54" x2="73" y2="54" stroke="#9e713d" stroke-width="0.8" opacity="0.55"/>
+      <!-- Scattered deep-teal oval pattern (just like the real Voilà bag) -->
+      <g fill="#1c6758">
+        <ellipse cx="20" cy="22" rx="4.5" ry="2" transform="rotate(-35 20 22)"/>
+        <ellipse cx="34" cy="20" rx="4.5" ry="2" transform="rotate(28 34 20)"/>
+        <ellipse cx="50" cy="24" rx="4.5" ry="2" transform="rotate(-22 50 24)"/>
+        <ellipse cx="64" cy="21" rx="4.5" ry="2" transform="rotate(40 64 21)"/>
+        <ellipse cx="24" cy="36" rx="4.5" ry="2" transform="rotate(32 24 36)"/>
+        <ellipse cx="62" cy="36" rx="4.5" ry="2" transform="rotate(-38 62 36)"/>
+        <ellipse cx="18" cy="66" rx="4.5" ry="2" transform="rotate(-28 18 66)"/>
+        <ellipse cx="32" cy="76" rx="4.5" ry="2" transform="rotate(24 32 76)"/>
+        <ellipse cx="48" cy="70" rx="4.5" ry="2" transform="rotate(-32 48 70)"/>
+        <ellipse cx="63" cy="78" rx="4.5" ry="2" transform="rotate(36 63 78)"/>
+        <ellipse cx="20" cy="81" rx="4" ry="1.8" transform="rotate(18 20 81)"/>
+        <ellipse cx="56" cy="82" rx="4" ry="1.8" transform="rotate(-15 56 82)"/>
+      </g>
+      <!-- Bold teal "voilà" logo -->
+      <text x="42" y="55" text-anchor="middle" font-family="Arial Black, sans-serif" font-weight="900" font-size="16" fill="#1c6758" letter-spacing="-0.4">voilà</text>
+    </svg>
+  `;
+
+  document.body.appendChild(bag);
+  bag.animate(
+    [
+      { opacity: 0, transform: 'translate(-50%, -50%) perspective(600px) rotateX(24deg) rotateZ(0deg) scale(0.4)' },
+      { opacity: 1, transform: `translate(-50%, -62%) perspective(600px) rotateX(10deg) rotateZ(${dir * 18}deg) scale(1.06)`, offset: 0.2 },
+      { opacity: 1, transform: `translate(-50%, -68%) perspective(600px) rotateX(-16deg) rotateZ(${dir * 148}deg) scale(1.02)`, offset: 0.5 },
+      { opacity: 1, transform: `translate(-50%, -64%) perspective(600px) rotateX(-12deg) rotateZ(${dir * 162}deg) scale(1)`, offset: 0.72 },
+      { opacity: 0, transform: `translate(-50%, -82%) perspective(600px) rotateX(-20deg) rotateZ(${dir * 165}deg) scale(0.85)` }
+    ],
+    { duration: 1450, easing: 'cubic-bezier(0.2, 0.85, 0.3, 1)', fill: 'forwards' }
+  );
+  setTimeout(() => bag.remove(), 1500);
+
+  // 2. Groceries spilling & tumbling downward out of the tilted bag
+  const groceries = ['🍊', '🍎', '🥑', '🥖', '🥬', '🥛', '🧀', '🍓', '🥦', '🍋', '🍇', '🥕'];
+  for (let i = 0; i < 14; i++) {
+    const item = document.createElement('div');
+    const spreadX = dir * (20 + Math.random() * 115) + (Math.random() - 0.5) * 70;
+    const fallY = 110 + Math.random() * 150;
+    const spin = dir * (160 + Math.random() * 320);
+    const delay = 220 + Math.random() * 340; // spills right as bag tips upside-down
+    const dur = 850 + Math.random() * 380;
+
+    item.textContent = groceries[i % groceries.length];
+    item.style.cssText = `
+      position:fixed; left:${x}px; top:${y - 8}px; z-index:4505; pointer-events:none;
+      font-size:${20 + Math.random() * 10}px;
+      filter:drop-shadow(0 4px 6px rgba(30, 20, 10, 0.32));
+    `;
+    document.body.appendChild(item);
+    item.animate(
+      [
+        { opacity: 0, transform: 'translate(-50%, -50%) perspective(500px) rotateX(0deg) rotateZ(0deg) scale(0.3)' },
+        { opacity: 1, transform: `translate(calc(-50% + ${spreadX * 0.38}px), calc(-50% + ${fallY * 0.22}px)) perspective(500px) rotateX(120deg) rotateZ(${spin * 0.35}deg) scale(1.12)`, offset: 0.28 },
+        { opacity: 1, transform: `translate(calc(-50% + ${spreadX * 0.78}px), calc(-50% + ${fallY * 0.72}px)) perspective(500px) rotateX(260deg) rotateZ(${spin * 0.75}deg) scale(1)`, offset: 0.75 },
+        { opacity: 0, transform: `translate(calc(-50% + ${spreadX}px), calc(-50% + ${fallY}px)) perspective(500px) rotateX(360deg) rotateZ(${spin}deg) scale(0.75)` }
+      ],
+      {
+        duration: dur,
+        delay,
+        easing: 'cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+        fill: 'forwards'
+      }
+    );
+    setTimeout(() => item.remove(), delay + dur + 80);
+  }
+}
+
 //snow storm gust
 function spawnSnowballs(x, y) {
   const dir = Math.random() < 0.5 ? -1 : 1; // gust slams left or right across the screen
@@ -907,6 +1008,8 @@ export function initFx3d() {
       spawnSnowballs(x, y);
     } else if (isOn("data-water")) {
       spawnBubbles(x, y);
+    } else if (isOn("data-voila")){
+      spawnVoilaBurst(x,y);
     }
 
     // Button ripple and shockwave.

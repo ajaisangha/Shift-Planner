@@ -2697,6 +2697,149 @@
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18), 0 0 14px rgba(255, 255, 255, 0.85);
 }
 
+/* ============================================================================
+   18D. VOILÀ — ELECTRIC CYAN/TEAL/ORANGE ATMOSPHERE, DELIVERY VAN & PRODUCE
+   (theme: blue, data-appearance="3d" data-voila="on")
+   Brand palette: #02D6FF (cyan), #FE6941 (tote orange), #004740 (deep teal)
+   ============================================================================ */
+
+:root[data-voila="on"] .fx-shockwave {
+  border-color: #02d6ff;
+}
+
+/* Fresh electric-cyan, deep-teal & juicy-orange brand glow */
+:root[data-appearance="3d"][data-voila="on"] .app-container::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 898;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 75% 45% at 15% 12%, rgba(2, 214, 255, 0.32), transparent 60%),
+    radial-gradient(ellipse 65% 42% at 88% 18%, rgba(254, 105, 65, 0.24), transparent 58%),
+    radial-gradient(ellipse 80% 40% at 50% 98%, rgba(0, 71, 64, 0.3), transparent 68%),
+    linear-gradient(180deg, rgba(2, 214, 255, 0.14) 0%, rgba(240, 253, 255, 0.1) 50%, rgba(0, 71, 64, 0.18) 100%);
+}
+
+/* Clean neighborhood skyline & road along the bottom */
+:root[data-appearance="3d"][data-voila="on"]::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(140px, 24vh, 220px);
+  z-index: 900;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: 100% 100%;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 220' preserveAspectRatio='none'><path fill='%23004740' opacity='0.22' d='M0,220 L0,145 Q220,105 460,140 T960,132 T1600,142 L1600,220 Z'/><g fill='%23004740' opacity='0.3'><rect x='110' y='118' width='68' height='62'/><polygon points='102,118 144,82 186,118'/><rect x='220' y='128' width='58' height='52'/><polygon points='214,128 249,96 284,128'/><rect x='1280' y='114' width='74' height='66'/><polygon points='1272,114 1317,76 1362,114'/><rect x='1390' y='126' width='62' height='54'/><polygon points='1384,126 1421,94 1458,126'/></g><rect x='0' y='176' width='1600' height='44' fill='%23004740' opacity='0.52'/><g fill='%23ffffff' opacity='0.45'><rect x='60' y='196' width='70' height='4' rx='2'/><rect x='240' y='196' width='70' height='4' rx='2'/><rect x='420' y='196' width='70' height='4' rx='2'/><rect x='600' y='196' width='70' height='4' rx='2'/><rect x='780' y='196' width='70' height='4' rx='2'/><rect x='960' y='196' width='70' height='4' rx='2'/><rect x='1140' y='196' width='70' height='4' rx='2'/><rect x='1320' y='196' width='70' height='4' rx='2'/><rect x='1500' y='196' width='70' height='4' rx='2'/></g></svg>");
+}
+
+/* Shared 3D Voilà by Sobeys box truck styling for both vans */
+:root[data-appearance="3d"][data-voila="on"]::after,
+:root[data-appearance="3d"][data-voila="on"] .app-container::after {
+  content: "";
+  position: fixed;
+  left: 0;
+  bottom: 14px;
+  width: 265px;
+  height: 130px;
+  z-index: 902;
+  pointer-events: none;
+  background-repeat: no-repeat;
+  background-position: center bottom;
+  background-size: contain;
+  filter: drop-shadow(0 8px 14px rgba(0, 35, 28, 0.45));
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 138'><defs><linearGradient id='boxG' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%2316614d'/><stop offset='18%' stop-color='%230d4a3a'/><stop offset='88%' stop-color='%23073327'/><stop offset='100%' stop-color='%2304221a'/></linearGradient><linearGradient id='cabG' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%23ffffff'/><stop offset='70%' stop-color='%23f1f5f9'/><stop offset='100%' stop-color='%23cbd5e1'/></linearGradient><radialGradient id='peachG' cx='38%' cy='35%' r='62%'><stop offset='0%' stop-color='%23fde047'/><stop offset='38%' stop-color='%23fb923c'/><stop offset='78%' stop-color='%23ea580c'/><stop offset='100%' stop-color='%23b91c1c'/></radialGradient><linearGradient id='glassG' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23334155'/><stop offset='50%' stop-color='%230f172a'/><stop offset='100%' stop-color='%23475569'/></linearGradient></defs><ellipse cx='142' cy='128' rx='124' ry='6' fill='%23000000' opacity='0.28'/><rect x='14' y='14' width='168' height='92' rx='6' fill='url(%23boxG)'/><rect x='16' y='15' width='164' height='4' rx='2' fill='%2334d399' opacity='0.28'/><line x1='74' y1='16' x2='74' y2='104' stroke='%2304221a' stroke-width='1.2' opacity='0.5'/><text x='24' y='52' font-family='Arial Black, sans-serif' font-weight='900' font-size='34' fill='%2322e5ff' letter-spacing='-1'>voilà</text><ellipse cx='92' cy='86' rx='30' ry='11' fill='%23ffffff'/><circle cx='92' cy='74' r='19' fill='url(%23peachG)'/><path d='M92 56 Q102 48 112 52 Q105 60 92 59 Z' fill='%2316a34a'/><text x='128' y='83' font-family='Arial, sans-serif' font-size='6.5' fill='%23e2e8f0' opacity='0.82'>Just like that.</text><path d='M182 26 C202 26 218 32 228 46 L182 46 Z' fill='url(%23cabG)'/><path d='M182 44 H228 C236 44 244 52 252 68 L266 76 C272 79 274 86 274 96 V106 H182 Z' fill='url(%23cabG)'/><path d='M196 50 H226 C233 50 239 56 244 68 H196 Z' fill='url(%23glassG)'/><path d='M254 78 L268 80 L270 86 L252 84 Z' fill='%23fef08a' stroke='%2394a3b8' stroke-width='0.8'/><rect x='266' y='86' width='8' height='14' rx='2' fill='%231e293b'/><text x='194' y='92' font-family='Arial Black, sans-serif' font-weight='900' font-size='10' fill='%230d4a3a'>voilà</text><rect x='14' y='99' width='260' height='9' rx='3' fill='%231e293b'/><circle cx='66' cy='108' r='17' fill='%230f172a'/><circle cx='66' cy='108' r='9.5' fill='%23cbd5e1'/><circle cx='66' cy='108' r='4.5' fill='%23475569'/><circle cx='226' cy='108' r='17' fill='%230f172a'/><circle cx='226' cy='108' r='9.5' fill='%23cbd5e1'/><circle cx='226' cy='108' r='4.5' fill='%23475569'/></svg>");
+}
+
+/* VAN 1: Drives in, gets stuck rocking in the middle, gets pushed free, drives off */
+:root[data-appearance="3d"][data-voila="on"]::after {
+  animation: fxVoilaVan1 26s linear infinite;
+}
+
+/* VAN 2 (Helper): Arrives behind Van 1, pushes it unstuck, then follows it off */
+:root[data-appearance="3d"][data-voila="on"] .app-container::after {
+  animation: fxVoilaVan2 26s linear infinite;
+}
+
+@keyframes fxVoilaVan1 {
+  0%   { left: -290px; opacity: 0; transform: translateY(0) rotate(0deg); }
+  4%   { opacity: 1; }
+  /* Reaches middle and gets stuck */
+  22%  { left: 46vw; transform: translateY(0) rotate(0deg); }
+  26%  { left: calc(46vw + 6px); transform: translateY(-2px) rotate(-1.8deg); }
+  30%  { left: calc(46vw - 4px); transform: translateY(2px) rotate(1.6deg); }
+  34%  { left: calc(46vw + 7px); transform: translateY(-2px) rotate(-2deg); }
+  38%  { left: calc(46vw - 3px); transform: translateY(2px) rotate(1.4deg); }
+  43%  { left: calc(46vw + 5px); transform: translateY(-1.5px) rotate(-1.5deg); }
+  48%  { left: 46vw; transform: translateY(1px) rotate(0.8deg); }
+  /* Helper Van 2 nudges & pushes Van 1 free */
+  56%  { left: 46vw; transform: translateY(0) rotate(0deg); }
+  61%  { left: 50vw; transform: translateY(-3px) rotate(-1.2deg); }
+  66%  { left: 56vw; transform: translateY(0) rotate(0deg); }
+  /* Unstuck! Drives smoothly off-screen */
+  92%  { left: calc(100vw + 290px); opacity: 1; transform: translateY(-1px) rotate(0deg); }
+  100% { left: calc(100vw + 290px); opacity: 0; transform: translateY(0) rotate(0deg); }
+}
+
+@keyframes fxVoilaVan2 {
+  0%, 36% { left: -300px; opacity: 0; transform: translateY(0) rotate(0deg); }
+  39%     { opacity: 1; }
+  /* Pulls up right behind stuck Van 1 */
+  55%     { left: calc(46vw - 252px); transform: translateY(0) rotate(0deg); }
+  /* Pushes Van 1 forward */
+  61%     { left: calc(50vw - 250px); transform: translateY(-2px) rotate(1deg); }
+  66%     { left: calc(56vw - 262px); transform: translateY(0) rotate(0deg); }
+  /* Both vans cruise away together */
+  96%     { left: calc(100vw + 290px); opacity: 1; transform: translateY(-1px) rotate(0deg); }
+  100%    { left: calc(100vw + 290px); opacity: 0; transform: translateY(0) rotate(0deg); }
+}
+
+/* Floating fresh produce & juicy orange delivery totes */
+:root[data-appearance="3d"][data-voila="on"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 901;
+  pointer-events: none;
+  opacity: 0.78;
+  background-repeat: repeat;
+  background-size: 460px 460px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='460' height='460' viewBox='0 0 460 460'><g transform='translate(55 45) rotate(-10)'><rect x='0' y='8' width='34' height='22' rx='4' fill='%23fe6941'/><rect x='-2' y='4' width='38' height='6' rx='2' fill='%23ea580c'/><rect x='11' y='15' width='12' height='4' rx='2' fill='%23ffffff' opacity='0.85'/></g><g transform='translate(285 95) rotate(14)'><circle cx='14' cy='16' r='12' fill='%23fe6941'/><path d='M14 4 Q20 -2 25 2 Q21 8 14 6 Z' fill='%23004740'/></g><g transform='translate(145 255) rotate(-14)'><circle cx='14' cy='16' r='11' fill='%2322c55e'/><path d='M14 5 L14 1' stroke='%23004740' stroke-width='2.4' stroke-linecap='round'/></g><g transform='translate(355 315) rotate(12)'><rect x='0' y='8' width='34' height='22' rx='4' fill='%2302d6ff'/><rect x='-2' y='4' width='38' height='6' rx='2' fill='%230099cc'/><rect x='11' y='15' width='12' height='4' rx='2' fill='%23ffffff' opacity='0.9'/></g></svg>");
+  animation: fxVoilaFloat 24s linear infinite;
+}
+
+@keyframes fxVoilaFloat {
+  from { background-position: 0 0; }
+  to   { background-position: 120px -460px; }
+}
+
+/* Electric-cyan & juicy-orange header ribbon */
+:root[data-appearance="3d"][data-voila="on"] .header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 4px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #02d6ff, #fe6941, #02d6ff, transparent);
+  background-size: 280% 100%;
+  animation: fxVoilaEdge 5s linear infinite;
+}
+
+@keyframes fxVoilaEdge {
+  from { background-position: 0% 0; }
+  to   { background-position: 280% 0; }
+}
+
+:root[data-appearance="3d"][data-voila="on"] .header-title {
+  text-shadow: 0 1px 0 rgba(0, 71, 64, 0.25), 0 0 16px rgba(2, 214, 255, 0.85);
+}
+
 /* ==========================================================
    19. RESPONSIVE
 ========================================================== */
