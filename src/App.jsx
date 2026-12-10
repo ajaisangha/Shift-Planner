@@ -41,6 +41,7 @@ const EFFECT_OPTIONS = [
   { value: "canadaday", label: "Canada" },
   { value: "ice", label: "Ice" },
   { value: 'voila', label: '🚚 Voilà' },
+  { value: "space", label: "Space" },
 ];
 
 // Theme color applied once when an effect is picked.
@@ -54,6 +55,7 @@ const EFFECT_THEMES = {
   canadaday: "red",
   ice: "white",
   voila: 'blue',
+  space: "black",
 };
 
 function readSavedAppearance() {

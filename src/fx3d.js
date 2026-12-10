@@ -238,6 +238,127 @@ function spawnVoilaBurst(x, y) {
   }
 }
 
+/* ---------- Space: 3D-animated tumbling cratered asteroids with glowing trails ---------- */
+
+function spawnAsteroids(x, y) {
+  const count = 9;
+
+  for (let i = 0; i < count; i++) {
+    const size = 30 + Math.random() * 34;
+    const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.5;
+    const dist = 190 + Math.random() * 290;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist;
+    const deg = (angle * 180) / Math.PI;
+    const spin = (Math.random() < 0.5 ? -1 : 1) * (240 + Math.random() * 360);
+    const rx = (Math.random() - 0.5) * 2;
+    const ry = (Math.random() - 0.5) * 2;
+    const dur = 1050 + Math.random() * 650;
+    const gradId = `ast3d-${Date.now()}-${i}`;
+
+    // Outer wrapper moves in 3D space and aligns the fiery trail
+    const wrap = document.createElement("div");
+    wrap.style.cssText = `
+      position:fixed; left:${x}px; top:${y}px; z-index:4502; pointer-events:none;
+      width:${size}px; height:${size}px;
+      transform-style:preserve-3d;
+    `;
+
+    // Glowing fiery re-entry / stardust tail behind the asteroid
+    const tail = document.createElement("div");
+    tail.style.cssText = `
+      position:absolute; top:50%; right:50%;
+      width:${size * 2.4}px; height:${size * 0.42}px;
+      margin-top:${-size * 0.21}px;
+      transform-origin:100% 50%;
+      transform:rotate(${deg}deg);
+      border-radius:999px;
+      background:linear-gradient(90deg, transparent, rgba(56,189,248,0.25) 35%, rgba(251,146,60,0.65) 78%, rgba(254,240,138,0.9));
+      filter:blur(2px);
+    `;
+    wrap.appendChild(tail);
+
+    // 3D-shaded cratered rocky asteroid body
+    const rock = document.createElement("div");
+    rock.style.cssText = `
+      position:relative; width:100%; height:100%;
+      filter:drop-shadow(0 6px 12px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 8px rgba(251, 146, 60, 0.45));
+    `;
+    rock.innerHTML = `
+      <svg width="${size}" height="${size}" viewBox="0 0 56 56">
+        <defs>
+          <radialGradient id="${gradId}" cx="30%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#e5e7eb"/>
+            <stop offset="32%" stop-color="#9ca3af"/>
+            <stop offset="68%" stop-color="#4b5563"/>
+            <stop offset="100%" stop-color="#111827"/>
+          </radialGradient>
+        </defs>
+        <polygon points="16,4 37,2 51,14 54,34 42,50 22,54 7,42 3,21" fill="url(#${gradId})" stroke="#1f2937" stroke-width="1.4"/>
+        <!-- 3D rock facets -->
+        <polygon points="16,4 37,2 30,22 12,18" fill="#ffffff" opacity="0.16"/>
+        <polygon points="51,14 54,34 42,50 32,32" fill="#000000" opacity="0.28"/>
+        <!-- Shadowed craters with sunlit rims -->
+        <circle cx="19" cy="21" r="6" fill="#1f2937" stroke="#d1d5db" stroke-width="0.9" stroke-opacity="0.45"/>
+        <circle cx="36" cy="31" r="7.5" fill="#111827" stroke="#9ca3af" stroke-width="1" stroke-opacity="0.4"/>
+        <circle cx="25" cy="40" r="4" fill="#1f2937" stroke="#d1d5db" stroke-width="0.7" stroke-opacity="0.35"/>
+        <circle cx="33" cy="14" r="3.2" fill="#374151" stroke="#f3f4f6" stroke-width="0.7" stroke-opacity="0.45"/>
+      </svg>
+    `;
+    wrap.appendChild(rock);
+    document.body.appendChild(wrap);
+
+    // 3D fly-out trajectory (small & distant -> rushes toward camera)
+    wrap.animate(
+      [
+        { opacity: 0, transform: "translate(-50%, -50%) perspective(700px) translate3d(0px, 0px, -220px) scale(0.22)" },
+        { opacity: 1, transform: `translate(calc(-50% + ${dx * 0.25}px), calc(-50% + ${dy * 0.25}px)) perspective(700px) translate3d(0px, 0px, 0px) scale(0.95)`, offset: 0.22 },
+        { opacity: 0.95, transform: `translate(calc(-50% + ${dx * 0.72}px), calc(-50% + ${dy * 0.72}px)) perspective(700px) translate3d(0px, 0px, 140px) scale(1.38)`, offset: 0.74 },
+        { opacity: 0, transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) perspective(700px) translate3d(0px, 0px, 240px) scale(1.65)` }
+      ],
+      { duration: dur, delay: i * 28, easing: "cubic-bezier(0.16, 0.76, 0.3, 1)", fill: "forwards" }
+    );
+
+    // Continuous 3D rock tumbling on X, Y, and Z axes
+    rock.animate(
+      [
+        { transform: "perspective(500px) rotate3d(1, 1, 0.5, 0deg)" },
+        { transform: `perspective(500px) rotate3d(${rx.toFixed(2)}, ${ry.toFixed(2)}, 1, ${spin}deg)` }
+      ],
+      { duration: dur, delay: i * 28, easing: "linear", fill: "forwards" }
+    );
+
+    setTimeout(() => wrap.remove(), dur + 320);
+  }
+
+  // Glowing 3D stardust & rocky debris sparks
+  for (let i = 0; i < 18; i++) {
+    const chip = document.createElement("span");
+    const size = 3 + Math.random() * 4.5;
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 80 + Math.random() * 190;
+    const dx = Math.cos(angle) * dist;
+    const dy = Math.sin(angle) * dist;
+    const dur = 700 + Math.random() * 500;
+
+    chip.style.cssText = `
+      position:fixed; left:${x}px; top:${y}px; z-index:4501; pointer-events:none;
+      width:${size}px; height:${size}px; border-radius:50%;
+      background:${i % 3 === 0 ? "#fde047" : i % 3 === 1 ? "#38bdf8" : "#cbd5e1"};
+      box-shadow:0 0 8px ${i % 3 === 0 ? "rgba(251,146,60,0.85)" : "rgba(56,189,248,0.8)"};
+    `;
+    document.body.appendChild(chip);
+    chip.animate(
+      [
+        { opacity: 1, transform: "translate(-50%, -50%) scale(0.6)" },
+        { opacity: 0, transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.4)` }
+      ],
+      { duration: dur, easing: "ease-out", fill: "forwards" }
+    );
+    setTimeout(() => chip.remove(), dur + 80);
+  }
+}
+
 // Pure wind gust of snow (no flash, no streaks, no shockwave)
 function spawnSnowballs(x, y) {
   const dir = Math.random() < 0.5 ? -1 : 1;
@@ -960,6 +1081,8 @@ export function initFx3d() {
       spawnBubbles(x, y);
     } else if (isOn("data-voila")) {
       spawnVoilaBurst(x, y);
+    } else if (isOn("data-space")) {
+      spawnAsteroids(x, y);
     }
 
     // Button ripple and shockwave.
