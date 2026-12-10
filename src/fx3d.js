@@ -1,4 +1,3 @@
-
 const SVG_NS = "http://www.w3.org/2000/svg";
 
 const FIRE_COLORS = ["#fff3c4", "#ffd24a", "#ff9a1f", "#ff5a1f", "#ff2d2d"];
@@ -24,47 +23,59 @@ const spawnFlash = (x, y, modifier = "") => {
 const NO_EFFECT_TARGETS =
   "input, textarea, select, option, [contenteditable='true'], [contenteditable='']";
 
-/* ---------- Underwater: Squirtle Bubble Beam ---------- */
+/* ---------- Underwater: realistic breath bubble stream ---------- */
 
 const spawnBubbles = (x, y) => {
-  // Shoot horizontally across the screen (away from the nearer edge) with a slight upward tilt
-    const baseAngle = Math.random() * Math.PI * 2;
-  const count = 28;
+  const count = 34;
 
-  // Quick aqua launch flash at the click point
-  const flash = document.createElement("span");
-  Object.assign(flash.style, {
+  // Soft underwater pressure ripple at the exhale point
+  const ripple = document.createElement("span");
+  Object.assign(ripple.style, {
     position: "fixed",
     zIndex: "4500",
-    width: "26px",
-    height: "26px",
-    marginLeft: "-13px",
-    marginTop: "-13px",
+    width: "20px",
+    height: "20px",
+    marginLeft: "-10px",
+    marginTop: "-10px",
     borderRadius: "50%",
-    background: "radial-gradient(circle, #ffffff 0%, #38bdf8 55%, transparent 100%)",
+    border: "1.5px solid rgba(224, 242, 254, 0.75)",
+    boxShadow: "0 0 10px rgba(125, 211, 252, 0.45)",
     pointerEvents: "none",
   });
-  place(flash, x, y, 260);
-  flash.animate(
+  place(ripple, x, y, 420);
+  ripple.animate(
     [
-      { opacity: 0.95, transform: "scale(0.3)" },
-      { opacity: 0, transform: "scale(1.8)" },
+      { opacity: 0.75, transform: "scale(0.4)" },
+      { opacity: 0, transform: "scale(2.4)" },
     ],
-    { duration: 240, easing: "ease-out", fill: "forwards" }
+    { duration: 380, easing: "ease-out", fill: "forwards" }
   );
 
+  // Release a continuous breath stream over ~460ms
   for (let i = 0; i < count; i += 1) {
-    const delay = i * 18; // rapid-fire beam
+    const progress = i / count;
+    // Slight initial puff, then steady stream, then trailing micro-bubbles
+    const delay = i * 13 + Math.random() * 24;
 
     window.setTimeout(() => {
-      const size = 12 + Math.random() * 16;
-      const spread = (Math.random() - 0.5) * 0.22; // tight beam cone
-      const angle = baseAngle + spread;
-      const distance = 260 + Math.random() * 240;
-      const dx = Math.cos(angle) * distance;
-      const dy = Math.sin(angle) * distance;
-      const wobble = (Math.random() - 0.5) * 28;
-      const duration = 620 + Math.random() * 280;
+      const isMicro = i > count * 0.65 || Math.random() < 0.42;
+      const size = isMicro
+        ? 4 + Math.random() * 5.5
+        : 10 + Math.random() * 13;
+
+      // Slight horizontal spread at the mouth/release point
+      const startX = x + (Math.random() - 0.5) * (isMicro ? 16 : 22);
+      const startY = y + (Math.random() - 0.5) * 10;
+
+      // Larger bubbles rise faster; all sway side-to-side as they ascend
+      const rise = isMicro
+        ? 180 + Math.random() * 190
+        : 280 + Math.random() * 240;
+      const drift = (Math.random() - 0.5) * 24;
+      const sway = (Math.random() < 0.5 ? -1 : 1) * (6 + Math.random() * 10);
+      const duration = isMicro
+        ? 1100 + Math.random() * 700
+        : 950 + Math.random() * 550;
 
       const bubble = document.createElement("span");
       Object.assign(bubble.style, {
@@ -76,23 +87,51 @@ const spawnBubbles = (x, y) => {
         marginTop: `${-size / 2}px`,
         borderRadius: "50%",
         background:
-          "radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.96) 0%, rgba(186, 238, 255, 0.72) 28%, rgba(14, 165, 233, 0.42) 68%, rgba(2, 132, 199, 0.75) 100%)",
-        border: "1.5px solid rgba(2, 132, 199, 0.85)",
+          "radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.96) 0%, rgba(224, 242, 254, 0.55) 22%, rgba(125, 211, 252, 0.16) 58%, rgba(224, 242, 254, 0.52) 92%, rgba(255, 255, 255, 0.85) 100%)",
+        border: isMicro
+          ? "1px solid rgba(255, 255, 255, 0.72)"
+          : "1.2px solid rgba(255, 255, 255, 0.85)",
         boxShadow:
-          "inset -2px -3px 5px rgba(2, 132, 199, 0.45), 0 0 8px rgba(56, 189, 248, 0.65)",
+          "inset -2px -2px 4px rgba(14, 116, 144, 0.28), 0 0 6px rgba(186, 230, 253, 0.45)",
         pointerEvents: "none",
       });
 
-      place(bubble, x, y, duration + 100);
+      place(bubble, startX, startY, duration + 120);
 
+      // Realistic underwater wobble: slight horizontal squash + S-curve ascent + expansion
       bubble.animate(
         [
-          { opacity: 1, transform: "translate(0px, 0px) scale(0.35)", offset: 0 },
-          { opacity: 1, transform: `translate(${dx * 0.45}px, ${dy * 0.45 + wobble * 0.4}px) scale(1)`, offset: 0.35 },
-          { opacity: 0.95, transform: `translate(${dx * 0.88}px, ${dy * 0.88 + wobble}px) scale(1.08)`, offset: 0.84 },
-          { opacity: 0, transform: `translate(${dx}px, ${dy + wobble}px) scale(1.45)`, offset: 1 },
+          {
+            opacity: 0,
+            transform: "translate(0px, 0px) scale(0.35, 0.35)",
+            offset: 0,
+          },
+          {
+            opacity: 0.92,
+            transform: `translate(${drift * 0.22 + sway}px, ${-rise * 0.22}px) scale(1.06, 0.92)`,
+            offset: 0.2,
+          },
+          {
+            opacity: 0.95,
+            transform: `translate(${drift * 0.55 - sway * 0.8}px, ${-rise * 0.52}px) scale(0.96, 1.06)`,
+            offset: 0.52,
+          },
+          {
+            opacity: 0.82,
+            transform: `translate(${drift * 0.84 + sway * 0.6}px, ${-rise * 0.82}px) scale(1.12, 0.96)`,
+            offset: 0.82,
+          },
+          {
+            opacity: 0,
+            transform: `translate(${drift}px, ${-rise}px) scale(1.22, 1.12)`,
+            offset: 1,
+          },
         ],
-        { duration, easing: "cubic-bezier(0.12, 0.8, 0.25, 1)", fill: "forwards" }
+        {
+          duration,
+          easing: "cubic-bezier(0.22, 0.55, 0.32, 1)",
+          fill: "forwards",
+        }
       );
     }, delay);
   }
@@ -120,7 +159,8 @@ const spawnSnowballs = (x, y) => {
     height: "100vh",
     zIndex: "4500",
     pointerEvents: "none",
-    filter: "drop-shadow(0 0 10px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 3px rgba(100, 116, 139, 0.35))",
+    filter:
+      "drop-shadow(0 0 10px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 3px rgba(100, 116, 139, 0.35))",
   });
 
   // Main jagged Ice Beam ray + 2 frost branches
@@ -150,20 +190,18 @@ const spawnSnowballs = (x, y) => {
     const outerGlow = document.createElementNS(SVG_NS, "path");
     outerGlow.setAttribute("d", d);
     outerGlow.setAttribute("fill", "none");
-    outerGlow.setAttribute("stroke", "rgba(56, 189, 248, 0.7)");
+    outerGlow.setAttribute("stroke", "rgba(255, 255, 255, 0.6)");
     outerGlow.setAttribute("stroke-width", isMain ? "12" : "6");
     outerGlow.setAttribute("stroke-linejoin", "round");
     outerGlow.setAttribute("stroke-linecap", "round");
-    outerGlow.setAttribute("stroke", "rgba(255, 255, 255, 0.6)");
 
     const midIce = document.createElementNS(SVG_NS, "path");
     midIce.setAttribute("d", d);
     midIce.setAttribute("fill", "none");
-    midIce.setAttribute("stroke", "#bae6fd");
+    midIce.setAttribute("stroke", "#f8fafc");
     midIce.setAttribute("stroke-width", isMain ? "5.5" : "3");
     midIce.setAttribute("stroke-linejoin", "round");
     midIce.setAttribute("stroke-linecap", "round");
-    midIce.setAttribute("stroke", "#f8fafc");
 
     const core = document.createElementNS(SVG_NS, "path");
     core.setAttribute("d", d);
@@ -195,7 +233,8 @@ const spawnSnowballs = (x, y) => {
   for (let i = 0; i < 16; i += 1) {
     const pt = main[Math.floor(Math.random() * main.length)];
     const size = 6 + Math.random() * 8;
-    const color = ICE_SHARD_COLORS[Math.floor(Math.random() * ICE_SHARD_COLORS.length)];
+    const color =
+      ICE_SHARD_COLORS[Math.floor(Math.random() * ICE_SHARD_COLORS.length)];
     const dx = (Math.random() - 0.5) * 70;
     const dy = (Math.random() - 0.5) * 70;
 
@@ -235,7 +274,7 @@ const spawnVolcanoEruption = (x, y) => {
   spawnFlash(x, y);
 
   for (let i = 0; i < count; i += 1) {
-    const delay = i * 16; // roaring flamethrower stream
+    const delay = i * 16;
 
     window.setTimeout(() => {
       const spread = (Math.random() - 0.5) * 0.28;
@@ -273,10 +312,10 @@ const spawnVolcanoEruption = (x, y) => {
         { duration, easing: "cubic-bezier(0.15, 0.75, 0.3, 1)", fill: "forwards" }
       );
 
-      // Trailing hot ember spark
       if (i % 2 === 0) {
         const sparkSize = 4 + Math.random() * 4;
-        const sparkColor = FIRE_COLORS[Math.floor(Math.random() * FIRE_COLORS.length)];
+        const sparkColor =
+          FIRE_COLORS[Math.floor(Math.random() * FIRE_COLORS.length)];
         const spark = document.createElement("span");
         Object.assign(spark.style, {
           position: "fixed",
@@ -296,7 +335,11 @@ const spawnVolcanoEruption = (x, y) => {
         spark.animate(
           [
             { opacity: 1, transform: "translate(0px, 0px) scale(1)", offset: 0 },
-            { opacity: 0, transform: `translate(${dx * 1.15 + (Math.random() - 0.5) * 40}px, ${dy * 1.15 + (Math.random() - 0.5) * 40}px) scale(0.2)`, offset: 1 },
+            {
+              opacity: 0,
+              transform: `translate(${dx * 1.15 + (Math.random() - 0.5) * 40}px, ${dy * 1.15 + (Math.random() - 0.5) * 40}px) scale(0.2)`,
+              offset: 1,
+            },
           ],
           { duration: duration + 180, easing: "ease-out", fill: "forwards" }
         );
@@ -712,7 +755,8 @@ const spawnCanadaPop = (x, y) => {
     const dx = Math.cos(angle) * distance;
     const dy = Math.sin(angle) * distance;
     const spin = (Math.random() - 0.5) * 540;
-    const color = CANADA_CONFETTI[Math.floor(Math.random() * CANADA_CONFETTI.length)];
+    const color =
+      CANADA_CONFETTI[Math.floor(Math.random() * CANADA_CONFETTI.length)];
 
     const piece = document.createElement("span");
     Object.assign(piece.style, {
@@ -741,7 +785,6 @@ const spawnCanadaPop = (x, y) => {
 
 /* ---------- Setup ---------- */
 
-// Cursor spotlight targets.
 const SPOT = "[data-spotlight], .data-card";
 
 export function initFx3d() {
@@ -793,7 +836,7 @@ export function initFx3d() {
     const y = event.clientY;
 
     // Activate the selected visual effect.
-        if (isOn("data-fire")) {
+    if (isOn("data-fire")) {
       spawnVolcanoEruption(x, y);
     } else if (isOn("data-storm")) {
       spawnLightning(x, y);
@@ -838,7 +881,6 @@ export function initFx3d() {
   window.addEventListener("pointermove", onMove, { passive: true });
   window.addEventListener("pointerdown", onDown, { passive: true });
 
-  // Cleanup function.
   return () => {
     window.removeEventListener("pointermove", onMove);
     window.removeEventListener("pointerdown", onDown);
