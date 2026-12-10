@@ -766,74 +766,75 @@ const spawnMapleLeaves = (x, y) => {
 
 const CANADA_CONFETTI = ["#d80621", "#ffffff", "#ff3b4e", "#f8fafc"];
 
-const spawnCanadaPop = (x, y) => {
-  const duration = 1400;
+function spawnCanadaPop(x, y) {
+  // 1. Canadian flag + "ISHANT" pop-up badge
+  const wrap = document.createElement('div');
+  wrap.style.cssText = `
+    position:fixed; left:${x}px; top:${y}px; z-index:4505; pointer-events:none;
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    transform:translate(-50%, -50%);
+    filter:drop-shadow(0 6px 14px rgba(153, 27, 27, 0.45));
+  `;
 
-  const flag = document.createElementNS(SVG_NS, "svg");
-  flag.setAttribute("viewBox", "0 0 60 32");
-  Object.assign(flag.style, {
-    position: "fixed",
-    zIndex: "4500",
-    width: "54px",
-    height: "29px",
-    marginLeft: "-27px",
-    marginTop: "-15px",
-    borderRadius: "4px",
-    boxShadow: "0 4px 12px rgba(180, 0, 20, 0.35)",
-    pointerEvents: "none",
-  });
+  wrap.innerHTML = `
+    <svg width="78" height="42" viewBox="0 0 78 42" style="border-radius:6px; border:1.5px solid rgba(255,255,255,0.9); box-shadow:0 4px 12px rgba(0,0,0,0.22);">
+      <rect width="78" height="42" fill="#ffffff"/>
+      <rect x="0" y="0" width="19.5" height="42" fill="#d80621"/>
+      <rect x="58.5" y="0" width="19.5" height="42" fill="#d80621"/>
+      <path fill="#d80621" transform="translate(27 9) scale(1)" d="M12 1L14 6.2L18 4.8L16.2 9L21 8.5L18.2 12L21 14L15.5 14.5L16.2 17.5L12.8 16.2L12.8 23L11.2 23L11.2 16.2L7.8 17.5L8.5 14.5L3 14L5.8 12L3 8.5L7.8 9L6 4.8L10 6.2Z"/>
+    </svg>
+    <div style="
+      padding:4px 14px; border-radius:999px;
+      background:linear-gradient(135deg, #d80621, #991b1b);
+      color:#ffffff; font-weight:900; font-size:16px; letter-spacing:2.5px;
+      border:1.5px solid rgba(255,255,255,0.92);
+      text-shadow:0 1px 3px rgba(0,0,0,0.35);
+      box-shadow:0 4px 12px rgba(216,6,33,0.45);
+      font-family:inherit;
+    ">ISHANT</div>
+  `;
 
-  flag.innerHTML =
-    '<rect width="60" height="32" fill="#ffffff"/>' +
-    '<rect width="15" height="32" fill="#d80621"/>' +
-    '<rect x="45" width="15" height="32" fill="#d80621"/>' +
-    `<g transform="translate(18 4) scale(1.0)"><path d="${MAPLE_PATH}" fill="#d80621"/></g>`;
-
-  place(flag, x, y, duration + 200);
-
-  flag.animate(
+  document.body.appendChild(wrap);
+  wrap.animate(
     [
-      { opacity: 0, transform: "translateY(12px) scale(0.2) rotate(-10deg)", offset: 0 },
-      { opacity: 1, transform: "translateY(-10px) scale(1.18) rotate(4deg)", offset: 0.25 },
-      { opacity: 1, transform: "translateY(-6px) scale(1) rotate(-2deg)", offset: 0.7 },
-      { opacity: 0, transform: "translateY(-34px) scale(0.85) rotate(6deg)", offset: 1 },
+      { opacity: 0, transform: 'translate(-50%, -40%) scale(0.45)' },
+      { opacity: 1, transform: 'translate(-50%, -62%) scale(1.1)', offset: 0.22 },
+      { opacity: 1, transform: 'translate(-50%, -72%) scale(1)', offset: 0.72 },
+      { opacity: 0, transform: 'translate(-50%, -95%) scale(0.92)' }
     ],
-    { duration, easing: "ease-out", fill: "forwards" }
+    { duration: 1350, easing: 'cubic-bezier(0.18, 0.88, 0.32, 1)', fill: 'forwards' }
   );
+  setTimeout(() => wrap.remove(), 1400);
 
-  for (let i = 0; i < 16; i += 1) {
-    const angle = Math.random() * Math.PI * 2;
-    const distance = 35 + Math.random() * 75;
-    const dx = Math.cos(angle) * distance;
-    const dy = Math.sin(angle) * distance;
-    const spin = (Math.random() - 0.5) * 540;
-    const color =
-      CANADA_CONFETTI[Math.floor(Math.random() * CANADA_CONFETTI.length)];
+  // 2. Burst of crimson & white maple leaves around the pop-up
+  const colors = ['#d80621', '#ef4444', '#ffffff', '#b91c1c'];
+  for (let i = 0; i < 12; i++) {
+    const leaf = document.createElement('div');
+    const ang = (Math.PI * 2 * i) / 12 + (Math.random() - 0.5) * 0.35;
+    const dist = 55 + Math.random() * 85;
+    const dx = Math.cos(ang) * dist;
+    const dy = Math.sin(ang) * dist - 25;
+    const size = 18 + Math.random() * 14;
+    const spin = (Math.random() - 0.5) * 320;
+    const color = colors[i % colors.length];
 
-    const piece = document.createElement("span");
-    Object.assign(piece.style, {
-      position: "fixed",
-      zIndex: "4500",
-      width: `${5 + Math.random() * 4}px`,
-      height: `${8 + Math.random() * 5}px`,
-      borderRadius: "2px",
-      background: color,
-      boxShadow: "0 1px 3px rgba(0, 0, 0, 0.2)",
-      pointerEvents: "none",
-    });
-
-    place(piece, x, y, 1600);
-
-    piece.animate(
+    leaf.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24"><path fill="${color}" d="M12 1L14 6.2L18 4.8L16.2 9L21 8.5L18.2 12L21 14L15.5 14.5L16.2 17.5L12.8 16.2L12.8 23L11.2 23L11.2 16.2L7.8 17.5L8.5 14.5L3 14L5.8 12L3 8.5L7.8 9L6 4.8L10 6.2Z"/></svg>`;
+    leaf.style.cssText = `
+      position:fixed; left:${x}px; top:${y}px; z-index:4504; pointer-events:none;
+      filter:drop-shadow(0 2px 4px rgba(0,0,0,0.28));
+    `;
+    document.body.appendChild(leaf);
+    leaf.animate(
       [
-        { opacity: 1, transform: "translate(0px, 0px) rotate(0deg)", offset: 0 },
-        { opacity: 1, transform: `translate(${dx}px, ${dy}px) rotate(${spin * 0.6}deg)`, offset: 0.6 },
-        { opacity: 0, transform: `translate(${dx}px, ${dy + 45}px) rotate(${spin}deg)`, offset: 1 },
+        { opacity: 1, transform: 'translate(-50%, -50%) rotate(0deg) scale(0.4)' },
+        { opacity: 1, transform: `translate(calc(-50% + ${dx * 0.65}px), calc(-50% + ${dy * 0.65}px)) rotate(${spin * 0.6}deg) scale(1.1)`, offset: 0.45 },
+        { opacity: 0, transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy + 35}px)) rotate(${spin}deg) scale(0.7)` }
       ],
-      { duration: 850 + Math.random() * 450, easing: "ease-out", fill: "forwards" }
+      { duration: 900 + Math.random() * 350, easing: 'cubic-bezier(0.15, 0.82, 0.25, 1)', fill: 'forwards' }
     );
+    setTimeout(() => leaf.remove(), 1300);
   }
-};
+}
 
 /* ---------- Setup ---------- */
 
