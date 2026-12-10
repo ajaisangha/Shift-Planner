@@ -265,86 +265,113 @@ const spawnSnowballs = (x, y) => {
   }
 };
 
-/* ---------- Volcano: Charizard Flamethrower ---------- */
+/* ---------- Volcano: realistic flickering flames & scorching burn ---------- */
+
+const FLAME_PATH =
+  "M16 32 C7 32 3 25 5 17 C6 12 10 9 11 4 C14 7 15 11 15 13 C18 9 19 4 17 0 C23 5 27 12 26 20 C25 27 22 32 16 32 Z";
 
 const spawnVolcanoEruption = (x, y) => {
-  const baseAngle = Math.random() * Math.PI * 2;
-  const count = 30;
+  // Brief intense heat flash across the viewport
+  const heat = document.createElement("div");
+  Object.assign(heat.style, {
+    position: "fixed",
+    inset: "0",
+    zIndex: "4400",
+    pointerEvents: "none",
+    background:
+      "radial-gradient(circle at 50% 60%, rgba(255, 95, 10, 0.16) 0%, rgba(160, 18, 0, 0.12) 65%, transparent 100%)",
+  });
+  document.body.appendChild(heat);
+  heat.animate([{ opacity: 1 }, { opacity: 0 }], {
+    duration: 380,
+    easing: "ease-out",
+    fill: "forwards",
+  });
+  window.setTimeout(() => heat.remove(), 420);
 
-  spawnFlash(x, y);
-
-  for (let i = 0; i < count; i += 1) {
-    const delay = i * 16;
+  // Sharp, flickering SVG flame tongues licking upward
+  for (let i = 0; i < 16; i += 1) {
+    const delay = i * 22 + Math.random() * 20;
 
     window.setTimeout(() => {
-      const spread = (Math.random() - 0.5) * 0.28;
-      const angle = baseAngle + spread;
-      const distance = 220 + Math.random() * 260;
-      const dx = Math.cos(angle) * distance;
-      const dy = Math.sin(angle) * distance;
-      const size = 16 + Math.random() * 22;
-      const duration = 520 + Math.random() * 260;
+      const w = 20 + Math.random() * 26;
+      const h = w * (1.35 + Math.random() * 0.45);
+      const startX = x + (Math.random() - 0.5) * 42;
+      const startY = y + (Math.random() - 0.5) * 14;
+      const rise = 65 + Math.random() * 115;
+      const sway = (Math.random() - 0.5) * 32;
+      const tilt = (Math.random() - 0.5) * 18;
+      const duration = 520 + Math.random() * 320;
+      const gradId = `fg-${Date.now()}-${i}`;
 
-      const flame = document.createElement("span");
-      Object.assign(flame.style, {
+      const svg = document.createElementNS(SVG_NS, "svg");
+      svg.setAttribute("viewBox", "0 0 32 34");
+      Object.assign(svg.style, {
         position: "fixed",
         zIndex: "4500",
-        width: `${size}px`,
-        height: `${size}px`,
-        marginLeft: `${-size / 2}px`,
-        marginTop: `${-size / 2}px`,
-        borderRadius: "50%",
-        background:
-          "radial-gradient(circle at 40% 40%, #ffffff 0%, #fff3a1 22%, #ff9800 54%, #e62e00 82%, transparent 100%)",
-        boxShadow: "0 0 14px rgba(255, 115, 0, 0.85)",
+        width: `${w}px`,
+        height: `${h}px`,
+        marginLeft: `${-w / 2}px`,
+        marginTop: `${-h * 0.75}px`,
         pointerEvents: "none",
+        filter: "drop-shadow(0 0 8px rgba(255, 80, 0, 0.85))",
       });
 
-      place(flame, x, y, duration + 100);
+      svg.innerHTML =
+        `<defs><linearGradient id="${gradId}" x1="0" y1="1" x2="0" y2="0">` +
+        `<stop offset="0%" stop-color="#fff9d6"/>` +
+        `<stop offset="28%" stop-color="#ffbe2e"/>` +
+        `<stop offset="68%" stop-color="#ff5500"/>` +
+        `<stop offset="100%" stop-color="#b91c00" stop-opacity="0.15"/>` +
+        `</linearGradient></defs>` +
+        `<path d="${FLAME_PATH}" fill="url(#${gradId})"/>`;
 
-      flame.animate(
+      place(svg, startX, startY, duration + 100);
+
+      svg.animate(
         [
-          { opacity: 1, transform: "translate(0px, 0px) scale(0.35)", offset: 0 },
-          { opacity: 0.98, transform: `translate(${dx * 0.45}px, ${dy * 0.45}px) scale(1.15)`, offset: 0.35 },
-          { opacity: 0.8, transform: `translate(${dx * 0.85}px, ${dy * 0.85}px) scale(1.55)`, offset: 0.78 },
-          { opacity: 0, transform: `translate(${dx}px, ${dy}px) scale(1.9)`, offset: 1 },
+          { opacity: 0, transform: `translate(0px, 8px) scale(0.35, 0.4) rotate(${tilt}deg)`, offset: 0 },
+          { opacity: 0.96, transform: `translate(${sway * 0.3}px, ${-rise * 0.25}px) scale(1.08, 1.15) rotate(${-tilt * 0.6}deg)`, offset: 0.25 },
+          { opacity: 0.82, transform: `translate(${-sway * 0.25}px, ${-rise * 0.65}px) scale(0.82, 1.32) rotate(${tilt * 0.8}deg)`, offset: 0.65 },
+          { opacity: 0, transform: `translate(${sway * 0.5}px, ${-rise}px) scale(0.3, 1.45) rotate(${-tilt}deg)`, offset: 1 },
         ],
-        { duration, easing: "cubic-bezier(0.15, 0.75, 0.3, 1)", fill: "forwards" }
+        { duration, easing: "cubic-bezier(0.22, 0.61, 0.36, 1)", fill: "forwards" }
       );
-
-      if (i % 2 === 0) {
-        const sparkSize = 4 + Math.random() * 4;
-        const sparkColor =
-          FIRE_COLORS[Math.floor(Math.random() * FIRE_COLORS.length)];
-        const spark = document.createElement("span");
-        Object.assign(spark.style, {
-          position: "fixed",
-          zIndex: "4501",
-          width: `${sparkSize}px`,
-          height: `${sparkSize}px`,
-          marginLeft: `${-sparkSize / 2}px`,
-          marginTop: `${-sparkSize / 2}px`,
-          borderRadius: "50%",
-          background: sparkColor,
-          boxShadow: `0 0 8px ${sparkColor}`,
-          pointerEvents: "none",
-        });
-
-        place(spark, x, y, duration + 250);
-
-        spark.animate(
-          [
-            { opacity: 1, transform: "translate(0px, 0px) scale(1)", offset: 0 },
-            {
-              opacity: 0,
-              transform: `translate(${dx * 1.15 + (Math.random() - 0.5) * 40}px, ${dy * 1.15 + (Math.random() - 0.5) * 40}px) scale(0.2)`,
-              offset: 1,
-            },
-          ],
-          { duration: duration + 180, easing: "ease-out", fill: "forwards" }
-        );
-      }
     }, delay);
+  }
+
+  // Rising hot ash & glowing ember sparks
+  for (let i = 0; i < 20; i += 1) {
+    const size = 2.5 + Math.random() * 4;
+    const color = FIRE_COLORS[Math.floor(Math.random() * FIRE_COLORS.length)];
+    const rise = 120 + Math.random() * 200;
+    const drift = (Math.random() - 0.5) * 110;
+    const duration = 700 + Math.random() * 550;
+
+    const ember = document.createElement("span");
+    Object.assign(ember.style, {
+      position: "fixed",
+      zIndex: "4501",
+      width: `${size}px`,
+      height: `${size}px`,
+      marginLeft: `${-size / 2}px`,
+      marginTop: `${-size / 2}px`,
+      borderRadius: "50%",
+      background: color,
+      boxShadow: `0 0 8px ${color}`,
+      pointerEvents: "none",
+    });
+
+    place(ember, x + (Math.random() - 0.5) * 32, y, duration + 120);
+
+    ember.animate(
+      [
+        { opacity: 1, transform: "translate(0px, 0px) scale(1)", offset: 0 },
+        { opacity: 0.9, transform: `translate(${drift * 0.6}px, ${-rise * 0.55}px) scale(0.8)`, offset: 0.55 },
+        { opacity: 0, transform: `translate(${drift}px, ${-rise}px) scale(0.2)`, offset: 1 },
+      ],
+      { duration, easing: "ease-out", fill: "forwards" }
+    );
   }
 };
 

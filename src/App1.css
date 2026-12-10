@@ -1523,18 +1523,17 @@
   50%      { transform: translateY(-2px); }
 }
 
-/* ==========================================================
-   15. FIRE EFFECT — INSIDE A VOLCANO
-   data-appearance="3d" + data-fire="on"
-
+/* ============================================================================
+   15. FIRE EFFECT — INSIDE A VOLCANO (data-appearance="3d" data-fire="on")
    Layers used:
-   .app-container::before  cavern vignette + heat glow
-   #root::after            rock walls with glowing cracks
-   #root::before           molten lava pool at the bottom
-   .app-container::after   rising embers (fast)
-   body::before            rising embers (slow)
-   .header::before         hot-metal header edge
-========================================================== */
+     .app-container::before  cavern vignette + intense molten floor glow
+     :root::after            basalt rock walls with glowing magma cracks
+     :root::before           churning molten lava pool at the bottom
+     .app-container::after   fast rising glowing embers
+     body::before            slow rising embers & sparks
+     body::after             rising volcanic smoke / heat haze
+     .header::before         molten-metal header edge
+   ============================================================================ */
 
 :root[data-appearance="3d"][data-fire="on"] .app-container::before {
   content: "";
@@ -1544,27 +1543,48 @@
   pointer-events: none;
   background:
     radial-gradient(
-      ellipse at 50% 115%,
-      rgba(255, 110, 20, 0.3) 0%,
-      rgba(255, 70, 0, 0.12) 40%,
-      transparent 70%
+      ellipse 90% 48% at 50% 108%,
+      rgba(255, 195, 55, 0.42) 0%,
+      rgba(255, 95, 15, 0.28) 32%,
+      rgba(185, 28, 0, 0.14) 58%,
+      transparent 82%
     ),
     radial-gradient(
-      ellipse at 50% 45%,
-      transparent 52%,
-      rgba(40, 6, 0, 0.4) 100%
+      ellipse at 50% 42%,
+      transparent 42%,
+      rgba(28, 4, 0, 0.52) 100%
     );
-  animation: fxCavernGlow 4s ease-in-out infinite alternate;
+  animation: fxCavernGlow 3.2s ease-in-out infinite alternate;
 }
 
 @keyframes fxCavernGlow {
-  from { opacity: 0.8; }
+  from { opacity: 0.82; }
   to   { opacity: 1; }
 }
 
-/* Rock walls with glowing cracks, left and right */
+/* Rising volcanic smoke / ash haze */
+:root[data-appearance="3d"][data-fire="on"] body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: calc(100vh + 600px);
+  z-index: 900;
+  pointer-events: none;
+  opacity: 0.22;
+  background-size: 600px 600px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='s' x='0' y='0' width='100%25' height='100%25'><feTurbulence type='fractalNoise' baseFrequency='0.008 0.012' numOctaves='3' seed='9' stitchTiles='stitch'/><feColorMatrix type='matrix' values='0 0 0 0 0.22  0 0 0 0 0.08  0 0 0 0 0.04  0 0 0 1.4 -0.45'/></filter><rect width='600' height='600' filter='url(%23s)'/></svg>");
+  animation: fxVolcanoSmoke 28s linear infinite;
+}
 
-:root[data-appearance="3d"][data-fire="on"] #root::after {
+@keyframes fxVolcanoSmoke {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-600px); }
+}
+
+/* Basalt rock walls with glowing magma cracks, left and right */
+:root[data-appearance="3d"][data-fire="on"]::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -1572,60 +1592,55 @@
   pointer-events: none;
   background-repeat: repeat-y, repeat-y;
   background-position: left top, right top;
-  background-size: 44px 220px, 44px 220px;
+  background-size: 52px 240px, 52px 240px;
   background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='300' viewBox='0 0 60 300'><path d='M0 0 H30 L42 40 L28 90 L46 140 L30 200 L44 250 L30 300 H0 Z' fill='rgba(32,10,4,0.82)'/><path d='M30 0 L42 40 L28 90 L46 140 L30 200 L44 250 L30 300' fill='none' stroke='rgba(255,130,30,0.75)' stroke-width='2'/><path d='M12 20 L20 60 L10 110 L22 170 L12 230' fill='none' stroke='rgba(255,100,20,0.35)' stroke-width='1.5'/></svg>"),
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='300' viewBox='0 0 60 300'><path d='M60 0 H30 L18 40 L32 90 L14 140 L30 200 L16 250 L30 300 H60 Z' fill='rgba(32,10,4,0.82)'/><path d='M30 0 L18 40 L32 90 L14 140 L30 200 L16 250 L30 300' fill='none' stroke='rgba(255,130,30,0.75)' stroke-width='2'/><path d='M48 20 L40 60 L50 110 L38 170 L48 230' fill='none' stroke='rgba(255,100,20,0.35)' stroke-width='1.5'/></svg>");
-  animation: fxRockPulse 3.5s ease-in-out infinite alternate;
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='300' viewBox='0 0 64 300'><path d='M0 0 H34 L46 42 L30 92 L50 144 L32 204 L48 252 L34 300 H0 Z' fill='rgba(24,8,4,0.88)'/><path d='M34 0 L46 42 L30 92 L50 144 L32 204 L48 252 L34 300' fill='none' stroke='rgba(255,145,25,0.85)' stroke-width='2.4'/><path d='M12 20 L22 64 L10 116 L24 176 L12 236' fill='none' stroke='rgba(255,90,10,0.55)' stroke-width='1.8'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='300' viewBox='0 0 64 300'><path d='M64 0 H30 L18 42 L34 92 L14 144 L32 204 L16 252 L30 300 H64 Z' fill='rgba(24,8,4,0.88)'/><path d='M30 0 L18 42 L34 92 L14 144 L32 204 L16 252 L30 300' fill='none' stroke='rgba(255,145,25,0.85)' stroke-width='2.4'/><path d='M52 20 L42 64 L54 116 L40 176 L52 236' fill='none' stroke='rgba(255,90,10,0.55)' stroke-width='1.8'/></svg>");
+  animation: fxRockPulse 3s ease-in-out infinite alternate;
 }
 
 @keyframes fxRockPulse {
-  from { filter: brightness(0.9); }
-  to   { filter: brightness(1.3); }
+  from { filter: brightness(0.92); }
+  to   { filter: brightness(1.38); }
 }
 
-/* Lava pool along the bottom */
-
-:root[data-appearance="3d"][data-fire="on"] #root::before {
+/* Dark volcanic floor crust with glowing molten magma fissures */
+:root[data-appearance="3d"][data-fire="on"]::before {
   content: "";
   position: fixed;
   left: 0;
   right: 0;
   bottom: 0;
-  height: 64px;
+  height: 90px;
   z-index: 902;
   pointer-events: none;
   background-repeat: repeat-x, no-repeat;
-  background-position: 0 0, 0 0;
-  background-size: 400px 30px, 100% 100%;
+  background-position: 0 100%, 0 100%;
+  background-size: 600px 90px, 100% 100%;
   background-image:
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='30' viewBox='0 0 400 30'><path d='M0 18 Q 50 4 100 18 T 200 18 T 300 18 T 400 18 V30 H0 Z' fill='rgba(255,130,20,0.8)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='90' viewBox='0 0 600 90'><defs><filter id='g'><feGaussianBlur stdDeviation='2.5'/></filter></defs><path d='M0 90 L0 58 L48 44 L95 62 L156 38 L218 56 L284 42 L346 60 L412 36 L478 54 L540 44 L600 58 L600 90 Z' fill='rgba(20,6,3,0.92)'/><g fill='none' stroke-linecap='round' stroke-linejoin='round'><path d='M18 88 L46 58 L78 72 L112 52 M162 88 L188 54 L224 70 L256 48 M310 88 L342 62 L386 74 L418 46 M468 88 L496 58 L534 72 L572 52' stroke='rgba(255,95,0,0.9)' stroke-width='5' filter='url(%23g)'/><path d='M18 88 L46 58 L78 72 L112 52 M162 88 L188 54 L224 70 L256 48 M310 88 L342 62 L386 74 L418 46 M468 88 L496 58 L534 72 L572 52' stroke='rgba(255,215,90,0.95)' stroke-width='1.8'/></g></svg>"),
     linear-gradient(
       180deg,
-      transparent 0,
-      transparent 24px,
-      rgba(255, 120, 15, 0.8) 30px,
-      rgba(200, 40, 0, 0.88) 60%,
-      rgba(110, 12, 0, 0.95) 100%
+      transparent 0%,
+      rgba(255, 70, 0, 0.24) 45%,
+      rgba(160, 22, 0, 0.55) 80%,
+      rgba(24, 5, 2, 0.92) 100%
     );
-  box-shadow: 0 -18px 50px rgba(255, 90, 0, 0.4);
-  animation:
-    fxLavaDrift 12s linear infinite,
-    fxLavaGlow 3s ease-in-out infinite alternate;
-}
-
-@keyframes fxLavaDrift {
-  from { background-position: 0 0, 0 0; }
-  to   { background-position: 400px 0, 0 0; }
+  box-shadow: 0 -24px 65px rgba(255, 65, 0, 0.42);
+  animation: fxLavaGlow 2.8s ease-in-out infinite alternate;
 }
 
 @keyframes fxLavaGlow {
-  from { filter: brightness(0.9); }
-  to   { filter: brightness(1.25); }
+  from { filter: brightness(0.88); }
+  to   { filter: brightness(1.32); }
 }
 
-/* Rising embers (two speeds) */
+@keyframes fxLavaDrift {
+  from { background-position: 0 0, 0 12px, 0 0; }
+  to   { background-position: 420px 0, -320px 12px, 0 0; }
+}
 
+/* Rising glowing embers — two speeds */
 :root[data-appearance="3d"][data-fire="on"] .app-container::after {
   content: "";
   position: fixed;
@@ -1637,12 +1652,12 @@
   pointer-events: none;
   background-size: 700px 700px;
   background-image:
-    radial-gradient(circle 18px at 120px 620px, rgba(255, 230, 130, 0.92), rgba(255, 115, 0, 0.55) 52%, transparent 100%),
-    radial-gradient(circle 13px at 330px 420px, rgba(255, 200, 85, 0.88), rgba(255, 95, 0, 0.5) 52%, transparent 100%),
-    radial-gradient(circle 22px at 540px 660px, rgba(255, 215, 100, 0.9), rgba(255, 90, 0, 0.5) 52%, transparent 100%),
-    radial-gradient(circle 14px at 620px 230px, rgba(255, 235, 140, 0.92), rgba(255, 110, 0, 0.5) 52%, transparent 100%),
-    radial-gradient(circle 16px at 220px 140px, rgba(255, 205, 90, 0.85), rgba(255, 85, 0, 0.48) 52%, transparent 100%);
-  animation: fxEmbersUp 22s linear infinite;
+    radial-gradient(circle 14px at 120px 620px, rgba(255, 245, 170, 0.95), rgba(255, 115, 0, 0.6) 50%, transparent 100%),
+    radial-gradient(circle 10px at 330px 420px, rgba(255, 220, 100, 0.92), rgba(255, 95, 0, 0.55) 50%, transparent 100%),
+    radial-gradient(circle 18px at 540px 660px, rgba(255, 235, 130, 0.94), rgba(255, 90, 0, 0.55) 50%, transparent 100%),
+    radial-gradient(circle 11px at 620px 230px, rgba(255, 245, 160, 0.95), rgba(255, 110, 0, 0.55) 50%, transparent 100%),
+    radial-gradient(circle 13px at 220px 140px, rgba(255, 215, 95, 0.9), rgba(255, 85, 0, 0.52) 50%, transparent 100%);
+  animation: fxEmbersUp 18s linear infinite;
 }
 
 :root[data-appearance="3d"][data-fire="on"] body::before {
@@ -1656,10 +1671,10 @@
   pointer-events: none;
   background-size: 520px 520px;
   background-image:
-    radial-gradient(circle 12px at 70px 470px,  rgba(255, 215, 110, 0.88), rgba(255, 105, 0, 0.48) 52%, transparent 100%),
-    radial-gradient(circle 10px at 280px 180px, rgba(255, 230, 135, 0.88), rgba(255, 115, 0, 0.44) 52%, transparent 100%),
-    radial-gradient(circle 15px at 430px 360px, rgba(255, 200, 90, 0.85), rgba(255, 95, 0, 0.48) 52%, transparent 100%);
-  animation: fxEmbersUpSlow 32s linear infinite;
+    radial-gradient(circle 9px at 70px 470px, rgba(255, 230, 130, 0.92), rgba(255, 105, 0, 0.52) 50%, transparent 100%),
+    radial-gradient(circle 8px at 280px 180px, rgba(255, 245, 160, 0.92), rgba(255, 115, 0, 0.48) 50%, transparent 100%),
+    radial-gradient(circle 12px at 430px 360px, rgba(255, 210, 95, 0.88), rgba(255, 95, 0, 0.5) 50%, transparent 100%);
+  animation: fxEmbersUpSlow 28s linear infinite;
 }
 
 @keyframes fxEmbersUp {
@@ -1672,8 +1687,7 @@
   to   { transform: translateY(-520px); }
 }
 
-/* Hot-metal header edge + flickering title */
-
+/* Molten-metal header edge + flickering firelight title */
 :root[data-appearance="3d"][data-fire="on"] .header::before {
   content: "";
   position: absolute;
@@ -1685,13 +1699,13 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(255, 190, 70, 0.85),
-    rgba(255, 90, 0, 0.9),
-    rgba(255, 190, 70, 0.85),
+    rgba(255, 210, 80, 0.9),
+    rgba(255, 90, 0, 0.95),
+    rgba(255, 210, 80, 0.9),
     transparent
   );
   background-size: 300% 100%;
-  animation: fxHeatEdge 5s linear infinite;
+  animation: fxHeatEdge 4.5s linear infinite;
 }
 
 @keyframes fxHeatEdge {
@@ -1700,19 +1714,13 @@
 }
 
 :root[data-appearance="3d"][data-fire="on"] .header-title {
-  animation: fxTitleFlicker 3s ease-in-out infinite;
+  animation: fxTitleFlicker 2.6s ease-in-out infinite;
 }
 
 @keyframes fxTitleFlicker {
-  0%, 100% {
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 8px rgba(255, 170, 60, 0.35);
-  }
-  35% {
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 16px rgba(255, 120, 20, 0.65);
-  }
-  60% {
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 10px rgba(255, 190, 80, 0.45);
-  }
+  0%, 100% { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 10px rgba(255, 175, 60, 0.45); }
+  35%      { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 20px rgba(255, 110, 15, 0.8); }
+  65%      { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 12px rgba(255, 200, 80, 0.55); }
 }
 
 /* ==========================================================
