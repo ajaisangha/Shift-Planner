@@ -1729,7 +1729,7 @@
    ============================================================================ */
 
 :root[data-ice="on"] .fx-shockwave {
-  border-color: #38bdf8;
+  display: none !important;
 }
 
 /* Stormy glacial winter sky + frosted screen-edge vignette (high contrast for snow) */

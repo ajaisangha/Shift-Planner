@@ -238,77 +238,24 @@ function spawnVoilaBurst(x, y) {
   }
 }
 
-//snow storm gust
+// Pure wind gust of snow (no flash, no streaks, no shockwave)
 function spawnSnowballs(x, y) {
-  const dir = Math.random() < 0.5 ? -1 : 1; // gust slams left or right across the screen
+  const dir = Math.random() < 0.5 ? -1 : 1;
 
-  // 1. Freezing blizzard frost-wave sweeping across the viewport (slower & more visible)
-  const veil = document.createElement('div');
-  veil.style.cssText = `
-    position:fixed; inset:0; z-index:4490; pointer-events:none;
-    background:
-      radial-gradient(ellipse 85% 65% at ${x}px ${y}px, rgba(186,230,253,0.52) 0%, rgba(125,211,252,0.28) 42%, transparent 78%),
-      linear-gradient(${dir > 0 ? '102deg' : '258deg'}, rgba(148,185,220,0.42), rgba(255,255,255,0.45) 35%, transparent 75%);
-    backdrop-filter:blur(1.5px);
-  `;
-  document.body.appendChild(veil);
-  veil.animate(
-    [
-      { opacity: 0, transform: `translateX(${-dir * 80}px)` },
-      { opacity: 1, transform: 'translateX(0px)', offset: 0.22 },
-      { opacity: 0.85, transform: `translateX(${dir * 40}px)`, offset: 0.55 },
-      { opacity: 0, transform: `translateX(${dir * 120}px)` }
-    ],
-    { duration: 1350, easing: 'cubic-bezier(0.18, 0.82, 0.25, 1)', fill: 'forwards' }
-  );
-  setTimeout(() => veil.remove(), 1420);
-
-  // 2. 10 crisp high-contrast whipping wind-gust ribbons (slower sweep)
-  for (let i = 0; i < 10; i++) {
-    const streak = document.createElement('div');
-    const len = 180 + Math.random() * 280;
-    const h = 3 + Math.random() * 4.5;
-    const startX = x - dir * (90 + Math.random() * 180);
-    const startY = y + (Math.random() - 0.5) * 340;
-    const travelX = dir * (520 + Math.random() * 420);
-    const travelY = 60 + Math.random() * 160;
-    const tilt = dir * (9 + Math.random() * 10);
-    const dur = 950 + Math.random() * 400;
-
-    streak.style.cssText = `
-      position:fixed; left:${startX}px; top:${startY}px;
-      width:${len}px; height:${h}px; z-index:4500; pointer-events:none;
-      border-radius:999px;
-      background:linear-gradient(90deg, transparent, rgba(186,230,253,0.85), rgba(255,255,255,0.98), rgba(125,211,252,0.75), transparent);
-      box-shadow:0 2px 8px rgba(15, 45, 85, 0.35);
-    `;
-    document.body.appendChild(streak);
-    streak.animate(
-      [
-        { opacity: 0, transform: `translate(0, 0) rotate(${tilt}deg) scaleX(0.35)` },
-        { opacity: 0.95, transform: `translate(${travelX * 0.35}px, ${travelY * 0.35}px) rotate(${tilt}deg) scaleX(1.2)`, offset: 0.25 },
-        { opacity: 0, transform: `translate(${travelX}px, ${travelY}px) rotate(${tilt}deg) scaleX(0.75)` }
-      ],
-      {
-        duration: dur,
-        delay: Math.random() * 140,
-        easing: 'cubic-bezier(0.14, 0.78, 0.25, 1)',
-        fill: 'forwards'
-      }
-    );
-    setTimeout(() => streak.remove(), dur + 200);
-  }
-
-  // 3. 45 wind-blown snowflakes, ice crystals & snow-powder puffs (slower & clearer)
-  for (let i = 0; i < 45; i++) {
-    const flake = document.createElement('div');
-    const isPuff = i % 6 === 0;
+  for (let i = 0; i < 65; i++) {
+    const flake = document.createElement("div");
+    const isPuff = i % 7 === 0;
     const isCrystal = i % 4 === 0 && !isPuff;
-    const size = isPuff ? 24 + Math.random() * 26 : isCrystal ? 15 + Math.random() * 10 : 6 + Math.random() * 9;
-    const startX = x + (Math.random() - 0.5) * 180 - dir * 110;
-    const startY = y + (Math.random() - 0.5) * 260;
-    const dx = dir * (340 + Math.random() * 520);
-    const dy = 45 + Math.random() * 220 + (Math.random() - 0.5) * 110;
+    const size = isPuff
+      ? 20 + Math.random() * 24
+      : isCrystal
+      ? 14 + Math.random() * 10
+      : 5 + Math.random() * 8;
+
+    const startX = x + (Math.random() - 0.5) * 160 - dir * 90;
+    const startY = y + (Math.random() - 0.5) * 240;
+    const dx = dir * (320 + Math.random() * 480);
+    const dy = 50 + Math.random() * 220 + (Math.random() - 0.5) * 90;
     const spin = dir * (180 + Math.random() * 360);
     const dur = 1050 + Math.random() * 700;
 
@@ -317,35 +264,46 @@ function spawnSnowballs(x, y) {
       flake.style.cssText = `
         position:fixed; left:${startX}px; top:${startY}px;
         width:${size}px; height:${size}px; z-index:4502; pointer-events:none;
-        filter:drop-shadow(0 1px 3px rgba(15, 45, 85, 0.55));
+        filter:drop-shadow(0 1px 3px rgba(15, 45, 85, 0.5));
       `;
     } else {
       flake.style.cssText = `
         position:fixed; left:${startX}px; top:${startY}px;
         width:${size}px; height:${size}px; z-index:4501; pointer-events:none;
         border-radius:50%;
-        background:${isPuff
-          ? 'radial-gradient(circle, rgba(224,242,254,0.62) 0%, rgba(148,185,220,0.28) 55%, transparent 100%)'
-          : 'radial-gradient(circle, #ffffff 35%, #bae6fd 80%, transparent 100%)'};
-        box-shadow:${isPuff ? 'none' : '0 1px 4px rgba(15, 45, 85, 0.45), 0 0 6px rgba(125, 211, 252, 0.8)'};
+        background:${
+          isPuff
+            ? "radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(224,242,254,0.22) 55%, transparent 100%)"
+            : "radial-gradient(circle, #ffffff 40%, #bae6fd 85%, transparent 100%)"
+        };
+        box-shadow:${
+          isPuff ? "none" : "0 1px 3px rgba(15, 45, 85, 0.4)"
+        };
       `;
     }
 
     document.body.appendChild(flake);
     flake.animate(
       [
-        { opacity: 0, transform: 'translate(0, 0) rotate(0deg) scale(0.5)' },
-        { opacity: isPuff ? 0.72 : 1, transform: `translate(${dx * 0.3}px, ${dy * 0.25}px) rotate(${spin * 0.35}deg) scale(1.15)`, offset: 0.22 },
-        { opacity: 0, transform: `translate(${dx}px, ${dy}px) rotate(${spin}deg) scale(${isPuff ? 1.9 : 0.45})` }
+        { opacity: 0, transform: "translate(0, 0) rotate(0deg) scale(0.5)" },
+        {
+          opacity: isPuff ? 0.65 : 1,
+          transform: `translate(${dx * 0.3}px, ${dy * 0.25}px) rotate(${spin * 0.35}deg) scale(1.1)`,
+          offset: 0.22,
+        },
+        {
+          opacity: 0,
+          transform: `translate(${dx}px, ${dy}px) rotate(${spin}deg) scale(${isPuff ? 1.8 : 0.45})`,
+        },
       ],
       {
         duration: dur,
-        delay: Math.random() * 180,
-        easing: 'cubic-bezier(0.14, 0.75, 0.25, 1)',
-        fill: 'forwards'
+        delay: Math.random() * 200,
+        easing: "cubic-bezier(0.14, 0.75, 0.25, 1)",
+        fill: "forwards",
       }
     );
-    setTimeout(() => flake.remove(), dur + 240);
+    setTimeout(() => flake.remove(), dur + 260);
   }
 }
 
@@ -973,7 +931,7 @@ export function initFx3d() {
     });
   };
 
-  const onDown = (event) => {
+    const onDown = (event) => {
     const target = event.target instanceof Element ? event.target : null;
 
     // Ignore form fields.
@@ -997,10 +955,11 @@ export function initFx3d() {
       spawnCanadaPop(x, y);
     } else if (isOn("data-ice")) {
       spawnSnowballs(x, y);
+      return;
     } else if (isOn("data-water")) {
       spawnBubbles(x, y);
-    } else if (isOn("data-voila")){
-      spawnVoilaBurst(x,y);
+    } else if (isOn("data-voila")) {
+      spawnVoilaBurst(x, y);
     }
 
     // Button ripple and shockwave.
