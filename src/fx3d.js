@@ -886,15 +886,6 @@ function spawnCanadaPop(x, y) {
       <rect x="58.5" y="0" width="19.5" height="42" fill="#d80621"/>
       <path fill="#d80621" transform="translate(27 9) scale(1)" d="M12 1L14 6.2L18 4.8L16.2 9L21 8.5L18.2 12L21 14L15.5 14.5L16.2 17.5L12.8 16.2L12.8 23L11.2 23L11.2 16.2L7.8 17.5L8.5 14.5L3 14L5.8 12L3 8.5L7.8 9L6 4.8L10 6.2Z"/>
     </svg>
-    <div style="
-      padding:4px 14px; border-radius:999px;
-      background:linear-gradient(135deg, #d80621, #991b1b);
-      color:#ffffff; font-weight:900; font-size:16px; letter-spacing:2.5px;
-      border:1.5px solid rgba(255,255,255,0.92);
-      text-shadow:0 1px 3px rgba(0,0,0,0.35);
-      box-shadow:0 4px 12px rgba(216,6,33,0.45);
-      font-family:inherit;
-    ">ISHANT</div>
   `;
 
   document.body.appendChild(wrap);

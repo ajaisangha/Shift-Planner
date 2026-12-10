@@ -2407,8 +2407,11 @@
   50%      { text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 20px rgba(254, 249, 195, 0.92); }
 }
 
+Replace your entire **`18B. AUTUMN (data-canada="on")`** section in `App1.css` with this complete, ready-to-paste **3D-shaded & 3D-animated** version (breathing golden-hour sky, swaying 3D rim-lit bare gnarled trees, large 3D-shaded herd of 3 antlered stags walking with perspective stride, and two parallax layers of 3D-shaded falling maple leaves & pine cones):
+
+```css
 /* ============================================================================
-   18B. AUTUMN — BARE GNARLED TREES, HERD OF DEER, FALLING LEAVES & PINE CONES
+   18B. AUTUMN — 3D ANIMATED BARE TREES, HERD OF ANTLERED STAGS, LEAVES & CONES
    (theme: orange, data-appearance="3d" data-canada="on")
    Completely separate from Canada (data-canadaday="on")
    ============================================================================ */
@@ -2417,7 +2420,7 @@
   border-color: #d94e1f;
 }
 
-/* Warm golden-hour backlit autumn sky */
+/* Warm golden-hour backlit autumn sky (gently breathing sunlight) */
 :root[data-appearance="3d"][data-canada="on"]::before {
   content: "";
   position: fixed;
@@ -2425,10 +2428,16 @@
   z-index: 899;
   pointer-events: none;
   background:
-    radial-gradient(circle 260px at 22% 14%, rgba(255, 251, 235, 0.85) 0%, rgba(253, 224, 71, 0.45) 38%, rgba(245, 158, 11, 0.12) 70%, transparent 100%),
+    radial-gradient(circle 280px at 22% 14%, rgba(255, 251, 235, 0.88) 0%, rgba(253, 224, 71, 0.48) 38%, rgba(245, 158, 11, 0.14) 70%, transparent 100%),
     radial-gradient(ellipse 38% 32% at 6% 12%, rgba(185, 28, 28, 0.34), transparent 70%),
     radial-gradient(ellipse 34% 30% at 94% 14%, rgba(217, 70, 20, 0.32), transparent 70%),
-    linear-gradient(175deg, rgba(254, 243, 199, 0.55) 0%, rgba(253, 186, 116, 0.42) 38%, rgba(234, 88, 12, 0.3) 72%, rgba(124, 45, 18, 0.48) 100%);
+    linear-gradient(175deg, rgba(254, 243, 199, 0.56) 0%, rgba(253, 186, 116, 0.42) 38%, rgba(234, 88, 12, 0.3) 72%, rgba(124, 45, 18, 0.48) 100%);
+  animation: fxAutumnSkyBreathe 10s ease-in-out infinite alternate;
+}
+
+@keyframes fxAutumnSkyBreathe {
+  from { filter: brightness(0.96) saturate(1); }
+  to   { filter: brightness(1.06) saturate(1.1); }
 }
 
 /* Soft-focus floating sunlit bokeh orbs */
@@ -2438,14 +2447,14 @@
   inset: 0;
   z-index: 900;
   pointer-events: none;
-  opacity: 0.68;
+  opacity: 0.72;
   background-size: 640px 640px;
   background-image:
-    radial-gradient(circle 48px at 90px 120px, rgba(254, 240, 138, 0.32), transparent 72%),
+    radial-gradient(circle 48px at 90px 120px, rgba(254, 240, 138, 0.34), transparent 72%),
     radial-gradient(circle 64px at 310px 80px, rgba(251, 146, 60, 0.24), transparent 72%),
-    radial-gradient(circle 36px at 520px 190px, rgba(255, 251, 235, 0.38), transparent 72%),
+    radial-gradient(circle 36px at 520px 190px, rgba(255, 251, 235, 0.4), transparent 72%),
     radial-gradient(circle 58px at 170px 410px, rgba(220, 38, 38, 0.22), transparent 72%),
-    radial-gradient(circle 44px at 440px 490px, rgba(253, 224, 71, 0.28), transparent 72%),
+    radial-gradient(circle 44px at 440px 490px, rgba(253, 224, 71, 0.3), transparent 72%),
     radial-gradient(circle 72px at 580px 560px, rgba(234, 88, 12, 0.2), transparent 72%);
   animation: fxAutumnBokeh 32s linear infinite;
 }
@@ -2455,23 +2464,30 @@
   to   { background-position: 140px -640px; }
 }
 
-/* Organically tapered bare autumn trees (wide flared roots -> thin fine twigs) */
+/* 3D-shaded organically tapered bare autumn trees swaying gently in the wind */
 :root[data-appearance="3d"][data-canada="on"] .app-container::after {
   content: "";
   position: fixed;
-  left: 0;
-  right: 0;
+  left: -2vw;
+  right: -2vw;
   bottom: 0;
   height: clamp(290px, 54vh, 520px);
   z-index: 901;
   pointer-events: none;
+  transform-origin: 50% 100%;
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: 100% 100%;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 480' preserveAspectRatio='none'><defs><linearGradient id='bark' x1='0' y1='0' x2='1' y2='0'><stop offset='0%' stop-color='%231c0a03' stop-opacity='0.88'/><stop offset='50%' stop-color='%23431407' stop-opacity='0.82'/><stop offset='100%' stop-color='%23290f05' stop-opacity='0.9'/></linearGradient><linearGradient id='farBark' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%237c2d12' stop-opacity='0.38'/><stop offset='100%' stop-color='%23431407' stop-opacity='0.54'/></linearGradient></defs><path fill='url(%23farBark)' d='M0,480 L0,392 Q280,348 560,388 T1120,372 T1600,388 L1600,480 Z'/><g fill='url(%23farBark)'><path d='M342,430 C354,370 358,315 360,260 L330,210 L335,207 L361,246 L364,195 L368,195 L369,248 L398,204 L402,208 L372,262 C374,318 378,372 392,430 Z'/><path d='M1208,430 C1220,370 1224,315 1226,258 L1196,208 L1200,204 L1227,244 L1230,192 L1234,192 L1235,246 L1264,202 L1268,206 L1238,260 C1240,316 1244,372 1258,430 Z'/></g><g fill='url(%23bark)'><path d='M36,480 C66,432 82,360 88,268 C70,236 42,204 8,176 L13,171 C46,194 72,218 90,242 C92,205 90,165 76,120 L52,72 L57,69 L83,112 L94,58 L98,59 L95,122 C102,158 106,195 108,225 C128,192 156,158 194,126 L198,131 C164,166 138,200 116,242 L158,214 L161,219 L115,260 C118,354 134,428 176,480 Z'/><path d='M1424,480 C1466,428 1482,354 1485,260 L1439,219 L1442,214 L1484,242 C1462,200 1436,166 1402,131 L1406,126 C1444,158 1472,192 1492,225 C1494,195 1498,158 1505,122 L1502,59 L1506,58 L1517,112 L1543,69 L1548,72 L1524,120 C1510,165 1508,205 1510,242 C1528,218 1554,194 1587,171 L1592,176 C1558,204 1530,236 1512,268 C1518,360 1534,432 1564,480 Z'/></g><path fill='%23290f05' opacity='0.86' d='M0,480 L0,430 Q260,404 540,430 T1100,422 T1600,430 L1600,480 Z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 480' preserveAspectRatio='none'><defs><linearGradient id='bark3dL' x1='0' y1='0' x2='1' y2='0'><stop offset='0%' stop-color='%231c0a03' stop-opacity='0.92'/><stop offset='65%' stop-color='%23431407' stop-opacity='0.86'/><stop offset='94%' stop-color='%239a3412' stop-opacity='0.82'/><stop offset='100%' stop-color='%23f59e0b' stop-opacity='0.55'/></linearGradient><linearGradient id='bark3dR' x1='0' y1='0' x2='1' y2='0'><stop offset='0%' stop-color='%23f59e0b' stop-opacity='0.55'/><stop offset='8%' stop-color='%239a3412' stop-opacity='0.82'/><stop offset='38%' stop-color='%23431407' stop-opacity='0.86'/><stop offset='100%' stop-color='%231c0a03' stop-opacity='0.92'/></linearGradient><linearGradient id='farBark' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%237c2d12' stop-opacity='0.38'/><stop offset='100%' stop-color='%23431407' stop-opacity='0.56'/></linearGradient></defs><path fill='url(%23farBark)' d='M0,480 L0,392 Q280,348 560,388 T1120,372 T1600,388 L1600,480 Z'/><g fill='url(%23farBark)'><path d='M342,430 C354,370 358,315 360,260 L330,210 L335,207 L361,246 L364,195 L368,195 L369,248 L398,204 L402,208 L372,262 C374,318 378,372 392,430 Z'/><path d='M1208,430 C1220,370 1224,315 1226,258 L1196,208 L1200,204 L1227,244 L1230,192 L1234,192 L1235,246 L1264,202 L1268,206 L1238,260 C1240,316 1244,372 1258,430 Z'/></g><path fill='url(%23bark3dL)' d='M36,480 C66,432 82,360 88,268 C70,236 42,204 8,176 L13,171 C46,194 72,218 90,242 C92,205 90,165 76,120 L52,72 L57,69 L83,112 L94,58 L98,59 L95,122 C102,158 106,195 108,225 C128,192 156,158 194,126 L198,131 C164,166 138,200 116,242 L158,214 L161,219 L115,260 C118,354 134,428 176,480 Z'/><path fill='url(%23bark3dR)' d='M1424,480 C1466,428 1482,354 1485,260 L1439,219 L1442,214 L1484,242 C1462,200 1436,166 1402,131 L1406,126 C1444,158 1472,192 1492,225 C1494,195 1498,158 1505,122 L1502,59 L1506,58 L1517,112 L1543,69 L1548,72 L1524,120 C1510,165 1508,205 1510,242 C1528,218 1554,194 1587,171 L1592,176 C1558,204 1530,236 1512,268 C1518,360 1534,432 1564,480 Z'/><path fill='%23290f05' opacity='0.88' d='M0,480 L0,430 Q260,404 540,430 T1100,422 T1600,430 L1600,480 Z'/></svg>");
+  animation: fxTreeSway3D 9s ease-in-out infinite alternate;
 }
 
-/* Large herd of 3 antlered stags walking across the autumn forest */
+@keyframes fxTreeSway3D {
+  from { transform: perspective(900px) rotateY(-1.2deg) skewX(-0.8deg); }
+  to   { transform: perspective(900px) rotateY(1.2deg) skewX(0.8deg); }
+}
+
+/* Large 3D-shaded herd of 3 antlered stags walking with perspective stride */
 :root[data-appearance="3d"][data-canada="on"]::after {
   content: "";
   position: fixed;
@@ -2484,24 +2500,24 @@
   background-repeat: no-repeat;
   background-position: center bottom;
   background-size: contain;
-  filter: drop-shadow(0 6px 12px rgba(41, 15, 5, 0.42));
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 185'><defs><g id='properStag'><path d='M36 96 C35 83 44 78 62 78 C76 78 88 77 95 70 L104 42 C106 36 110 33 116 34 L127 36 C130 37 129 41 125 42 L115 45 L110 60 C109 70 106 80 100 88 L106 128 L112 166 L106 166 L99 129 L94 98 C84 100 70 100 58 98 L52 130 L56 166 L50 166 L44 129 L46 99 L38 128 L32 166 L26 166 L32 124 L36 100 L28 95 L31 90 Z'/><path d='M88 96 L84 130 L88 166 L82 166 L78 129 L80 97 Z'/><path d='M105 38 L101 27 L109 32 Z'/><path d='M110 33 C106 21 99 13 91 7 M104 22 L111 14 M99 15 L90 16 M114 33 C119 20 127 12 137 6 M121 21 L114 12 M127 14 L137 16 M125 16 L128 4' stroke='%23290f05' stroke-width='2.8' stroke-linecap='round' fill='none'/></g></defs><g fill='%23290f05' opacity='0.9' transform='translate(340 12) scale(1)'><use href='%23properStag'/></g><g fill='%23290f05' opacity='0.84' transform='translate(178 32) scale(0.88)'><use href='%23properStag'/></g><g fill='%23290f05' opacity='0.78' transform='translate(36 54) scale(0.75)'><use href='%23properStag'/></g></svg>");
-  animation: fxDeerWalk 28s linear infinite, fxDeerStride 0.9s ease-in-out infinite;
+  filter: drop-shadow(0 8px 14px rgba(41, 15, 5, 0.45));
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 500 185'><defs><linearGradient id='stag3d' x1='0' y1='0' x2='0' y2='1'><stop offset='0%' stop-color='%237c2d12'/><stop offset='28%' stop-color='%23431407'/><stop offset='100%' stop-color='%231c0a03'/></linearGradient><g id='properStag'><ellipse cx='74' cy='168' rx='46' ry='5' fill='%23000000' opacity='0.26'/><path d='M36 96 C35 83 44 78 62 78 C76 78 88 77 95 70 L104 42 C106 36 110 33 116 34 L127 36 C130 37 129 41 125 42 L115 45 L110 60 C109 70 106 80 100 88 L106 128 L112 166 L106 166 L99 129 L94 98 C84 100 70 100 58 98 L52 130 L56 166 L50 166 L44 129 L46 99 L38 128 L32 166 L26 166 L32 124 L36 100 L28 95 L31 90 Z'/><path d='M88 96 L84 130 L88 166 L82 166 L78 129 L80 97 Z' opacity='0.78'/><path d='M105 38 L101 27 L109 32 Z'/><path d='M110 33 C106 21 99 13 91 7 M104 22 L111 14 M99 15 L90 16 M114 33 C119 20 127 12 137 6 M121 21 L114 12 M127 14 L137 16 M125 16 L128 4' stroke='%23431407' stroke-width='2.8' stroke-linecap='round' fill='none'/></g></defs><g fill='url(%23stag3d)' opacity='0.94' transform='translate(340 12) scale(1)'><use href='%23properStag'/></g><g fill='url(%23stag3d)' opacity='0.86' transform='translate(178 32) scale(0.88)'><use href='%23properStag'/></g><g fill='url(%23stag3d)' opacity='0.78' transform='translate(36 54) scale(0.75)'><use href='%23properStag'/></g></svg>");
+  animation: fxDeerWalk 28s linear infinite, fxDeerStride3D 0.9s ease-in-out infinite;
 }
 
 @keyframes fxDeerWalk {
   0%   { left: -660px; opacity: 0; }
-  6%   { opacity: 0.95; }
-  92%  { opacity: 0.95; }
+  6%   { opacity: 0.96; }
+  92%  { opacity: 0.96; }
   100% { left: calc(100vw + 660px); opacity: 0; }
 }
 
-@keyframes fxDeerStride {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50%      { transform: translateY(-4px) rotate(-0.8deg); }
+@keyframes fxDeerStride3D {
+  0%, 100% { transform: perspective(700px) translateY(0px) rotateX(4deg) rotateZ(0deg); }
+  50%      { transform: perspective(700px) translateY(-5px) rotateX(-3deg) rotateZ(-0.9deg); }
 }
 
-/* Falling autumn leaves AND textured pine cones (two depth layers) */
+/* 3D-shaded falling autumn maple leaves & textured pine cones (two parallax layers) */
 :root[data-appearance="3d"][data-canada="on"] body::before,
 :root[data-appearance="3d"][data-canada="on"] body::after {
   content: "";
@@ -2512,20 +2528,20 @@
   background-repeat: repeat;
 }
 
-/* Foreground falling autumn leaves + pine cones */
+/* Foreground 3D-shaded maple leaves + pine cones */
 :root[data-appearance="3d"][data-canada="on"] body::before {
   background-size: 400px 400px;
-  opacity: 0.9;
-  filter: drop-shadow(0 2px 4px rgba(41, 15, 5, 0.25));
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><defs><g id='cone'><ellipse cx='12' cy='14' rx='7.5' ry='10.5' fill='%2378350f'/><path d='M12 2 L12 5 M7 8 L17 8 M5.5 12 L18.5 12 M5.5 16 L18.5 16 M7 20 L17 20 M8 6 L16 22 M16 6 L8 22' stroke='%23451a03' stroke-width='1.1' fill='none'/><ellipse cx='10' cy='11' rx='2' ry='3' fill='%23b45309' opacity='0.5'/></g></defs><g fill='%23c8102e' transform='translate(45 35) rotate(18) scale(1.4)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><use href='%23cone' transform='translate(295 65) rotate(22) scale(1.25)'/><g fill='%23ea580c' transform='translate(205 145) rotate(-28) scale(1.5)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><use href='%23cone' transform='translate(85 265) rotate(-18) scale(1.15)'/><g fill='%23f59e0b' transform='translate(310 285) rotate(34) scale(1.3)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g></svg>");
+  opacity: 0.92;
+  filter: drop-shadow(0 4px 6px rgba(41, 15, 5, 0.3));
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><defs><linearGradient id='al1' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23ef4444'/><stop offset='60%' stop-color='%23c8102e'/><stop offset='100%' stop-color='%237f1d1d'/></linearGradient><linearGradient id='al2' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23fb923c'/><stop offset='55%' stop-color='%23ea580c'/><stop offset='100%' stop-color='%239a3412'/></linearGradient><linearGradient id='al3' x1='0' y1='0' x2='1' y2='1'><stop offset='0%' stop-color='%23fde047'/><stop offset='55%' stop-color='%23f59e0b'/><stop offset='100%' stop-color='%23b45309'/></linearGradient><radialGradient id='cone3d' cx='35%' cy='35%' r='65%'><stop offset='0%' stop-color='%23b45309'/><stop offset='55%' stop-color='%2378350f'/><stop offset='100%' stop-color='%23451a03'/></radialGradient><g id='leaf'><path d='M12 1L14 6.2L18 4.8L16.2 9L21 8.5L18.2 12L21 14L15.5 14.5L16.2 17.5L12.8 16.2L12.8 23L11.2 23L11.2 16.2L7.8 17.5L8.5 14.5L3 14L5.8 12L3 8.5L7.8 9L6 4.8L10 6.2Z'/><path d='M12 3.5V16 M12 12L7 10.5 M12 12L17 10.5' stroke='rgba(255,255,255,0.3)' stroke-width='0.6' fill='none'/></g><g id='cone'><ellipse cx='12' cy='14' rx='7.5' ry='10.5' fill='url(%23cone3d)'/><path d='M12 2 L12 5 M7 8 L17 8 M5.5 12 L18.5 12 M5.5 16 L18.5 16 M7 20 L17 20 M8 6 L16 22 M16 6 L8 22' stroke='%23290f05' stroke-width='1.1' fill='none'/></g></defs><use href='%23leaf' fill='url(%23al1)' transform='translate(45 35) rotate(18) scale(1.5)'/><use href='%23cone' transform='translate(295 65) rotate(22) scale(1.3)'/><use href='%23leaf' fill='url(%23al2)' transform='translate(205 145) rotate(-28) scale(1.6)'/><use href='%23cone' transform='translate(85 265) rotate(-18) scale(1.2)'/><use href='%23leaf' fill='url(%23al3)' transform='translate(310 285) rotate(34) scale(1.4)'/></svg>");
   animation: fxAutumnLeavesA 15s linear infinite;
 }
 
 /* Midground drifting leaves + smaller pine cones */
 :root[data-appearance="3d"][data-canada="on"] body::after {
   background-size: 460px 460px;
-  opacity: 0.68;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='460' height='460' viewBox='0 0 460 460'><defs><g id='cone'><ellipse cx='12' cy='14' rx='7' ry='10' fill='%2392400e'/><path d='M6 10 L18 10 M5.5 14 L18.5 14 M6.5 18 L17.5 18 M8 7 L16 21 M16 7 L8 21' stroke='%23451a03' stroke-width='1' fill='none'/></g></defs><g fill='%23e03c1f' transform='translate(85 65) rotate(-30) scale(1)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><use href='%23cone' transform='translate(340 120) rotate(-25) scale(1)'/><g fill='%23fbbf24' transform='translate(200 260) rotate(24) scale(1.1)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><use href='%23cone' transform='translate(105 365) rotate(18) scale(0.95)'/></svg>");
+  opacity: 0.7;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='460' height='460' viewBox='0 0 460 460'><defs><g id='cone'><ellipse cx='12' cy='14' rx='7' ry='10' fill='%2392400e'/><path d='M6 10 L18 10 M5.5 14 L18.5 14 M6.5 18 L17.5 18 M8 7 L16 21 M16 7 L8 21' stroke='%23451a03' stroke-width='1' fill='none'/></g></defs><g fill='%23e03c1f' transform='translate(85 65) rotate(-30) scale(1.05)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><use href='%23cone' transform='translate(340 120) rotate(-25) scale(1.05)'/><g fill='%23fbbf24' transform='translate(200 260) rotate(24) scale(1.15)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><use href='%23cone' transform='translate(105 365) rotate(18) scale(0.95)'/></svg>");
   animation: fxAutumnLeavesB 22s linear infinite;
 }
 
@@ -2541,9 +2557,29 @@
   100% { background-position: -120px 460px; }
 }
 
-:root[data-appearance="3d"][data-canada="on"] .header-title {
-  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 14px rgba(251, 191, 36, 0.65);
+/* Warm golden-crimson autumn header ribbon */
+:root[data-appearance="3d"][data-canada="on"] .header::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 4px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #c8102e, #f59e0b, #ea580c, transparent);
+  background-size: 280% 100%;
+  animation: fxAutumnEdge 6s linear infinite;
 }
+
+@keyframes fxAutumnEdge {
+  from { background-position: 0% 0; }
+  to   { background-position: 280% 0; }
+}
+
+:root[data-appearance="3d"][data-canada="on"] .header-title {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 14px rgba(251, 191, 36, 0.72);
+}
+
 
 /* ============================================================================
    18C. CANADA — FULL-WIDTH ROCKY MOUNTAINS, CENTERED CITY SKYLINE, AURORA & LEAVES
