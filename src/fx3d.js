@@ -137,133 +137,114 @@ const spawnBubbles = (x, y) => {
   }
 };
 
-/* ---------- Ice: Pokémon Ice Beam (jagged thunder-like ray) ---------- */
+//snow storm gust
+function spawnSnowballs(x, y) {
+  const dir = Math.random() < 0.5 ? -1 : 1; // gust slams left or right across the screen
 
-const ICE_SHARD_COLORS = ["#ffffff", "#f8fafc", "#f1f5f9", "#e2e8f0"];
-
-const spawnSnowballs = (x, y) => {
-  const width = window.innerWidth;
-  const height = window.innerHeight;
-  const angle = Math.random() * Math.PI * 2;
-  const length = 340 + Math.random() * 200;
-  const endX = x + Math.cos(angle) * length;
-  const endY = y + Math.sin(angle) * length;
-
-  const svg = document.createElementNS(SVG_NS, "svg");
-  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-  svg.setAttribute("preserveAspectRatio", "none");
-  Object.assign(svg.style, {
-    position: "fixed",
-    inset: "0",
-    width: "100vw",
-    height: "100vh",
-    zIndex: "4500",
-    pointerEvents: "none",
-    filter:
-      "drop-shadow(0 0 10px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 3px rgba(100, 116, 139, 0.35))",
-  });
-
-  // Main jagged Ice Beam ray + 2 frost branches
-  const main = jaggedPoints(x, y, endX, endY, 12, 34);
-  const rays = [main];
-
-  for (let i = 0; i < 2; i += 1) {
-    const start = main[Math.floor(main.length * (0.3 + Math.random() * 0.45))];
-    const branchAngle = angle + (Math.random() < 0.5 ? -0.55 : 0.55);
-    const branchLen = 70 + Math.random() * 80;
-    rays.push(
-      jaggedPoints(
-        start[0],
-        start[1],
-        start[0] + Math.cos(branchAngle) * branchLen,
-        start[1] + Math.sin(branchAngle) * branchLen,
-        5,
-        18
-      )
-    );
-  }
-
-  rays.forEach((points, index) => {
-    const d = toPath(points);
-    const isMain = index === 0;
-
-    const outerGlow = document.createElementNS(SVG_NS, "path");
-    outerGlow.setAttribute("d", d);
-    outerGlow.setAttribute("fill", "none");
-    outerGlow.setAttribute("stroke", "rgba(255, 255, 255, 0.6)");
-    outerGlow.setAttribute("stroke-width", isMain ? "12" : "6");
-    outerGlow.setAttribute("stroke-linejoin", "round");
-    outerGlow.setAttribute("stroke-linecap", "round");
-
-    const midIce = document.createElementNS(SVG_NS, "path");
-    midIce.setAttribute("d", d);
-    midIce.setAttribute("fill", "none");
-    midIce.setAttribute("stroke", "#f8fafc");
-    midIce.setAttribute("stroke-width", isMain ? "5.5" : "3");
-    midIce.setAttribute("stroke-linejoin", "round");
-    midIce.setAttribute("stroke-linecap", "round");
-
-    const core = document.createElementNS(SVG_NS, "path");
-    core.setAttribute("d", d);
-    core.setAttribute("fill", "none");
-    core.setAttribute("stroke", "#ffffff");
-    core.setAttribute("stroke-width", isMain ? "2.5" : "1.5");
-    core.setAttribute("stroke-linejoin", "round");
-    core.setAttribute("stroke-linecap", "round");
-
-    svg.appendChild(outerGlow);
-    svg.appendChild(midIce);
-    svg.appendChild(core);
-  });
-
-  document.body.appendChild(svg);
-  svg.animate(
+  // 1. Freezing blizzard frost-wave sweeping across the viewport
+  const veil = document.createElement('div');
+  veil.style.cssText = `
+    position:fixed; inset:0; z-index:4490; pointer-events:none;
+    background:
+      radial-gradient(ellipse 85% 65% at ${x}px ${y}px, rgba(186,230,253,0.52) 0%, rgba(125,211,252,0.28) 42%, transparent 78%),
+      linear-gradient(${dir > 0 ? '102deg' : '258deg'}, rgba(148,185,220,0.42), rgba(255,255,255,0.45) 35%, transparent 75%);
+    backdrop-filter:blur(1.5px);
+  `;
+  document.body.appendChild(veil);
+  veil.animate(
     [
-      { opacity: 0, offset: 0 },
-      { opacity: 1, offset: 0.1 },
-      { opacity: 0.85, offset: 0.3 },
-      { opacity: 1, offset: 0.45 },
-      { opacity: 0, offset: 1 },
+      { opacity: 0, transform: `translateX(${-dir * 80}px)` },
+      { opacity: 1, transform: 'translateX(0px)', offset: 0.16 },
+      { opacity: 0, transform: `translateX(${dir * 120}px)` }
     ],
-    { duration: 650, easing: "ease-out", fill: "forwards" }
+    { duration: 760, easing: 'cubic-bezier(0.15, 0.85, 0.25, 1)', fill: 'forwards' }
   );
-  window.setTimeout(() => svg.remove(), 700);
+  setTimeout(() => veil.remove(), 820);
 
-  // Icy diamond crystals bursting along the beam
-  for (let i = 0; i < 16; i += 1) {
-    const pt = main[Math.floor(Math.random() * main.length)];
-    const size = 6 + Math.random() * 8;
-    const color =
-      ICE_SHARD_COLORS[Math.floor(Math.random() * ICE_SHARD_COLORS.length)];
-    const dx = (Math.random() - 0.5) * 70;
-    const dy = (Math.random() - 0.5) * 70;
+  // 2. 10 crisp high-contrast whipping wind-gust ribbons
+  for (let i = 0; i < 10; i++) {
+    const streak = document.createElement('div');
+    const len = 180 + Math.random() * 280;
+    const h = 3 + Math.random() * 4.5;
+    const startX = x - dir * (90 + Math.random() * 180);
+    const startY = y + (Math.random() - 0.5) * 340;
+    const travelX = dir * (520 + Math.random() * 420);
+    const travelY = 60 + Math.random() * 160;
+    const tilt = dir * (9 + Math.random() * 10);
 
-    const crystal = document.createElement("span");
-    Object.assign(crystal.style, {
-      position: "fixed",
-      zIndex: "4501",
-      width: `${size}px`,
-      height: `${size}px`,
-      marginLeft: `${-size / 2}px`,
-      marginTop: `${-size / 2}px`,
-      background: color,
-      boxShadow: `0 0 8px ${color}`,
-      clipPath: "polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%)",
-      pointerEvents: "none",
-    });
-
-    place(crystal, pt[0], pt[1], 900);
-
-    crystal.animate(
+    streak.style.cssText = `
+      position:fixed; left:${startX}px; top:${startY}px;
+      width:${len}px; height:${h}px; z-index:4500; pointer-events:none;
+      border-radius:999px;
+      background:linear-gradient(90deg, transparent, rgba(186,230,253,0.85), rgba(255,255,255,0.98), rgba(125,211,252,0.75), transparent);
+      box-shadow:0 2px 8px rgba(15, 45, 85, 0.35);
+    `;
+    document.body.appendChild(streak);
+    streak.animate(
       [
-        { opacity: 1, transform: "translate(0px, 0px) scale(0.5) rotate(0deg)", offset: 0 },
-        { opacity: 0.9, transform: `translate(${dx * 0.6}px, ${dy * 0.6}px) scale(1.1) rotate(90deg)`, offset: 0.5 },
-        { opacity: 0, transform: `translate(${dx}px, ${dy + 20}px) scale(0.3) rotate(180deg)`, offset: 1 },
+        { opacity: 0, transform: `translate(0, 0) rotate(${tilt}deg) scaleX(0.35)` },
+        { opacity: 0.95, transform: `translate(${travelX * 0.35}px, ${travelY * 0.35}px) rotate(${tilt}deg) scaleX(1.2)`, offset: 0.22 },
+        { opacity: 0, transform: `translate(${travelX}px, ${travelY}px) rotate(${tilt}deg) scaleX(0.75)` }
       ],
-      { duration: 550 + Math.random() * 300, easing: "ease-out", fill: "forwards" }
+      {
+        duration: 520 + Math.random() * 260,
+        delay: Math.random() * 90,
+        easing: 'cubic-bezier(0.1, 0.8, 0.25, 1)',
+        fill: 'forwards'
+      }
     );
+    setTimeout(() => streak.remove(), 880);
   }
-};
+
+  // 3. 45 wind-blown snowflakes, ice crystals & snow-powder puffs (with depth shadow)
+  for (let i = 0; i < 45; i++) {
+    const flake = document.createElement('div');
+    const isPuff = i % 6 === 0;
+    const isCrystal = i % 4 === 0 && !isPuff;
+    const size = isPuff ? 24 + Math.random() * 26 : isCrystal ? 14 + Math.random() * 10 : 6 + Math.random() * 9;
+    const startX = x + (Math.random() - 0.5) * 180 - dir * 110;
+    const startY = y + (Math.random() - 0.5) * 260;
+    const dx = dir * (340 + Math.random() * 520);
+    const dy = 45 + Math.random() * 220 + (Math.random() - 0.5) * 110;
+    const spin = dir * (180 + Math.random() * 360);
+    const dur = 580 + Math.random() * 480;
+
+    if (isCrystal) {
+      flake.innerHTML = `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"><line x1="12" y1="2" x2="12" y2="22"/><line x1="2" y1="12" x2="22" y2="12"/><line x1="4.9" y1="4.9" x2="19.1" y2="19.1"/><line x1="19.1" y1="4.9" x2="4.9" y2="19.1"/></svg>`;
+      flake.style.cssText = `
+        position:fixed; left:${startX}px; top:${startY}px;
+        width:${size}px; height:${size}px; z-index:4502; pointer-events:none;
+        filter:drop-shadow(0 1px 3px rgba(15, 45, 85, 0.55));
+      `;
+    } else {
+      flake.style.cssText = `
+        position:fixed; left:${startX}px; top:${startY}px;
+        width:${size}px; height:${size}px; z-index:4501; pointer-events:none;
+        border-radius:50%;
+        background:${isPuff
+          ? 'radial-gradient(circle, rgba(224,242,254,0.62) 0%, rgba(148,185,220,0.28) 55%, transparent 100%)'
+          : 'radial-gradient(circle, #ffffff 35%, #bae6fd 80%, transparent 100%)'};
+        box-shadow:${isPuff ? 'none' : '0 1px 4px rgba(15, 45, 85, 0.45), 0 0 6px rgba(125, 211, 252, 0.8)'};
+      `;
+    }
+
+    document.body.appendChild(flake);
+    flake.animate(
+      [
+        { opacity: 0, transform: 'translate(0, 0) rotate(0deg) scale(0.5)' },
+        { opacity: isPuff ? 0.72 : 1, transform: `translate(${dx * 0.3}px, ${dy * 0.25}px) rotate(${spin * 0.35}deg) scale(1.15)`, offset: 0.2 },
+        { opacity: 0, transform: `translate(${dx}px, ${dy}px) rotate(${spin}deg) scale(${isPuff ? 1.9 : 0.45})` }
+      ],
+      {
+        duration: dur,
+        delay: Math.random() * 130,
+        easing: 'cubic-bezier(0.12, 0.75, 0.25, 1)',
+        fill: 'forwards'
+      }
+    );
+    setTimeout(() => flake.remove(), dur + 180);
+  }
+}
 
 /* ---------- Volcano: realistic flickering flames & scorching burn ---------- */
 
