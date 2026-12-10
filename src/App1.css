@@ -2410,6 +2410,139 @@
   text-shadow: 0 0 14px rgba(255, 255, 255, 0.75);
 }
 
+/* ============================================================================
+   AUTUMN — PURE CSS GOLDEN-HOUR CANOPY & BOKEH (no external images, no shapes)
+   ============================================================================ */
+
+:root[data-canada="on"] .fx-shockwave {
+  border-color: #d94e1f;
+}
+
+/* Warm golden-hour backlit autumn sky + soft-focus canopy bokeh */
+:root[data-appearance="3d"][data-canada="on"]::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 899;
+  pointer-events: none;
+  background:
+    /* Backlit golden sun glow */
+    radial-gradient(circle 260px at 22% 14%, rgba(255, 251, 235, 0.85) 0%, rgba(253, 224, 71, 0.45) 38%, rgba(245, 158, 11, 0.12) 70%, transparent 100%),
+    /* Out-of-focus crimson, burnt-orange & amber maple canopy bokeh */
+    radial-gradient(ellipse 38% 32% at 6% 12%, rgba(185, 28, 28, 0.42), transparent 70%),
+    radial-gradient(ellipse 34% 30% at 94% 14%, rgba(217, 70, 20, 0.4), transparent 70%),
+    radial-gradient(ellipse 42% 28% at 14% 88%, rgba(154, 52, 18, 0.46), transparent 72%),
+    radial-gradient(ellipse 40% 28% at 88% 90%, rgba(180, 83, 9, 0.44), transparent 72%),
+    radial-gradient(ellipse 55% 30% at 50% 98%, rgba(124, 45, 18, 0.36), transparent 75%),
+    /* Warm afternoon autumn gradient */
+    linear-gradient(
+      175deg,
+      rgba(254, 243, 199, 0.55) 0%,
+      rgba(253, 186, 116, 0.42) 38%,
+      rgba(234, 88, 12, 0.32) 72%,
+      rgba(124, 45, 18, 0.48) 100%
+    );
+}
+
+/* Soft-focus floating sunlit bokeh orbs (camera depth-of-field feel) */
+:root[data-appearance="3d"][data-canada="on"] .app-container::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  pointer-events: none;
+  opacity: 0.75;
+  background-size: 640px 640px;
+  background-image:
+    radial-gradient(circle 48px at 90px 120px, rgba(254, 240, 138, 0.32), transparent 72%),
+    radial-gradient(circle 64px at 310px 80px, rgba(251, 146, 60, 0.24), transparent 72%),
+    radial-gradient(circle 36px at 520px 190px, rgba(255, 251, 235, 0.38), transparent 72%),
+    radial-gradient(circle 58px at 170px 410px, rgba(220, 38, 38, 0.22), transparent 72%),
+    radial-gradient(circle 44px at 440px 490px, rgba(253, 224, 71, 0.28), transparent 72%),
+    radial-gradient(circle 72px at 580px 560px, rgba(234, 88, 12, 0.2), transparent 72%);
+  animation: fxAutumnBokeh 32s linear infinite;
+}
+
+@keyframes fxAutumnBokeh {
+  from { background-position: 0 0; }
+  to   { background-position: 140px -640px; }
+}
+
+/* Swaying golden-hour sunbeams filtering through the trees */
+:root[data-appearance="3d"][data-canada="on"]::after {
+  content: "";
+  position: fixed;
+  top: -12vh;
+  left: -12vw;
+  width: 124vw;
+  height: 92vh;
+  z-index: 900;
+  pointer-events: none;
+  opacity: 0.46;
+  transform-origin: 22% 0%;
+  background: linear-gradient(
+    118deg,
+    transparent 6%,
+    rgba(255, 251, 235, 0.34) 13%,
+    transparent 21%,
+    rgba(254, 240, 138, 0.28) 31%,
+    transparent 40%,
+    rgba(254, 215, 170, 0.24) 52%,
+    transparent 62%,
+    rgba(255, 251, 235, 0.22) 74%,
+    transparent 84%
+  );
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.5) 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.5) 58%, transparent 100%);
+  animation: fxAutumnRays 12s ease-in-out infinite alternate;
+}
+
+@keyframes fxAutumnRays {
+  0%   { transform: translateX(-2%) skewX(-3deg); opacity: 0.36; }
+  100% { transform: translateX(3%) skewX(3deg); opacity: 0.54; }
+}
+
+/* Falling autumn maple leaves — two depth layers */
+:root[data-appearance="3d"][data-canada="on"] body::before,
+:root[data-appearance="3d"][data-canada="on"] body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 902;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+
+:root[data-appearance="3d"][data-canada="on"] body::before {
+  background-size: 380px 380px;
+  opacity: 0.88;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='380' height='380' viewBox='0 0 380 380'><g fill='%23c8102e' transform='translate(45 35) rotate(18) scale(1.35)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><g fill='%23ea580c' transform='translate(220 95) rotate(-28) scale(1.5)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><g fill='%23f59e0b' transform='translate(125 235) rotate(36) scale(1.25)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><g fill='%23991b1b' transform='translate(305 275) rotate(-16) scale(1.4)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g></svg>");
+  animation: fxLeavesFallA 15s linear infinite;
+}
+
+:root[data-appearance="3d"][data-canada="on"] body::after {
+  background-size: 460px 460px;
+  opacity: 0.62;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='460' height='460' viewBox='0 0 460 460'><g fill='%23e03c1f' transform='translate(85 65) rotate(-30) scale(0.95)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><g fill='%23fbbf24' transform='translate(320 165) rotate(24) scale(1.05)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g><g fill='%23c8102e' transform='translate(195 340) rotate(14) scale(0.9)'><path d='M12 1L14 6L18 5L16 9L21 9L18 12L21 14L15 15L16 18L13 16L13 23L11 23L11 16L8 18L9 15L3 14L6 12L3 9L8 9L6 5L10 6Z'/></g></svg>");
+  animation: fxLeavesFallB 23s linear infinite;
+}
+
+@keyframes fxLeavesFallA {
+  0%   { background-position: 0 0; }
+  50%  { background-position: 65px 190px; }
+  100% { background-position: 115px 380px; }
+}
+
+@keyframes fxLeavesFallB {
+  0%   { background-position: 0 0; }
+  50%  { background-position: -70px 230px; }
+  100% { background-position: -120px 460px; }
+}
+
+:root[data-appearance="3d"][data-canada="on"] .header-title {
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.14), 0 0 14px rgba(251, 191, 36, 0.65);
+}
+
 /* ==========================================================
    19. RESPONSIVE
 ========================================================== */
