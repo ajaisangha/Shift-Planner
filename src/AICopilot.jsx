@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { db } from "./firebase";
 
@@ -53,9 +53,11 @@ export default function AICopilot({
   onEffectChange,
 }) {
   const [open, setOpen] = useState(false);
+  const [maximized, setMaximized] = useState(false);
+  const [size, setSize] = useState({ width: 400, height: 520 });
   const [rulesOpen, setRulesOpen] = useState(false);
   const [newRule, setNewRule] = useState("");
-  const [engine, setEngine] = useState("gemini"); // "gemini" | "groq"
+  const [provider, setProvider] = useState("gemini"); // "gemini" | "groq"
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [memory, setMemory] = useState({ rules: [], feedback: [] });
@@ -66,6 +68,8 @@ export default function AICopilot({
         "Hi! I can analyze your live shift numbers across all 7 slides, recommend staffing moves, and control the app. Ask me anything or tap a quick button below.",
     },
   ]);
+
+  const resizeRef = useRef(null);
 
   // Load learned rules & feedback from Firestore
   useEffect(() => {
@@ -78,6 +82,36 @@ export default function AICopilot({
       })
       .catch(() => {});
   }, []);
+
+  // Drag-to-resize from top-left corner
+  const startResize = (e) => {
+    if (maximized) return;
+    e.preventDefault();
+    const startX = e.clientX;
+    const startY = e.clientY;
+    const startW = size.width;
+    const startH = size.height;
+
+    const onMove = (moveEvt) => {
+      const nextW = Math.min(
+        window.innerWidth - 32,
+        Math.max(320, startW + (startX - moveEvt.clientX))
+      );
+      const nextH = Math.min(
+        window.innerHeight - 100,
+        Math.max(340, startH + (startY - moveEvt.clientY))
+      );
+      setSize({ width: nextW, height: nextH });
+    };
+
+    const onUp = () => {
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+    };
+
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+  };
 
   const saveMemory = async (next) => {
     setMemory(next);
@@ -127,7 +161,6 @@ export default function AICopilot({
     );
   };
 
-  // Parse optional app-control commands from AI reply: [[ACTION:{"type":"goToSlide","index":4}]]
   const runActions = (text) => {
     const match = text.match(/\[\[ACTION:(\{.*?\})\]\]/);
     if (!match) return text;
@@ -170,7 +203,7 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          provider: engine,
+          provider,
           systemPrompt,
           messages: nextMessages.slice(-8),
         }),
@@ -181,9 +214,7 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
       try {
         data = rawText ? JSON.parse(rawText) : {};
       } catch {
-        throw new Error(
-          `API returned HTTP ${res.status}: ${rawText.slice(0, 120) || "empty response"}`
-        );
+        throw new Error(`API returned HTTP ${res.status}: ${rawText.slice(0, 120) || "empty response"}`);
       }
       if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
@@ -215,8 +246,7 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
           padding: "12px 18px",
           borderRadius: "999px",
           border: "1px solid rgba(255,255,255,0.45)",
-          background:
-            "linear-gradient(135deg, var(--theme-main, #4a90e2), var(--theme-dark, #1e3a8a))",
+          background: "linear-gradient(135deg, var(--theme-main, #4a90e2), var(--theme-dark, #1e3a8a))",
           color: "#fff",
           fontWeight: 800,
           fontSize: "14px",
@@ -229,13 +259,14 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
 
       {open && (
         <div
+          ref={resizeRef}
           style={{
             position: "fixed",
             right: "20px",
             bottom: "74px",
             zIndex: 3500,
-            width: "min(390px, calc(100vw - 32px))",
-            height: "520px",
+            width: maximized ? "calc(100vw - 40px)" : `min(${size.width}px, calc(100vw - 32px))`,
+            height: maximized ? "calc(100vh - 100px)" : `min(${size.height}px, calc(100vh - 100px))`,
             display: "flex",
             flexDirection: "column",
             borderRadius: "18px",
@@ -246,48 +277,118 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
             overflow: "hidden",
           }}
         >
+          {/* Top-left drag resize handle */}
+          {!maximized && (
+            <div
+              onPointerDown={startResize}
+              title="Drag to resize"
+              style={{
+                position: "absolute",
+                top: 0,
+                left: 0,
+                width: "18px",
+                height: "18px",
+                cursor: "nwse-resize",
+                zIndex: 10,
+              }}
+            />
+          )}
+
           {/* Header */}
           <div
             style={{
-              padding: "12px 14px",
+              padding: "10px 12px",
               background: "var(--theme-main, #4a90e2)",
               color: "#fff",
               display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
+              flexDirection: "column",
               gap: "8px",
+              userSelect: "none",
             }}
           >
-            <strong style={{ fontSize: "14px" }}>Shift AI Copilot</strong>
-            <div style={{ display: "flex", gap: "6px" }}>
-              <select
-                value={engine}
-                onChange={(e) => setEngine(e.target.value)}
-                style={{
-                  fontSize: "12px",
-                  borderRadius: "8px",
-                  padding: "3px 6px",
-                  border: "none",
-                }}
-              >
-                <option value="gemini">☁️ Gemini (Free)</option>
-                <option value="groq">⚡ Groq (Free)</option>
-              </select>
-              <button
-                type="button"
-                onClick={() => setRulesOpen(true)}
-                title="Teach AI permanent warehouse rules"
-                style={{
-                  fontSize: "12px",
-                  borderRadius: "8px",
-                  padding: "3px 8px",
-                  border: "none",
-                  cursor: "pointer",
-                  fontWeight: 700,
-                }}
-              >
-                + Rule ({memory.rules.length})
-              </button>
+            {/* Line 1: Title */}
+            <strong style={{ fontSize: "14px", lineHeight: 1.2 }}>
+              Shift AI Copilot
+            </strong>
+
+            {/* Line 2: Controls */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: "6px",
+                flexWrap: "nowrap",
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: "6px", minWidth: 0 }}>
+                <select
+                  value={provider}
+                  onChange={(e) => setProvider(e.target.value)}
+                  style={{
+                    fontSize: "12px",
+                    borderRadius: "8px",
+                    padding: "4px 6px",
+                    border: "none",
+                  }}
+                >
+                  <option value="gemini">☁️ Gemini (Free)</option>
+                  <option value="groq">⚡ Groq (Free Backup)</option>
+                </select>
+                <button
+                  type="button"
+                  onClick={() => setRulesOpen(true)}
+                  title="Teach AI permanent warehouse rules"
+                  style={{
+                    fontSize: "12px",
+                    borderRadius: "8px",
+                    padding: "4px 8px",
+                    border: "none",
+                    cursor: "pointer",
+                    fontWeight: 700,
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  + Rule ({memory.rules.length})
+                </button>
+              </div>
+
+              <div style={{ display: "flex", alignItems: "center", gap: "5px", flexShrink: 0 }}>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  title="Minimize"
+                  style={{
+                    fontSize: "12px",
+                    borderRadius: "7px",
+                    padding: "4px 8px",
+                    border: "none",
+                    background: "rgba(255,255,255,0.22)",
+                    color: "#fff",
+                    cursor: "pointer",
+                    fontWeight: 700,
+                  }}
+                >
+                  —
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMaximized((v) => !v)}
+                  title={maximized ? "Restore size" : "Maximize"}
+                  style={{
+                    fontSize: "12px",
+                    borderRadius: "7px",
+                    padding: "4px 8px",
+                    border: "none",
+                    background: "rgba(255,255,255,0.22)",
+                    color: "#fff",
+                    cursor: "pointer",
+                    fontWeight: 700,
+                  }}
+                >
+                  {maximized ? "❐" : "⬜"}
+                </button>
+              </div>
             </div>
           </div>
 
@@ -465,7 +566,6 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
               overflow: "hidden",
             }}
           >
-            {/* Dialog Header */}
             <div
               style={{
                 padding: "14px 16px",
@@ -496,7 +596,6 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
               </button>
             </div>
 
-            {/* Add Rule Form */}
             <form
               onSubmit={handleAddRule}
               style={{
@@ -563,7 +662,6 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
               </div>
             </form>
 
-            {/* Saved Rules List */}
             <div
               style={{
                 padding: "12px 16px",
@@ -575,14 +673,7 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
               }}
             >
               {memory.rules.length === 0 ? (
-                <div
-                  style={{
-                    fontSize: "13px",
-                    color: "#64748b",
-                    textAlign: "center",
-                    padding: "12px 0",
-                  }}
-                >
+                <div style={{ fontSize: "13px", color: "#64748b", textAlign: "center", padding: "12px 0" }}>
                   No rules saved yet. Add your first shift rule above.
                 </div>
               ) : (
