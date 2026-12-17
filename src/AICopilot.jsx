@@ -53,6 +53,8 @@ export default function AICopilot({
   onEffectChange,
 }) {
   const [open, setOpen] = useState(false);
+  const [rulesOpen, setRulesOpen] = useState(false);
+  const [newRule, setNewRule] = useState("");
   const [engine, setEngine] = useState("gemini"); // "gemini" | "webllm"
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -89,14 +91,22 @@ export default function AICopilot({
     }
   };
 
-  const teachRule = async () => {
-    const rule = window.prompt(
-      "Teach the AI a shift rule (e.g. 'Always finish Ottawa Spoke before 23:15'):"
-    );
-    if (!rule?.trim()) return;
+  const handleAddRule = async (e) => {
+    e.preventDefault();
+    const trimmed = newRule.trim();
+    if (!trimmed) return;
     const next = {
       ...memory,
-      rules: [...memory.rules.slice(-19), rule.trim()],
+      rules: [...memory.rules.slice(-19), trimmed],
+    };
+    setNewRule("");
+    await saveMemory(next);
+  };
+
+  const handleDeleteRule = async (idxToRemove) => {
+    const next = {
+      ...memory,
+      rules: memory.rules.filter((_, i) => i !== idxToRemove),
     };
     await saveMemory(next);
   };
@@ -193,8 +203,14 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
             messages: nextMessages.slice(-8),
           }),
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Gemini request failed");
+        const rawText = await res.text();
+        let data = {};
+        try {
+          data = rawText ? JSON.parse(rawText) : {};
+        } catch {
+          throw new Error(`API returned HTTP ${res.status}: ${rawText.slice(0, 120) || "empty response"}`);
+        }
+        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
         rawReply = data.reply;
       } else {
         rawReply = await callWebLLM(systemPrompt, nextMessages.slice(-6));
@@ -287,8 +303,8 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
               </select>
               <button
                 type="button"
-                onClick={teachRule}
-                title="Teach AI a permanent warehouse rule"
+                onClick={() => setRulesOpen(true)}
+                title="Teach AI permanent warehouse rules"
                 style={{
                   fontSize: "12px",
                   borderRadius: "8px",
@@ -446,6 +462,194 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
               Send
             </button>
           </form>
+        </div>
+      )}
+
+      {/* Teach AI Rules Dialog Box */}
+      {rulesOpen && (
+        <div
+          onClick={() => setRulesOpen(false)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            zIndex: 4000,
+            background: "rgba(15, 23, 42, 0.55)",
+            backdropFilter: "blur(3px)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "16px",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              width: "min(460px, 100%)",
+              maxHeight: "80vh",
+              display: "flex",
+              flexDirection: "column",
+              background: "#ffffff",
+              color: "#0f172a",
+              borderRadius: "16px",
+              border: "1px solid #cbd5e1",
+              boxShadow: "0 24px 60px rgba(15, 23, 42, 0.35)",
+              overflow: "hidden",
+            }}
+          >
+            {/* Dialog Header */}
+            <div
+              style={{
+                padding: "14px 16px",
+                background: "var(--theme-main, #4a90e2)",
+                color: "#fff",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+              }}
+            >
+              <strong style={{ fontSize: "15px" }}>
+                Teach Shift AI — Rules ({memory.rules.length})
+              </strong>
+              <button
+                type="button"
+                onClick={() => setRulesOpen(false)}
+                style={{
+                  border: "none",
+                  background: "rgba(255,255,255,0.2)",
+                  color: "#fff",
+                  borderRadius: "8px",
+                  padding: "4px 9px",
+                  cursor: "pointer",
+                  fontWeight: 700,
+                }}
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Add Rule Form */}
+            <form
+              onSubmit={handleAddRule}
+              style={{
+                padding: "14px 16px",
+                borderBottom: "1px solid #e2e8f0",
+                display: "flex",
+                flexDirection: "column",
+                gap: "8px",
+              }}
+            >
+              <label style={{ fontSize: "12px", fontWeight: 700, color: "#475569" }}>
+                Add a permanent rule for the AI to follow:
+              </label>
+              <textarea
+                rows={3}
+                value={newRule}
+                onChange={(e) => setNewRule(e.target.value)}
+                placeholder="e.g. Always finish Ottawa Spoke before 23:15, or pull 1 picker when dollies fall behind by 10+..."
+                style={{
+                  width: "100%",
+                  boxSizing: "border-box",
+                  padding: "10px",
+                  borderRadius: "10px",
+                  border: "1px solid #cbd5e1",
+                  fontSize: "13px",
+                  resize: "vertical",
+                  fontFamily: "inherit",
+                }}
+              />
+              <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px" }}>
+                <button
+                  type="button"
+                  onClick={() => setRulesOpen(false)}
+                  style={{
+                    padding: "7px 14px",
+                    borderRadius: "9px",
+                    border: "1px solid #cbd5e1",
+                    background: "#fff",
+                    color: "#334155",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    fontSize: "13px",
+                  }}
+                >
+                  Close
+                </button>
+                <button
+                  type="submit"
+                  disabled={!newRule.trim()}
+                  style={{
+                    padding: "7px 14px",
+                    borderRadius: "9px",
+                    border: "none",
+                    background: "var(--theme-main, #4a90e2)",
+                    color: "#fff",
+                    fontWeight: 700,
+                    cursor: newRule.trim() ? "pointer" : "not-allowed",
+                    opacity: newRule.trim() ? 1 : 0.6,
+                    fontSize: "13px",
+                  }}
+                >
+                  Save Rule
+                </button>
+              </div>
+            </form>
+
+            {/* Saved Rules List */}
+            <div
+              style={{
+                padding: "12px 16px",
+                overflowY: "auto",
+                display: "flex",
+                flexDirection: "column",
+                gap: "8px",
+                background: "#f8fafc",
+              }}
+            >
+              {memory.rules.length === 0 ? (
+                <div style={{ fontSize: "13px", color: "#64748b", textAlign: "center", padding: "12px 0" }}>
+                  No rules saved yet. Add your first shift rule above.
+                </div>
+              ) : (
+                memory.rules.map((rule, idx) => (
+                  <div
+                    key={idx}
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "flex-start",
+                      gap: "10px",
+                      padding: "9px 11px",
+                      background: "#fff",
+                      border: "1px solid #e2e8f0",
+                      borderRadius: "10px",
+                      fontSize: "13px",
+                      lineHeight: 1.4,
+                    }}
+                  >
+                    <span>{rule}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleDeleteRule(idx)}
+                      title="Delete rule"
+                      style={{
+                        border: "none",
+                        background: "#fee2e2",
+                        color: "#b91c1c",
+                        borderRadius: "6px",
+                        padding: "2px 7px",
+                        cursor: "pointer",
+                        fontWeight: 700,
+                        fontSize: "12px",
+                        flexShrink: 0,
+                      }}
+                    >
+                      ✕
+                    </button>
+                  </div>
+                ))
+              )}
+            </div>
+          </div>
         </div>
       )}
     </>
