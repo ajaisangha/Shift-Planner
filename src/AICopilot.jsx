@@ -1,0 +1,453 @@
+import React, { useEffect, useRef, useState } from "react";
+import { doc, getDoc, setDoc } from "firebase/firestore";
+import { db } from "./firebase";
+
+const MEMORY_DOC = doc(db, "totes", "aiMemory");
+const SLIDE_NAMES = [
+  "Shift EOS",
+  "Staff Allocation",
+  "Totes Used",
+  "Bagged Totes",
+  "Pick Calculator",
+  "Frameload/Freezer",
+  "Barcode Generator",
+];
+
+async function buildShiftSnapshot(grandTotals, routesInfo) {
+  const docNames = [
+    "shiftEOS",
+    "staffAllocation",
+    "baggedTotes",
+    "pickCalculator",
+    "freezerCalc",
+    "dolliesUsed",
+  ];
+  const snapshot = {
+    totesUsedSummary: {
+      grandTotals,
+      routesCount: Object.keys(routesInfo || {}).length,
+      routes: Object.fromEntries(
+        Object.entries(routesInfo || {}).map(([k, v]) => [k, v.totals])
+      ),
+    },
+  };
+
+  await Promise.all(
+    docNames.map(async (name) => {
+      try {
+        const snap = await getDoc(doc(db, "totes", name));
+        if (snap.exists()) snapshot[name] = snap.data();
+      } catch {
+        // Ignore missing docs
+      }
+    })
+  );
+
+  return snapshot;
+}
+
+export default function AICopilot({
+  grandTotals,
+  routesInfo,
+  setSlideIndex,
+  onEffectChange,
+}) {
+  const [open, setOpen] = useState(false);
+  const [engine, setEngine] = useState("gemini"); // "gemini" | "webllm"
+  const [input, setInput] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [webllmStatus, setWebllmStatus] = useState("");
+  const [memory, setMemory] = useState({ rules: [], feedback: [] });
+  const [messages, setMessages] = useState([
+    {
+      role: "assistant",
+      content:
+        "Hi! I can analyze your live shift numbers across all 7 slides, recommend staffing moves, and control the app. Ask me anything or tap a quick button below.",
+    },
+  ]);
+
+  const webllmEngineRef = useRef(null);
+
+  // Load learned rules & feedback from Firestore
+  useEffect(() => {
+    getDoc(MEMORY_DOC)
+      .then((snap) => {
+        if (snap.exists()) {
+          const d = snap.data();
+          setMemory({ rules: d.rules || [], feedback: d.feedback || [] });
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const saveMemory = async (next) => {
+    setMemory(next);
+    try {
+      await setDoc(MEMORY_DOC, next, { merge: true });
+    } catch (e) {
+      console.error("Failed to save AI memory:", e);
+    }
+  };
+
+  const teachRule = async () => {
+    const rule = window.prompt(
+      "Teach the AI a shift rule (e.g. 'Always finish Ottawa Spoke before 23:15'):"
+    );
+    if (!rule?.trim()) return;
+    const next = {
+      ...memory,
+      rules: [...memory.rules.slice(-19), rule.trim()],
+    };
+    await saveMemory(next);
+  };
+
+  const rateReply = async (index, vote) => {
+    const msg = messages[index];
+    const prevUser = messages[index - 1]?.content || "";
+    const entry = {
+      vote,
+      q: prevUser.slice(0, 120),
+      a: msg.content.slice(0, 180),
+      at: new Date().toISOString().slice(0, 10),
+    };
+    const next = {
+      ...memory,
+      feedback: [...memory.feedback.slice(-14), entry],
+    };
+    await saveMemory(next);
+    setMessages((prev) =>
+      prev.map((m, i) => (i === index ? { ...m, rated: vote } : m))
+    );
+  };
+
+  // Parse optional app-control commands from AI reply: [[ACTION:{"type":"goToSlide","index":4}]]
+  const runActions = (text) => {
+    const match = text.match(/\[\[ACTION:(\{.*?\})\]\]/);
+    if (!match) return text;
+    try {
+      const action = JSON.parse(match[1]);
+      if (action.type === "goToSlide" && Number.isInteger(action.index)) {
+        setSlideIndex(action.index);
+      } else if (action.type === "setEffect" && action.effect) {
+        onEffectChange(action.effect);
+      }
+    } catch {
+      // Ignore malformed action
+    }
+    return text.replace(match[0], "").trim();
+  };
+
+  const callWebLLM = async (systemPrompt, chatMessages) => {
+    const { CreateMLCEngine } = await import("@mlc-ai/web-llm");
+    if (!webllmEngineRef.current) {
+      setWebllmStatus("Loading local model (one-time browser cache)...");
+      webllmEngineRef.current = await CreateMLCEngine(
+        "Llama-3.2-1B-Instruct-q4f16_1-MLC",
+        {
+          initProgressCallback: (p) =>
+            setWebllmStatus(p.text || "Loading local AI..."),
+        }
+      );
+      setWebllmStatus("");
+    }
+    const res = await webllmEngineRef.current.chat.completions.create({
+      messages: [
+        { role: "system", content: systemPrompt },
+        ...chatMessages.map((m) => ({ role: m.role, content: m.content })),
+      ],
+      temperature: 0.4,
+      max_tokens: 450,
+    });
+    return res.choices?.[0]?.message?.content || "No local response.";
+  };
+
+  const sendMessage = async (textOverride) => {
+    const text = (textOverride ?? input).trim();
+    if (!text || loading) return;
+
+    const nextMessages = [...messages, { role: "user", content: text }];
+    setMessages(nextMessages);
+    setInput("");
+    setLoading(true);
+
+    try {
+      const snapshot = await buildShiftSnapshot(grandTotals, routesInfo);
+      const systemPrompt = `You are the Shift Planner AI Copilot for a fulfillment warehouse.
+Slides: ${SLIDE_NAMES.map((n, i) => `${i}=${n}`).join(", ")}.
+Live Firestore Shift Data: ${JSON.stringify(snapshot).slice(0, 4000)}
+Learned Warehouse Rules: ${JSON.stringify(memory.rules)}
+Past Feedback (repeat 'up' style, avoid 'down' style): ${JSON.stringify(memory.feedback.slice(-6))}
+
+Be concise, practical, and data-driven. Use bullet points for decisions.
+If the user asks to open a slide or change a visual effect, append ONE action tag at the very end:
+- Open slide: [[ACTION:{"type":"goToSlide","index":4}]]
+- Change effect: [[ACTION:{"type":"setEffect","effect":"voila"}]]`;
+
+      let rawReply = "";
+      if (engine === "gemini") {
+        const res = await fetch("/api/ai", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemPrompt,
+            messages: nextMessages.slice(-8),
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Gemini request failed");
+        rawReply = data.reply;
+      } else {
+        rawReply = await callWebLLM(systemPrompt, nextMessages.slice(-6));
+      }
+
+      const cleanReply = runActions(rawReply);
+      setMessages((prev) => [...prev, { role: "assistant", content: cleanReply }]);
+    } catch (err) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content: `Error: ${err.message}. Tip: Switch to Local (WebLLM) if Gemini is rate-limited.`,
+        },
+      ]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen((v) => !v)}
+        style={{
+          position: "fixed",
+          right: "20px",
+          bottom: "20px",
+          zIndex: 3500,
+          padding: "12px 18px",
+          borderRadius: "999px",
+          border: "1px solid rgba(255,255,255,0.45)",
+          background: "linear-gradient(135deg, var(--theme-main, #4a90e2), var(--theme-dark, #1e3a8a))",
+          color: "#fff",
+          fontWeight: 800,
+          fontSize: "14px",
+          cursor: "pointer",
+          boxShadow: "0 10px 26px rgba(15,23,42,0.32)",
+        }}
+      >
+        {open ? "✕ Close AI" : "✨ Shift AI"}
+      </button>
+
+      {open && (
+        <div
+          style={{
+            position: "fixed",
+            right: "20px",
+            bottom: "74px",
+            zIndex: 3500,
+            width: "min(390px, calc(100vw - 32px))",
+            height: "520px",
+            display: "flex",
+            flexDirection: "column",
+            borderRadius: "18px",
+            background: "#ffffff",
+            color: "#0f172a",
+            border: "1px solid #cbd5e1",
+            boxShadow: "0 20px 50px rgba(15,23,42,0.32)",
+            overflow: "hidden",
+          }}
+        >
+          {/* Header */}
+          <div
+            style={{
+              padding: "12px 14px",
+              background: "var(--theme-main, #4a90e2)",
+              color: "#fff",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: "8px",
+            }}
+          >
+            <strong style={{ fontSize: "14px" }}>Shift AI Copilot</strong>
+            <div style={{ display: "flex", gap: "6px" }}>
+              <select
+                value={engine}
+                onChange={(e) => setEngine(e.target.value)}
+                style={{
+                  fontSize: "12px",
+                  borderRadius: "8px",
+                  padding: "3px 6px",
+                  border: "none",
+                }}
+              >
+                <option value="gemini">☁️ Gemini (Free)</option>
+                <option value="webllm">💻 Local (WebLLM)</option>
+              </select>
+              <button
+                type="button"
+                onClick={teachRule}
+                title="Teach AI a permanent warehouse rule"
+                style={{
+                  fontSize: "12px",
+                  borderRadius: "8px",
+                  padding: "3px 8px",
+                  border: "none",
+                  cursor: "pointer",
+                  fontWeight: 700,
+                }}
+              >
+                + Rule ({memory.rules.length})
+              </button>
+            </div>
+          </div>
+
+          {/* Quick action chips */}
+          <div
+            style={{
+              display: "flex",
+              gap: "6px",
+              padding: "8px 10px",
+              overflowX: "auto",
+              borderBottom: "1px solid #e2e8f0",
+              background: "#f8fafc",
+            }}
+          >
+            {[
+              "Give me a Shift EOS summary",
+              "Where should I move staff right now?",
+              "Check dollies & bagged totes status",
+              "Open Pick Calculator",
+            ].map((q) => (
+              <button
+                key={q}
+                type="button"
+                onClick={() => sendMessage(q)}
+                style={{
+                  whiteSpace: "nowrap",
+                  fontSize: "11px",
+                  padding: "5px 9px",
+                  borderRadius: "999px",
+                  border: "1px solid #cbd5e1",
+                  background: "#fff",
+                  cursor: "pointer",
+                }}
+              >
+                {q}
+              </button>
+            ))}
+          </div>
+
+          {/* Messages */}
+          <div
+            style={{
+              flex: 1,
+              overflowY: "auto",
+              padding: "12px",
+              display: "flex",
+              flexDirection: "column",
+              gap: "10px",
+            }}
+          >
+            {messages.map((m, idx) => (
+              <div
+                key={idx}
+                style={{
+                  alignSelf: m.role === "user" ? "flex-end" : "flex-start",
+                  maxWidth: "88%",
+                  padding: "9px 12px",
+                  borderRadius: "12px",
+                  fontSize: "13px",
+                  lineHeight: 1.45,
+                  whiteSpace: "pre-wrap",
+                  background: m.role === "user" ? "#2563eb" : "#f1f5f9",
+                  color: m.role === "user" ? "#fff" : "#0f172a",
+                }}
+              >
+                {m.content}
+                {m.role === "assistant" && idx > 0 && (
+                  <div style={{ marginTop: "6px", display: "flex", gap: "6px" }}>
+                    <button
+                      type="button"
+                      onClick={() => rateReply(idx, "up")}
+                      style={{
+                        border: "none",
+                        background: m.rated === "up" ? "#bbf7d0" : "transparent",
+                        borderRadius: "6px",
+                        cursor: "pointer",
+                        fontSize: "12px",
+                      }}
+                    >
+                      👍
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => rateReply(idx, "down")}
+                      style={{
+                        border: "none",
+                        background: m.rated === "down" ? "#fecaca" : "transparent",
+                        borderRadius: "6px",
+                        cursor: "pointer",
+                        fontSize: "12px",
+                      }}
+                    >
+                      👎
+                    </button>
+                  </div>
+                )}
+              </div>
+            ))}
+            {webllmStatus && (
+              <div style={{ fontSize: "11px", color: "#64748b" }}>{webllmStatus}</div>
+            )}
+            {loading && <div style={{ fontSize: "12px", color: "#64748b" }}>Thinking...</div>}
+          </div>
+
+          {/* Input */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              sendMessage();
+            }}
+            style={{
+              display: "flex",
+              gap: "6px",
+              padding: "10px",
+              borderTop: "1px solid #e2e8f0",
+            }}
+          >
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Ask about shift, staffing, or say 'Open...'"
+              style={{
+                flex: 1,
+                padding: "8px 10px",
+                borderRadius: "10px",
+                border: "1px solid #cbd5e1",
+                fontSize: "13px",
+              }}
+            />
+            <button
+              type="submit"
+              disabled={loading}
+              style={{
+                padding: "8px 14px",
+                borderRadius: "10px",
+                border: "none",
+                background: "var(--theme-main, #4a90e2)",
+                color: "#fff",
+                fontWeight: 700,
+                cursor: "pointer",
+              }}
+            >
+              Send
+            </button>
+          </form>
+        </div>
+      )}
+    </>
+  );
+}

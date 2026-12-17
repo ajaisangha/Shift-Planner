@@ -14,6 +14,7 @@ import StaffAllocation from "./staffallocation";
 import { Carousel } from "react-responsive-carousel";
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 import { initFx3d } from "./fx3d";
+import AICopilot from "./AICopilot";
 
 const DATADOC = doc(db, "totes", "data");
 
@@ -1015,6 +1016,14 @@ export default function App() {
           {clearAllMessage}
         </div>
       )}
+
+      <AICopilot
+        grandTotals={grandTotals}
+        routesInfo={routesInfo}
+        setSlideIndex={setSlideIndex}
+        onEffectChange={handleEffectChange}
+      />
+
     </div>
   );
 }
