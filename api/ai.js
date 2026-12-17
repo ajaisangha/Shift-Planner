@@ -22,7 +22,7 @@ async function callGemini(apiKey, systemPrompt, messages) {
       body: JSON.stringify({
         system_instruction: { parts: [{ text: String(systemPrompt || "") }] },
         contents,
-        generationConfig: { temperature: 0.4, maxOutputTokens: 700 },
+        generationConfig: { temperature: 0.4, maxOutputTokens: 2500 },
       }),
     }
   );
@@ -42,7 +42,7 @@ async function callGroq(apiKey, systemPrompt, messages) {
       Authorization: `Bearer ${apiKey}`,
     },
     body: JSON.stringify({
-      model: "llama-3.3-70b-versatile",
+      model: "openai/gpt-oss-20b",
       messages: [
         { role: "system", content: String(systemPrompt || "") },
         ...messages.map((m) => ({
@@ -51,7 +51,7 @@ async function callGroq(apiKey, systemPrompt, messages) {
         })),
       ],
       temperature: 0.4,
-      max_tokens: 700,
+      max_tokens: 1500,
     }),
   });
 
