@@ -10,7 +10,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@mlc-ai/web-llm": "^0.2.89",
     "firebase": "^12.5.0",
     "jsbarcode": "^3.12.3",
     "papaparse": "^5.5.3",
