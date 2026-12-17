@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { db } from "./firebase";
 
@@ -12,8 +12,6 @@ const SLIDE_NAMES = [
   "Frameload/Freezer",
   "Barcode Generator",
 ];
-
-const supportsWebGPU = typeof navigator !== "undefined" && "gpu" in navigator;
 
 async function buildShiftSnapshot(grandTotals, routesInfo) {
   const docNames = [
@@ -57,10 +55,9 @@ export default function AICopilot({
   const [open, setOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);
   const [newRule, setNewRule] = useState("");
-  const [engine, setEngine] = useState("gemini"); // "gemini" | "webllm"
+  const [engine, setEngine] = useState("gemini"); // "gemini" | "groq"
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
-  const [webllmStatus, setWebllmStatus] = useState("");
   const [memory, setMemory] = useState({ rules: [], feedback: [] });
   const [messages, setMessages] = useState([
     {
@@ -69,8 +66,6 @@ export default function AICopilot({
         "Hi! I can analyze your live shift numbers across all 7 slides, recommend staffing moves, and control the app. Ask me anything or tap a quick button below.",
     },
   ]);
-
-  const webllmEngineRef = useRef(null);
 
   // Load learned rules & feedback from Firestore
   useEffect(() => {
@@ -149,30 +144,6 @@ export default function AICopilot({
     return text.replace(match[0], "").trim();
   };
 
-  const callWebLLM = async (systemPrompt, chatMessages) => {
-    const { CreateMLCEngine } = await import("@mlc-ai/web-llm");
-    if (!webllmEngineRef.current) {
-      setWebllmStatus("Loading local model (one-time browser cache)...");
-      webllmEngineRef.current = await CreateMLCEngine(
-        "Llama-3.2-1B-Instruct-q4f16_1-MLC",
-        {
-          initProgressCallback: (p) =>
-            setWebllmStatus(p.text || "Loading local AI..."),
-        }
-      );
-      setWebllmStatus("");
-    }
-    const res = await webllmEngineRef.current.chat.completions.create({
-      messages: [
-        { role: "system", content: systemPrompt },
-        ...chatMessages.map((m) => ({ role: m.role, content: m.content })),
-      ],
-      temperature: 0.4,
-      max_tokens: 450,
-    });
-    return res.choices?.[0]?.message?.content || "No local response.";
-  };
-
   const sendMessage = async (textOverride) => {
     const text = (textOverride ?? input).trim();
     if (!text || loading) return;
@@ -195,37 +166,35 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
 - Open slide: [[ACTION:{"type":"goToSlide","index":4}]]
 - Change effect: [[ACTION:{"type":"setEffect","effect":"voila"}]]`;
 
-      let rawReply = "";
-      if (engine === "gemini") {
-        const res = await fetch("/api/ai", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemPrompt,
-            messages: nextMessages.slice(-8),
-          }),
-        });
-        const rawText = await res.text();
-        let data = {};
-        try {
-          data = rawText ? JSON.parse(rawText) : {};
-        } catch {
-          throw new Error(`API returned HTTP ${res.status}: ${rawText.slice(0, 120) || "empty response"}`);
-        }
-        if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
-        rawReply = data.reply;
-      } else {
-        rawReply = await callWebLLM(systemPrompt, nextMessages.slice(-6));
-      }
+      const res = await fetch("/api/ai", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          provider: engine,
+          systemPrompt,
+          messages: nextMessages.slice(-8),
+        }),
+      });
 
-      const cleanReply = runActions(rawReply);
+      const rawText = await res.text();
+      let data = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        throw new Error(
+          `API returned HTTP ${res.status}: ${rawText.slice(0, 120) || "empty response"}`
+        );
+      }
+      if (!res.ok) throw new Error(data.error || `HTTP ${res.status}`);
+
+      const cleanReply = runActions(data.reply || "No response.");
       setMessages((prev) => [...prev, { role: "assistant", content: cleanReply }]);
     } catch (err) {
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
-          content: `Error: ${err.message}. Tip: Switch to Local (WebLLM) if Gemini is rate-limited.`,
+          content: `Error: ${err.message}. Tip: Switch between Gemini and Groq in the dropdown above.`,
         },
       ]);
     } finally {
@@ -246,7 +215,8 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
           padding: "12px 18px",
           borderRadius: "999px",
           border: "1px solid rgba(255,255,255,0.45)",
-          background: "linear-gradient(135deg, var(--theme-main, #4a90e2), var(--theme-dark, #1e3a8a))",
+          background:
+            "linear-gradient(135deg, var(--theme-main, #4a90e2), var(--theme-dark, #1e3a8a))",
           color: "#fff",
           fontWeight: 800,
           fontSize: "14px",
@@ -301,7 +271,7 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
                 }}
               >
                 <option value="gemini">☁️ Gemini (Free)</option>
-                {supportsWebGPU && <option value="webllm">💻 Local (WebLLM)</option>}
+                <option value="groq">⚡ Groq (Free)</option>
               </select>
               <button
                 type="button"
@@ -416,9 +386,6 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
                 )}
               </div>
             ))}
-            {webllmStatus && (
-              <div style={{ fontSize: "11px", color: "#64748b" }}>{webllmStatus}</div>
-            )}
             {loading && <div style={{ fontSize: "12px", color: "#64748b" }}>Thinking...</div>}
           </div>
 
@@ -608,7 +575,14 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
               }}
             >
               {memory.rules.length === 0 ? (
-                <div style={{ fontSize: "13px", color: "#64748b", textAlign: "center", padding: "12px 0" }}>
+                <div
+                  style={{
+                    fontSize: "13px",
+                    color: "#64748b",
+                    textAlign: "center",
+                    padding: "12px 0",
+                  }}
+                >
                   No rules saved yet. Add your first shift rule above.
                 </div>
               ) : (
