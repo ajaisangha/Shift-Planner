@@ -233,6 +233,19 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
     }
   };
 
+    const resetAndCloseChat = () => {
+    setMessages([
+      {
+        role: "assistant",
+        content:
+          "Hi! I can analyze your live shift numbers across all 7 slides, recommend staffing moves, and control the app. Ask me anything or tap a quick button below.",
+      },
+    ]);
+    setInput("");
+    setMaximized(false);
+    setOpen(false);
+  };
+
   return (
     <>
       <button
@@ -388,6 +401,23 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
                 >
                   {maximized ? "❐" : "⬜"}
                 </button>
+                                <button
+                  type="button"
+                  onClick={resetAndCloseChat}
+                  title="End chat session & close"
+                  style={{
+                    fontSize: "12px",
+                    borderRadius: "7px",
+                    padding: "4px 8px",
+                    border: "none",
+                    background: "rgba(239,68,68,0.85)",
+                    color: "#fff",
+                    cursor: "pointer",
+                    fontWeight: 700,
+                  }}
+                >
+                  ✕
+                </button>
               </div>
             </div>
           </div>
@@ -532,6 +562,20 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
               Send
             </button>
           </form>
+                    {/* Disclaimer Footer */}
+          <div
+            style={{
+              padding: "6px 10px",
+              fontSize: "11px",
+              textAlign: "center",
+              color: "#64748b",
+              background: "#f8fafc",
+              borderTop: "1px solid #e2e8f0",
+              fontWeight: 'bold',
+            }}
+          >
+            AI results may not be accurate and can make mistakes. Always verify shift numbers before making decisions.
+          </div>
         </div>
       )}
 
@@ -661,6 +705,7 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
                 </button>
               </div>
             </form>
+            
 
             <div
               style={{
