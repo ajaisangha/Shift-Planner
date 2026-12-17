@@ -13,6 +13,8 @@ const SLIDE_NAMES = [
   "Barcode Generator",
 ];
 
+const supportsWebGPU = typeof navigator !== "undefined" && "gpu" in navigator;
+
 async function buildShiftSnapshot(grandTotals, routesInfo) {
   const docNames = [
     "shiftEOS",
@@ -299,7 +301,7 @@ If the user asks to open a slide or change a visual effect, append ONE action ta
                 }}
               >
                 <option value="gemini">☁️ Gemini (Free)</option>
-                <option value="webllm">💻 Local (WebLLM)</option>
+                {supportsWebGPU && <option value="webllm">💻 Local (WebLLM)</option>}
               </select>
               <button
                 type="button"
